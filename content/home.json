@@ -1,30 +1,87 @@
 {
   "heroSlides": [
     {
-      "_comment": "HERO_PRIMARY – eastern destination landscape, then birding hero",
       "primary": true,
-      "image": "assets/images/from-live-site/destinations/eastern-destination.jpg",
-      "alt": "Eastern Tanzania birding and safari landscapes",
-      "objectPosition": "center 42%",
+      "image": "assets/images/home/hero/slide-birding-1.jpg",
+      "alt": "Forest birding in Tanzania",
+      "objectPosition": "58% 42%",
+      "objectPositionMobile": "62% 30%",
       "durationMs": 14000,
-      "titleLines": ["Life Is Short,", "Let's Go Birding,", "Tanzania"],
+      "titleLines": ["Let's Go Birding,", "Tanzania"],
       "lead": "Specialist-led birding and wildlife safaris from Iringa – Tanzania and East Africa, with indigenous guides and small groups.",
       "ctaText": "Explore birding safaris",
-      "ctaHref": "birding/index.html"
+      "ctaHref": "birding/index.html",
+      "ctaStyle": "outline"
     },
     {
-      "image": "endemics/slideshow-main.jpg",
-      "alt": "Malachite kingfisher, Tanzania birding",
-      "objectPosition": "72% 42%",
+      "image": "assets/images/home/hero/slide-birding-2.jpg",
+      "alt": "Tanzania birding in the field",
+      "objectPosition": "55% 48%",
+      "objectPositionMobile": "50% 42%",
       "durationMs": 12000,
-      "titleLines": ["Life Is Short,", "Let's Go Birding,", "Tanzania"],
+      "titleLines": ["Let's Go Birding,", "Tanzania"],
       "lead": "Forests, miombo and savanna – unhurried field time, tailor-made routes and max six guests per vehicle.",
       "ctaText": "Explore birding safaris",
-      "ctaHref": "birding/index.html"
+      "ctaHref": "birding/index.html",
+      "ctaStyle": "gold"
+    },
+    {
+      "image": "assets/images/home/hero/slide-birding-3.jpg",
+      "alt": "Endemic and specialist birds in Tanzania",
+      "objectPosition": "48% 38%",
+      "objectPositionMobile": "44% 46%",
+      "durationMs": 12000,
+      "titleLines": ["Let's Go Birding,", "Tanzania"],
+      "lead": "Eastern Arc forests to northern plains – routes built for habitats, not coach-tour tick lists.",
+      "ctaText": "Explore birding safaris",
+      "ctaHref": "birding/index.html",
+      "ctaStyle": "solid"
+    },
+    {
+      "image": "assets/images/home/hero/slide-wildlife-1.jpg",
+      "alt": "Wildlife safari in Tanzania",
+      "objectPosition": "52% 40%",
+      "objectPositionMobile": "48% 36%",
+      "durationMs": 13000,
+      "titleLines": ["Wildlife & birding,", "Tanzania"],
+      "lead": "The same private circuits host classic wildlife safaris – Serengeti migration, crater country, chimps and southern bush – led by specialist guides from Iringa.",
+      "ctaText": "Explore wildlife safaris",
+      "ctaHref": "wildlife/index.html",
+      "variant": "wildlife",
+      "ctaStyle": "wildlife"
     }
   ],
+  "momentScrollPanels": [
+    {
+      "image": "assets/images/home/moments/sticky-01.jpg",
+      "eyebrow": "Safari moments",
+      "title": "Listening before the list",
+      "body": "Dawn on an arc trail or a quiet vehicle stop – we pace the day for calls, light and habitat, not mileage alone."
+    },
+    {
+      "image": "assets/images/home/moments/sticky-02.jpg",
+      "eyebrow": "Small groups",
+      "title": "Your window seat matters",
+      "body": "Max six guests per vehicle, specialist guides and second leaders when forests demand it – birding and wildlife with room to breathe."
+    }
+  ],
+  "fieldGallery": {
+    "eyebrow": "In pictures",
+    "title": "Field & camp scenes",
+    "lead": "A few moments from recent routes – forests, wetlands and savanna light across Tanzania.",
+    "images": [
+      { "src": "assets/images/home/gallery/01.jpg", "alt": "Birding stop on a southern Tanzania route" },
+      { "src": "assets/images/home/gallery/02.jpg", "alt": "Forest trail birding in Tanzania" },
+      { "src": "assets/images/home/gallery/03.jpg", "alt": "Safari vehicle on a birding circuit" },
+      { "src": "assets/images/home/gallery/04.jpg", "alt": "Wetland and savanna birding" },
+      { "src": "assets/images/home/gallery/05.jpg", "alt": "Guests scanning from the vehicle" },
+      { "src": "assets/images/home/gallery/06.jpg", "alt": "Eastern Arc forest understory" },
+      { "src": "assets/images/home/gallery/07.jpg", "alt": "Camp and field breakfast light" },
+      { "src": "assets/images/home/gallery/08.jpg", "alt": "Guide and guests on a woodland walk" }
+    ]
+  },
   "stickyQuote": {
-    "image": "endemics/sticky section.jpg",
+    "image": "assets/images/home/moments/sticky-02.jpg",
     "quote": "When the savanna opens, every window seat becomes a blind.",
     "cite": "Wildlife safari · Tanzania"
   },
@@ -71,28 +128,28 @@
     "ctaSecondary": { "label": "Explore birding", "href": "birding/index.html" },
     "collage": [
       {
-        "src": "endemics/perfect-moment-bird-watching-1536x872.jpg",
-        "alt": "Guests bird watching in Tanzania",
+        "src": "assets/images/home/diamond/upper-section-diamond.jpg",
+        "alt": "Tanzania birding and landscape",
         "slot": "top",
-        "objectPosition": "50% 40%"
+        "objectPosition": "50% 42%"
       },
       {
-        "src": "endemics/lilac-breasted-roller-birding-safari-768x602.jpg",
-        "alt": "Lilac-breasted roller",
+        "src": "assets/images/home/diamond/moments-01.jpg",
+        "alt": "Birding moment in Tanzania",
         "slot": "left",
-        "objectPosition": "62% 45%"
+        "objectPosition": "50% 45%"
       },
       {
-        "src": "endemics/Tanzania-Bird-Watching-Safaris-1536x862.jpg",
-        "alt": "Safari guests with binoculars",
+        "src": "assets/images/home/diamond/moments-side.jpg",
+        "alt": "Field time on an endemic birding route",
         "slot": "right",
-        "objectPosition": "48% 50%"
+        "objectPosition": "50% 48%"
       },
       {
         "src": "endemics/leons.jpg",
-        "alt": "Lions on safari, Tanzania",
+        "alt": "Leon Wanjala Nzota, lead guide",
         "slot": "bottom",
-        "objectPosition": "50% 30%"
+        "objectPosition": "50% 28%"
       }
     ]
   },

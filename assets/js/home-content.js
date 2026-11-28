@@ -32,10 +32,14 @@
     if (!mediaHost) return;
     mediaHost.innerHTML = slides
       .map((s, i) => {
-        const pos = s.objectPosition || "72% 42%";
+        const pos = s.objectPosition || "52% 42%";
+        const posMobile = s.objectPositionMobile || pos;
         const fetch = i === 0 ? ' fetchpriority="high"' : "";
-        return `<div class="hero-push-slide${i === 0 ? " is-active" : ""}" data-hero-push-slide data-duration="${s.durationMs || 12000}" data-slide-index="${i}" aria-hidden="${i === 0 ? "false" : "true"}">
-        <img src="${asset(s.image)}" alt="${escapeHtml(s.alt || "")}" decoding="${i === 0 ? "sync" : "async"}"${fetch} style="object-position: ${pos}" />
+        const variant = s.variant === "wildlife" ? " hero-push-slide--wildlife" : "";
+        const objStyle = `--hero-obj:${pos};--hero-obj-mobile:${posMobile}`;
+        return `<div class="hero-push-slide${i === 0 ? " is-active" : ""}${variant}" data-hero-push-slide data-duration="${s.durationMs || 12000}" data-slide-index="${i}" aria-hidden="${i === 0 ? "false" : "true"}">
+        <img src="${asset(s.image)}" alt="${escapeHtml(s.alt || "")}" decoding="${i === 0 ? "sync" : "async"}"${fetch} style="${objStyle}" />
+        <div class="hero-push-slide-scrim" aria-hidden="true"></div>
       </div>`;
       })
       .join("");
@@ -250,6 +254,47 @@
     </div>`;
   }
 
+  function renderMomentScroll(panels) {
+    if (!panels?.length) return "";
+  return `<section class="home-moments-scroll" aria-label="Safari moments in the field">
+      ${panels
+        .map(
+          (p, i) => `<article class="home-moments-scroll__block reveal-fade-up" data-reveal style="--moment-i:${i}">
+        <div class="home-moments-scroll__sticky" style="--moment-img: url('${asset(p.image)}')">
+          <div class="home-moments-scroll__scrim" aria-hidden="true"></div>
+        </div>
+        <div class="container home-moments-scroll__panel-wrap">
+          <div class="home-moments-scroll__panel">
+            <p class="eyebrow">${escapeHtml(p.eyebrow || "")}</p>
+            <h2 class="home-moments-scroll__title">${escapeHtml(p.title || "")}</h2>
+            <p class="home-moments-scroll__body">${escapeHtml(p.body || "")}</p>
+          </div>
+        </div>
+      </article>`
+        )
+        .join("")}
+    </section>`;
+  }
+
+  function renderFieldGallery(block) {
+    if (!block?.images?.length) return "";
+    const tiles = block.images
+      .map(
+        (img, i) => `<figure class="home-field-gallery__card reveal-fade-up" data-reveal style="--gal-i:${i}">
+        <img src="${asset(img.src)}" alt="${escapeHtml(img.alt || "")}" loading="lazy" decoding="async" width="480" height="360" />
+      </figure>`
+      )
+      .join("");
+    return `<div class="container home-field-gallery">
+      <header class="home-section-head home-section-head--center">
+        <p class="eyebrow reveal-fade-up" data-reveal>${escapeHtml(block.eyebrow || "Gallery")}</p>
+        <h2 class="section-title reveal-fade-up" id="field-gallery-heading" data-reveal>${escapeHtml(block.title || "")}</h2>
+        <p class="section-lead reveal-fade-up" data-reveal data-reveal-delay="80">${escapeHtml(block.lead || "")}</p>
+      </header>
+      <div class="home-field-gallery__grid reveal-stagger" data-reveal-stagger>${tiles}</div>
+    </div>`;
+  }
+
   function renderQuoteBand(quote, mediaHost, quoteEl, citeEl) {
     if (!quote) return;
     if (mediaHost) {
@@ -309,6 +354,12 @@
         const list = featured.length ? featured : fallback;
         accHost.innerHTML = window.EndemicUI.renderAccommodationGrid(list, asset, ACC_LABELS, accGalleries.galleries || {});
       }
+
+      const momentHost = mount.querySelector("[data-home-moment-scroll]");
+      if (momentHost) momentHost.innerHTML = renderMomentScroll(home.momentScrollPanels || []);
+
+      const galleryHost = mount.querySelector("[data-home-field-gallery]");
+      if (galleryHost) galleryHost.innerHTML = renderFieldGallery(home.fieldGallery);
 
       renderQuoteBand(
         home.stickyQuote,

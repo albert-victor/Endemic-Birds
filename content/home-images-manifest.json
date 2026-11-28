@@ -1,0 +1,90 @@
+{
+  "generatedAt": "2026-11-22T19:07:17.727Z",
+  "report": [
+    {
+      "rel": "assets/images/home/hero/slide-birding-1.jpg",
+      "bytes": 3894645,
+      "source": "slideshowed.JPG"
+    },
+    {
+      "rel": "assets/images/home/hero/slide-birding-2.jpg",
+      "bytes": 557633,
+      "source": "slideshowed2.jpg"
+    },
+    {
+      "rel": "assets/images/home/hero/slide-birding-3.jpg",
+      "bytes": 5185601,
+      "source": "slideshow2.JPG"
+    },
+    {
+      "rel": "assets/images/home/hero/slide-wildlife-1.jpg",
+      "bytes": 2212030,
+      "source": "_MG_5429.JPG"
+    },
+    {
+      "rel": "assets/images/home/diamond/upper-section-diamond.jpg",
+      "bytes": 5368121,
+      "source": "upper-section-diamond.JPG"
+    },
+    {
+      "rel": "assets/images/home/diamond/moments-01.jpg",
+      "bytes": 3539589,
+      "source": "moments-01.JPG"
+    },
+    {
+      "rel": "assets/images/home/diamond/moments-side.jpg",
+      "bytes": 695289,
+      "source": "moments3.jpg"
+    },
+    {
+      "rel": "assets/images/home/moments/sticky-01.jpg",
+      "bytes": 3769602,
+      "source": "moments02.JPG"
+    },
+    {
+      "rel": "assets/images/home/moments/sticky-02.jpg",
+      "bytes": 1936649,
+      "source": "_MG_6189.JPG"
+    },
+    {
+      "rel": "assets/images/home/gallery/01.jpg",
+      "bytes": 3939996,
+      "source": "_MG_8258.JPG"
+    },
+    {
+      "rel": "assets/images/home/gallery/02.jpg",
+      "bytes": 3788688,
+      "source": "_MG_8427.JPG"
+    },
+    {
+      "rel": "assets/images/home/gallery/03.jpg",
+      "bytes": 2316772,
+      "source": "_MG_9042.JPG"
+    },
+    {
+      "rel": "assets/images/home/gallery/04.jpg",
+      "bytes": 1127724,
+      "source": "_MG_9095.JPG"
+    },
+    {
+      "rel": "assets/images/home/gallery/05.jpg",
+      "bytes": 3428184,
+      "source": "_MG_9781.JPG"
+    },
+    {
+      "rel": "assets/images/home/gallery/06.jpg",
+      "bytes": 3130164,
+      "source": "_MG_9881.JPG"
+    },
+    {
+      "rel": "assets/images/home/gallery/07.jpg",
+      "bytes": 6989770,
+      "source": "IMG_6772.JPG"
+    },
+    {
+      "rel": "assets/images/home/gallery/08.jpg",
+      "bytes": 6070205,
+      "source": "IMG_6927.JPG"
+    }
+  ]
+}

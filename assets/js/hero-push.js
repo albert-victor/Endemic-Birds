@@ -1,5 +1,34 @@
 (function () {
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const HERO_CTA_STYLES = ["outline", "gold", "solid", "wildlife"];
+
+  function applyHeroCtaStyle(cta, styleKey) {
+    if (!cta) return;
+    HERO_CTA_STYLES.forEach((k) => cta.classList.remove(`btn-rect--hero-${k}`));
+    const key = HERO_CTA_STYLES.includes(styleKey) ? styleKey : "outline";
+    cta.classList.add(`btn-rect--hero-${key}`);
+  }
+
+  function playHeroCopyTransition(panel, afterUpdate) {
+    if (!panel) {
+      afterUpdate?.();
+      return;
+    }
+    if (reduceMotion) {
+      afterUpdate?.();
+      panel.classList.remove("is-hero-copy-out", "is-hero-copy-anim");
+      panel.classList.add("is-hero-copy-anim");
+      return;
+    }
+    panel.classList.remove("is-hero-copy-anim");
+    panel.classList.add("is-hero-copy-out");
+    window.setTimeout(() => {
+      afterUpdate?.();
+      panel.classList.remove("is-hero-copy-out");
+      void panel.offsetWidth;
+      panel.classList.add("is-hero-copy-anim");
+    }, 220);
+  }
 
   function updateHeroCopy(index) {
     const slides = window.__HERO_SLIDES;
@@ -14,46 +43,57 @@
     const lead = root.querySelector("[data-hero-lead]");
     const cta = root.querySelector("[data-hero-cta]");
     const ctaText = root.querySelector("[data-hero-cta-text]");
+    const copyPanel = root.querySelector("[data-hero-copy-panel]");
 
     const titleHost = root.querySelector("[data-hero-title]");
     const rawLines = Array.isArray(s.titleLines)
       ? s.titleLines
       : [s.titleLine1, s.titleLine2].filter((l) => String(l || "").trim());
     const lines = rawLines.map((l) => String(l).trim()).filter(Boolean);
-    if (titleHost) {
-      titleHost.innerHTML = lines
-        .map(
-          (line, i) =>
-            `<span class="hero-push-title-line${i === lines.length - 1 && lines.length > 1 ? " hero-push-title-line--last" : ""}">${line.replace(/&/g, "&amp;").replace(/</g, "&lt;")}</span>`
-        )
-        .join("");
-    } else if (titleA) {
-      titleA.textContent = lines[0] || "Discover Tanzania through its birds";
-      if (titleB) {
-        const line2 = lines[1] || "";
-        if (line2) {
-          titleB.textContent = line2;
-          titleB.hidden = false;
-          titleB.removeAttribute("aria-hidden");
-          titleB.classList.remove("is-hidden");
-        } else {
-          titleB.textContent = "";
-          titleB.hidden = true;
-          titleB.setAttribute("aria-hidden", "true");
-          titleB.classList.add("is-hidden");
+    const applySlideText = () => {
+      if (titleHost) {
+        titleHost.innerHTML = lines
+          .map(
+            (line, i) =>
+              `<span class="hero-push-title-line${i === lines.length - 1 && lines.length > 1 ? " hero-push-title-line--last" : ""}">${line.replace(/&/g, "&amp;").replace(/</g, "&lt;")}</span>`
+          )
+          .join("");
+      } else if (titleA) {
+        titleA.textContent = lines[0] || "Discover Tanzania through its birds";
+        if (titleB) {
+          const line2 = lines[1] || "";
+          if (line2) {
+            titleB.textContent = line2;
+            titleB.hidden = false;
+            titleB.removeAttribute("aria-hidden");
+            titleB.classList.remove("is-hidden");
+          } else {
+            titleB.textContent = "";
+            titleB.hidden = true;
+            titleB.setAttribute("aria-hidden", "true");
+            titleB.classList.add("is-hidden");
+          }
         }
       }
-    }
-    if (lead) lead.textContent = s.lead || "";
-    if (cta && s.ctaHref) {
-      const prefix = window.__ASSET_PREFIX__ || "";
-      cta.href = s.ctaHref.startsWith("http") ? s.ctaHref : prefix + s.ctaHref.replace(/^\//, "");
-    }
-    if (ctaText) ctaText.textContent = s.ctaText || "Explore birding safaris";
+      if (lead) lead.textContent = s.lead || "";
+      if (cta && s.ctaHref) {
+        const prefix = window.__ASSET_PREFIX__ || "";
+        cta.href = s.ctaHref.startsWith("http") ? s.ctaHref : prefix + s.ctaHref.replace(/^\//, "");
+      }
+      if (ctaText) ctaText.textContent = s.ctaText || "Explore birding safaris";
+      applyHeroCtaStyle(cta, s.ctaStyle || (s.variant === "wildlife" ? "wildlife" : "outline"));
+      root.dataset.heroSlideVariant = s.variant || "birding";
+    };
 
-    root.classList.remove("is-copy-fade");
-    void root.offsetWidth;
-    root.classList.add("is-copy-fade");
+    const heroRoot = document.querySelector("[data-hero-push]");
+    const allowTransition = heroRoot?.classList.contains("is-ready");
+
+    if (!allowTransition) {
+      applySlideText();
+      return;
+    }
+
+    playHeroCopyTransition(copyPanel, applySlideText);
   }
 
   window.updateHeroCopy = updateHeroCopy;

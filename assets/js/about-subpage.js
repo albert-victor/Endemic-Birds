@@ -263,7 +263,35 @@
         return;
       } else if (slug === "leons-mlawila") {
         body = renderLeonsProfile(page);
-      } else if (slug === "gallery" || page.status === "maintenance") {
+      } else if (slug === "gallery") {
+        body = null;
+        fetch(asset("content/home.json"))
+          .then((r) => r.json())
+          .then((home) => {
+            const images = home.fieldGallery?.images || [];
+            const grid = images
+              .map(
+                (img) => `<figure class="about-gallery-card" role="listitem">
+                <img src="${asset(img.src)}" alt="${escapeHtml(img.alt || "")}" loading="lazy" decoding="async" width="640" height="480" />
+              </figure>`
+              )
+              .join("");
+            mount.innerHTML = `<header class="about-sub-head">
+          <p class="eyebrow">${escapeHtml(page.eyebrow)}</p>
+          <h1 class="about-sub-title">${escapeHtml(page.title)}</h1>
+          <p class="about-sub-lead">${escapeHtml(page.lead)}</p>
+        </header>
+        <div class="about-gallery-grid" role="list">${grid || `<p class="about-sub-note">Gallery images loading soon.</p>`}</div>
+        ${renderRelated(page.related)}
+        <p class="about-sub-actions">
+          <a class="btn btn-solid" href="${asset("plan-your-trip/index.html")}">Enquire</a>
+          <a class="text-link" href="${asset("about/index.html")}">← About overview</a>
+        </p>`;
+            mount.removeAttribute("aria-busy");
+            document.dispatchEvent(new CustomEvent("site:content-rendered"));
+          })
+          .catch(console.error);
+      } else if (page.status === "maintenance") {
         body = `<header class="about-sub-head">
           <p class="eyebrow">${escapeHtml(page.eyebrow)}</p>
           <h1 class="about-sub-title">${escapeHtml(page.title)}</h1>
