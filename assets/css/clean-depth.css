@@ -1,9 +1,9 @@
 /* Sitewide: warm paper, no drop shadows, depth via border + fill hover */
 
 :root {
-  --color-paper: #faf9f7;
-  --color-bg: #faf9f7;
-  --color-bg-muted: #faf9f7;
+  --color-paper: #fdfdfc;
+  --color-bg: #fdfdfc;
+  --color-bg-muted: #f5f5f4;
   --shadow-soft: none;
   --shadow-nav: none;
   --depth-line: 1px solid rgba(107, 95, 82, 0.18);
@@ -331,4 +331,83 @@ body,
     opacity: 1;
     transform: translateY(0);
   }
+}
+
+/* ── No drop shadows sitewide (depth = border, fill, outline) ── */
+body,
+body *::before,
+body *::after,
+body * {
+  box-shadow: none !important;
+}
+
+:is(a, button, input, select, textarea, summary, [tabindex]:not([tabindex="-1"])):focus-visible {
+  outline: 2px solid rgba(196, 160, 98, 0.72) !important;
+  outline-offset: 2px;
+}
+
+/* Cards & panels – hover without lift/shadow */
+.dest-card:hover,
+.pkg-corp-card:hover,
+.dest-script-card:hover,
+.card-v1:hover,
+.pkg-ind-sheet:hover,
+.pkg-bento-tile:hover,
+.review-card:hover,
+.theme-rec-card:hover,
+.tour-card:hover,
+.why-bullet:hover,
+.catalog-grid .pkg-corp-card:hover,
+.dest-card-editorial:hover {
+  transform: none !important;
+  border-color: var(--color-forest) !important;
+}
+
+.dest-ind-spot__like svg,
+.pkg-ind-sheet__like svg {
+  filter: none !important;
+}
+
+.site-search-panel,
+.leon-chat__panel,
+.leon-chat__bubble--in,
+.filters-bar,
+.inquiry-panel,
+.nav-dropdown,
+.nav-mega {
+  border: var(--depth-line) !important;
+}
+
+.pkg-corp-card::after {
+  opacity: 0 !important;
+}
+
+.pkg-corp-card:hover::after {
+  opacity: 0 !important;
+}
+
+/* Exception: floating destination spot cards (ivory cap on white – needs soft lift) */
+body .dest-ind-spot__img {
+  box-shadow: 0 6px 20px rgba(44, 36, 28, 0.08) !important;
+}
+
+body .dest-ind-spot__cap {
+  box-shadow:
+    0 10px 28px rgba(44, 36, 28, 0.1),
+    0 2px 8px rgba(44, 36, 28, 0.06) !important;
+}
+
+body .dest-ind-spot__tag {
+  box-shadow: 0 2px 8px rgba(44, 36, 28, 0.08) !important;
+}
+
+body .dest-ind-spot:hover .dest-ind-spot__cap {
+  box-shadow:
+    0 14px 34px rgba(44, 36, 28, 0.12),
+    0 4px 10px rgba(44, 36, 28, 0.07) !important;
+}
+
+body .dest-ind-spot:hover {
+  transform: translateY(-3px) !important;
+  border-color: transparent !important;
 }

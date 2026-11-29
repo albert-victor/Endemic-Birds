@@ -2,9 +2,10 @@
 @import url("card-alts.css");
 
 :root {
-  --color-bg: #faf9f7;
-  --color-bg-muted: #faf9f7;
-  --color-paper: #faf9f7;
+  /* Neutral warm white – reads clear on screen, not blue/green cast, not harsh #fff */
+  --color-bg: #fdfdfc;
+  --color-bg-muted: #f5f5f4;
+  --color-paper: #fdfdfc;
   --color-forest: #3a342e;
   --color-forest-deep: #2c241c;
   --color-gold: #c4a062;
@@ -36,8 +37,8 @@
   --ease-spring: cubic-bezier(0.34, 1.2, 0.64, 1);
   --depth-inset-top: inset 0 1px 0 rgba(255, 255, 255, 0.72);
   --depth-inset-press: inset 0 2px 0 rgba(58, 52, 46, 0.06);
-  --shadow-soft: 0 24px 60px rgba(18, 40, 32, 0.08);
-  --shadow-nav: 0 8px 32px rgba(18, 40, 32, 0.12);
+  --shadow-soft: none;
+  --shadow-nav: none;
 }
 
 *,
@@ -49,6 +50,7 @@
 html {
   scroll-behavior: smooth;
   overflow-x: clip;
+  background-color: var(--color-paper);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -801,39 +803,8 @@ body.has-reveal-nav .site-header:not(.is-nav-reveal-visible) .nav-menu-btn-lines
     gap: clamp(0.2rem, 0.85svh, 0.34rem);
   }
 
-  .nav-drawer .nav-drawer-tile {
-    font-size: clamp(0.92rem, 2.85vw, 1.02rem);
-    min-height: var(--nav-drawer-row);
-    padding: 0.48rem 0.72rem;
-    border-radius: 0.75rem;
-  }
-
-  .nav-drawer .nav-drawer-secondary .nav-drawer-tile {
-    font-size: clamp(0.86rem, 2.55vw, 0.94rem);
-    min-height: calc(var(--nav-drawer-row) - 0.08rem);
-    padding: 0.42rem 0.72rem;
-    font-weight: 600;
-  }
-
-  .nav-drawer-divider {
-    height: 1px;
-    margin: 0.12rem 0;
-  }
-
   .nav-drawer-foot {
     padding-top: 0.45rem;
-  }
-
-  .nav-drawer-note {
-    display: none;
-  }
-
-  .nav-drawer-book {
-    font-size: 0.82rem;
-    width: 100%;
-    justify-content: center;
-    min-height: 2.5rem;
-    padding: 0.55rem 0.85rem;
   }
 }
 
@@ -959,7 +930,6 @@ body.nav-drawer-open {
 .btn-interactive:hover,
 .btn-solid:not(.btn-nav-cta):hover {
   transform: scale(0.97);
-  box-shadow: 0 8px 22px rgba(44, 36, 28, 0.14);
 }
 
 .btn-interactive:active,
@@ -974,8 +944,7 @@ body.nav-drawer-open {
   gap: 0.35rem;
   background: var(--color-white);
   color: var(--color-taupe);
-  border-color: transparent;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+  border-color: rgba(107, 95, 82, 0.22);
 }
 
 .btn-nav-cta i {
@@ -988,10 +957,10 @@ body.nav-drawer-open {
 }
 
 .btn-nav-cta:hover {
-  background: #fff;
-  color: var(--color-forest-deep);
-  transform: translateY(-1px);
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.16);
+  background: var(--color-forest);
+  color: #fff;
+  border-color: var(--color-forest);
+  transform: none;
 }
 
 .btn-nav-cta:hover i {
@@ -1277,15 +1246,15 @@ body.nav-drawer-open {
   border-radius: var(--radius-lg);
   background: var(--color-white);
   overflow: hidden;
-  box-shadow: 0 4px 24px rgba(18, 40, 32, 0.06);
+  border: 1px solid var(--color-border);
   transition:
     transform 0.5s var(--ease-out),
-    box-shadow 0.5s var(--ease-out);
+    border-color 0.35s var(--ease-out);
 }
 
 .dest-card:hover {
-  transform: translateY(-6px);
-  box-shadow: var(--shadow-soft);
+  transform: none;
+  border-color: var(--color-forest);
 }
 
 .dest-card-link {
@@ -2348,7 +2317,7 @@ body.site-search-open {
 
 /* –– Extended system: multi-page, editorial, motion –– */
 :root {
-  --color-ivory: #f7f4ed;
+  --color-ivory: #f8f8f7;
   --color-earth: #8a7355;
 }
 
@@ -2559,7 +2528,7 @@ body.site-search-open {
   height: 100dvh;
   height: 100svh;
   padding: max(1rem, env(safe-area-inset-top)) 1rem 0;
-  background: linear-gradient(165deg, #fffefb 0%, var(--color-bg) 48%, #f3efe8 100%);
+  background: linear-gradient(165deg, #ffffff 0%, var(--color-paper) 52%, var(--color-bg-muted) 100%);
   border-right: 1.5px solid rgba(107, 95, 82, 0.22);
   box-shadow: inset -1px 0 0 rgba(255, 255, 255, 0.85);
   transform: translate3d(-104%, 0, 0);
@@ -3004,7 +2973,6 @@ a.nav-drawer-tile[aria-current="page"],
   border-radius: 1rem;
   background: rgba(255, 252, 247, 0.97);
   border: 1px solid var(--color-border);
-  box-shadow: 0 18px 48px rgba(44, 36, 28, 0.14);
   backdrop-filter: blur(16px);
   opacity: 0;
   visibility: hidden;
@@ -4627,9 +4595,8 @@ a.nav-drawer-tile[aria-current="page"],
 }
 
 .pkg-corp-card:hover {
-  transform: translateY(-8px);
-  box-shadow: 0 22px 48px rgba(44, 36, 28, 0.12);
-  border-color: rgba(196, 154, 58, 0.35);
+  transform: none;
+  border-color: var(--color-forest);
 }
 
 .pkg-corp-card:hover::after {
@@ -4705,7 +4672,7 @@ a.nav-drawer-tile[aria-current="page"],
   color: var(--color-text);
   border-radius: 999px;
   backdrop-filter: blur(8px);
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+  border: 1px solid rgba(107, 95, 82, 0.12);
 }
 
 .pkg-corp-body {

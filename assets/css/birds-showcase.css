@@ -13,7 +13,7 @@
   display: flex;
   flex-direction: column;
   scroll-margin-top: 4rem;
-  background: var(--color-paper, #faf9f7);
+  background: var(--color-paper, #fdfdfc);
   overflow: hidden;
 }
 
@@ -78,7 +78,12 @@
 
 @media (max-width: 899px) {
   .birds-showcase__stage {
-    grid-template-rows: 1fr auto;
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+    height: auto;
+    min-height: 0;
+    overflow: visible;
   }
 }
 
@@ -326,7 +331,7 @@
   height: auto;
   padding: 0.55rem 0.6rem 0.65rem;
   border-radius: 0.85rem;
-  background: var(--color-paper, #faf9f7);
+  background: var(--color-paper, #fdfdfc);
   border: 1px solid rgba(28, 74, 58, 0.14);
   box-shadow: 0 10px 28px rgba(15, 38, 30, 0.08);
   flex-shrink: 0;
@@ -836,4 +841,185 @@
 
 .birds-showcase--detail-open .birds-showcase__carousel {
   pointer-events: none;
+}
+
+/* Mobile – scrollable section, readable type (not locked to 100vh) */
+@media (max-width: 899px) {
+  .birds-showcase-section {
+    height: auto;
+    max-height: none;
+    min-height: 0;
+    overflow: visible;
+    scroll-margin-top: 3.5rem;
+  }
+
+  .birds-showcase-section.home-section {
+    padding-top: clamp(2.25rem, 6vw, 3rem);
+    padding-bottom: clamp(2.75rem, 8vw, 4rem);
+  }
+
+  .birds-showcase-section .birds-showcase-head {
+    margin-bottom: 1rem;
+    padding-top: 0;
+    width: 100%;
+    max-width: 100%;
+    padding-inline: var(--gutter, 1rem);
+    box-sizing: border-box;
+  }
+
+  .birds-showcase-section .birds-showcase-head .section-title,
+  .birds-showcase-section .birds-showcase-head .section-title--wide {
+    max-width: 100%;
+    font-size: clamp(1.55rem, 7.2vw, 2rem);
+    line-height: 1.14;
+  }
+
+  .birds-showcase-section .birds-showcase-head .section-lead {
+    font-size: clamp(0.92rem, 3.8vw, 1rem);
+    line-height: 1.55;
+    max-width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .birds-showcase-section [data-bird-of-day] {
+    flex: none;
+    height: auto;
+    min-height: 0;
+    width: 100%;
+    padding-inline: var(--gutter, 1rem);
+    box-sizing: border-box;
+  }
+
+  .birds-showcase {
+    height: auto;
+    min-height: 0;
+    max-height: none;
+  }
+
+  .birds-showcase__viewport {
+    height: auto;
+    min-height: 0;
+    padding: 0 0 0.25rem;
+    gap: 0.75rem;
+  }
+
+  .birds-showcase__stage.container {
+    width: 100%;
+    max-width: 100%;
+    padding-inline: 0;
+  }
+
+  .birds-showcase__carousel {
+    flex: none;
+    order: 1;
+    width: 100%;
+    height: auto;
+    min-height: clamp(15.5rem, 58vw, 22rem);
+    max-height: min(82vw, 26rem);
+    aspect-ratio: 5 / 6;
+  }
+
+  .birds-showcase__daily {
+    order: 2;
+    width: 100%;
+    flex-shrink: 0;
+    padding: 0.8rem 0.9rem 0.9rem;
+  }
+
+  .birds-showcase__slide-caption {
+    left: 0;
+    right: 0;
+    padding: 0.85rem 1rem 3.1rem;
+    max-width: none;
+  }
+
+  .birds-showcase__slide-title {
+    font-size: clamp(1.28rem, 6.2vw, 1.62rem);
+    line-height: 1.12;
+  }
+
+  .birds-showcase__slide-sci {
+    margin: 0.25rem 0 0.45rem;
+    font-size: 0.84rem;
+    line-height: 1.35;
+  }
+
+  .birds-showcase__slide-tease {
+    margin-bottom: 0.65rem;
+    font-size: 0.86rem;
+    line-height: 1.48;
+    -webkit-line-clamp: 4;
+  }
+
+  .birds-showcase__info {
+    width: 2.85rem;
+    height: 2.85rem;
+  }
+
+  .birds-showcase__info i {
+    font-size: 1.2rem;
+  }
+
+  .birds-showcase__controls {
+    bottom: 0.55rem;
+    padding: 0.3rem 0.45rem;
+  }
+
+  .birds-showcase__daily-media {
+    height: clamp(7.25rem, 32vw, 11rem);
+  }
+
+  .birds-showcase__daily-body {
+    margin-top: 0.6rem;
+    padding: 0.55rem 2.35rem 0 0;
+  }
+
+  .birds-showcase__daily-name {
+    font-size: clamp(1.08rem, 4.8vw, 1.22rem);
+    line-height: 1.22;
+  }
+
+  .birds-showcase__daily-sci {
+    font-size: 0.84rem;
+    line-height: 1.35;
+  }
+
+  .birds-showcase__daily-tease {
+    font-size: 0.86rem;
+    line-height: 1.48;
+    -webkit-line-clamp: 3;
+  }
+
+  .birds-showcase__detail {
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    padding:
+      max(0.65rem, env(safe-area-inset-top))
+      max(0.65rem, env(safe-area-inset-right))
+      max(0.85rem, env(safe-area-inset-bottom))
+      max(0.65rem, env(safe-area-inset-left));
+    align-items: flex-end;
+  }
+
+  .birds-showcase__detail-card {
+    width: 100%;
+    max-width: none;
+    max-height: min(78vh, 32rem);
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    margin-bottom: 0.15rem;
+  }
+
+  .birds-showcase__detail-card--compact h3 {
+    font-size: clamp(1.15rem, 5vw, 1.28rem);
+    line-height: 1.18;
+  }
+
+  .birds-showcase__detail-card--compact .birds-showcase__detail-lead {
+    font-size: 0.86rem;
+    line-height: 1.48;
+    -webkit-line-clamp: 4;
+  }
 }

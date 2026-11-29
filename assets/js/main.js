@@ -60,6 +60,13 @@
         header.classList.remove("is-clear-of-hero");
       }
 
+      if (hero?.classList.contains("hero-push") && document.body.dataset.nav === "home") {
+        const pastHero = y >= Math.max(heroEnd - 24, 0);
+        document.body.classList.toggle("is-past-home-hero", pastHero);
+      } else {
+        document.body.classList.remove("is-past-home-hero");
+      }
+
       const navHiddenForReveal = header.classList.contains("is-nav-reveal-hidden");
       if (navHiddenForReveal || isDrawerOpen()) {
         header.classList.remove("is-hidden");
@@ -160,6 +167,7 @@
         drawer?.classList.remove("nav-drawer-stagger");
         void drawer?.offsetWidth;
         drawer?.classList.add("nav-drawer-stagger");
+        window.initNavMotion?.();
       } else {
         drawer?.classList.remove("nav-drawer-stagger");
         setHeaderState();
@@ -185,20 +193,45 @@
     document.querySelector("[data-nav-drawer-close]")?.addEventListener("click", () => setDrawer(false));
     drawer?.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => setDrawer(false)));
 
-    drawer?.querySelectorAll("[data-drawer-accordion]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const group = btn.closest(".nav-drawer-group");
-        if (!group) return;
-        const open = !group.classList.contains("is-open");
-        drawer.querySelectorAll(".nav-drawer-group.is-open").forEach((g) => {
-          if (g === group) return;
-          g.classList.remove("is-open");
-          g.querySelector("[data-drawer-accordion]")?.setAttribute("aria-expanded", "false");
-        });
-        group.classList.toggle("is-open", open);
-        btn.setAttribute("aria-expanded", open ? "true" : "false");
+    function clearSubReveal(sub) {
+      sub?.querySelectorAll(".nav-drawer-sub-reveal").forEach((li) => li.classList.remove("nav-drawer-sub-reveal"));
+    }
+
+    function revealSubItems(sub) {
+      if (!sub) return;
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      clearSubReveal(sub);
+      sub.querySelectorAll(":scope > li").forEach((li, i) => {
+        li.style.setProperty("--nav-sub-i", String(i));
+        void li.offsetWidth;
+        li.classList.add("nav-drawer-sub-reveal");
       });
-    });
+    }
+
+    function bindDrawerAccordions() {
+      drawer?.querySelectorAll("[data-drawer-accordion]").forEach((btn) => {
+        if (btn.dataset.drawerAccBound) return;
+        btn.dataset.drawerAccBound = "1";
+        btn.addEventListener("click", () => {
+          const group = btn.closest(".nav-drawer-group");
+          if (!group) return;
+          const open = !group.classList.contains("is-open");
+          drawer.querySelectorAll(".nav-drawer-group.is-open").forEach((g) => {
+            if (g === group) return;
+            g.classList.remove("is-open");
+            g.querySelector("[data-drawer-accordion]")?.setAttribute("aria-expanded", "false");
+            clearSubReveal(g.querySelector(".nav-drawer-sub"));
+          });
+          group.classList.toggle("is-open", open);
+          btn.setAttribute("aria-expanded", open ? "true" : "false");
+          const sub = group.querySelector(".nav-drawer-sub");
+          if (open) revealSubItems(sub);
+          else clearSubReveal(sub);
+        });
+      });
+    }
+
+    bindDrawerAccordions();
 
     navPanel?.querySelectorAll("a").forEach((link) => {
       link.addEventListener("click", () => closeDropdowns());

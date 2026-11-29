@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mobile navigation styles – demo | Endemic Birds</title>
+    <meta name="robots" content="noindex,nofollow" />
+    <meta
+      name="description"
+      content="Compare four mobile menu layouts before rolling one out on endemicbirds.co.tz."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Marck+Script&display=swap" rel="stylesheet" />
+    <base href="/demo/mobile-nav/" />
+    <link rel="stylesheet" href="/preview-luxury/fonts.css" />
+    <link rel="stylesheet" href="/preview-luxury/fonts/futura-pt.css" />
+    <link rel="stylesheet" href="/assets/css/typography-site.css" />
+    <link rel="stylesheet" href="/assets/css/styles.css" />
+    <link rel="stylesheet" href="/demo/mobile-nav/mobile-nav-demo.css" />
+  </head>
+  <body class="mdemo-page">
+    <p class="mdemo-banner" role="status">
+      <strong>Demo only</strong> – chagua mtindo wa mobile menu (hamburger drawer). Huu si menu ya live site bado.
+      Linganisha na <a href="/index.html">home</a> kwenye simu. Fungua
+      <a href="/demo/mobile-nav/"><strong>/demo/mobile-nav/</strong></a> (slash mwisho inasaidia pia). Baada ya kuidhinisha, tutaunganisha kwenye
+      <code>layout.js</code> + <code>styles.css</code>.
+    </p>
+
+    <header class="mdemo-intro">
+      <h1>Mobile navbar – style options</h1>
+      <p>
+        Desktop rail inatumia <strong>Marck Script</strong>, hub cards kwa Destinations, na mega panels kwa About/Wildlife.
+        Mobile ya sasa ina <em>pill tiles</em> na orodha ya pili inayorudia viungo – ndiyo maana inaonekana kubwa na
+        isiyo na mpangilio.
+      </p>
+      <div class="mdemo-legend" role="note">
+        <strong>A</strong> = live sasa (tiles + secondary block) ·
+        <strong>B</strong> = rail list (flat, script labels) ·
+        <strong>C</strong> = hub thumbnails kama desktop ·
+        <strong>D</strong> = minimal (primary + accordion tu, search/footer links badala ya tiles 8)
+      </div>
+      <div class="mdemo-picker" data-mdemo-picker role="group" aria-label="Pick one style on small screens">
+        <button type="button" data-mdemo-pick="a" aria-pressed="true">A · Current</button>
+        <button type="button" data-mdemo-pick="b" aria-pressed="false">B · Rail list</button>
+        <button type="button" data-mdemo-pick="c" aria-pressed="false">C · Hub cards</button>
+        <button type="button" data-mdemo-pick="d" aria-pressed="false">D · Minimal</button>
+      </div>
+    </header>
+
+    <div class="mdemo-grid">
+      <article class="mdemo-card mdemo-a" data-mdemo-id="a" data-mdemo-active>
+        <header class="mdemo-card-head">
+          <h2>A · Current (live)</h2>
+          <p>Kila kiungo kwenye boksi; About/Wildlife accordion; divider na tiles 8 za ziada.</p>
+        </header>
+        <div class="mdemo-phone" aria-hidden="true">
+          <div class="mdemo-phone-notch"></div>
+          <div class="mdemo-phone-screen">
+            <div class="mdemo-mini-bar">
+              <img src="/assets/images/from-live-site/brand/bird-logo.png" alt="" width="120" height="28" />
+              <div class="mdemo-mini-bar-icons">
+                <span class="mdemo-pill-icon" aria-hidden="true">⌕</span>
+                <span class="mdemo-pill-icon" aria-hidden="true">≡</span>
+              </div>
+            </div>
+          </div>
+          <aside class="mdemo-drawer">
+            <div class="mdemo-drawer-head">
+              <span>Menu</span>
+              <span class="mdemo-x" aria-hidden="true">×</span>
+            </div>
+            <div class="mdemo-scroll">
+              <a class="mdemo-tile is-active" href="#">Home</a>
+              <a class="mdemo-tile" href="#">Birding</a>
+              <div class="mdemo-group is-open">
+                <button type="button" class="mdemo-tile" data-mdemo-acc aria-expanded="true">Destinations</button>
+                <div class="mdemo-sub">
+                  <a href="#">
+                    Birding destinations
+                    <span class="mdemo-sub-desc">Forests &amp; circuits</span>
+                  </a>
+                  <a href="#">
+                    Wildlife destinations
+                    <span class="mdemo-sub-desc">Parks &amp; areas</span>
+                  </a>
+                </div>
+              </div>
+              <a class="mdemo-tile" href="#">Accommodation</a>
+              <div class="mdemo-group">
+                <button type="button" class="mdemo-tile" data-mdemo-acc aria-expanded="false">Wildlife</button>
+                <div class="mdemo-sub" hidden></div>
+              </div>
+              <div class="mdemo-group">
+                <button type="button" class="mdemo-tile" data-mdemo-acc aria-expanded="false">About</button>
+                <div class="mdemo-sub" hidden></div>
+              </div>
+              <div class="mdemo-divider" aria-hidden="true"></div>
+              <a class="mdemo-tile mdemo-small" href="#">Booking &amp; Enquiries</a>
+              <a class="mdemo-tile mdemo-small" href="#">Accommodation</a>
+              <a class="mdemo-tile mdemo-small" href="#">Special birds</a>
+              <a class="mdemo-tile mdemo-small" href="#">All Safari Packages</a>
+              <a class="mdemo-tile mdemo-small" href="#">All destinations</a>
+              <a class="mdemo-tile mdemo-small" href="#">Birding + Wildlife</a>
+              <a class="mdemo-tile mdemo-small" href="#">Terms &amp; policies</a>
+              <a class="mdemo-tile mdemo-small" href="#">Contact</a>
+            </div>
+            <div class="mdemo-foot">
+              <a class="mdemo-book" href="#">Book a safari</a>
+            </div>
+          </aside>
+        </div>
+      </article>
+
+      <article class="mdemo-card mdemo-b" data-mdemo-id="b">
+        <header class="mdemo-card-head">
+          <h2>B · Rail list</h2>
+          <p>Fonti na hisia ya desktop; hakuna boksi kwa kila link; viungo vya chini = text row.</p>
+        </header>
+        <div class="mdemo-phone" aria-hidden="true">
+          <div class="mdemo-phone-notch"></div>
+          <div class="mdemo-phone-screen">
+            <div class="mdemo-mini-bar">
+              <img src="/assets/images/from-live-site/brand/bird-logo.png" alt="" width="120" height="28" />
+              <div class="mdemo-mini-bar-icons">
+                <span class="mdemo-pill-icon" aria-hidden="true">⌕</span>
+                <span class="mdemo-pill-icon" aria-hidden="true">≡</span>
+              </div>
+            </div>
+          </div>
+          <aside class="mdemo-drawer">
+            <div class="mdemo-drawer-head">
+              <span>Navigate</span>
+              <span class="mdemo-x" aria-hidden="true">×</span>
+            </div>
+            <div class="mdemo-scroll">
+              <a class="mdemo-row is-active" href="#">Home</a>
+              <a class="mdemo-row" href="#">Birding</a>
+              <div class="mdemo-group is-open">
+                <button type="button" class="mdemo-row" data-mdemo-acc aria-expanded="true">
+                  Destinations <span class="mdemo-chev" aria-hidden="true"></span>
+                </button>
+                <div class="mdemo-sub">
+                  <a href="#">Birding destinations</a>
+                  <a href="#">Wildlife destinations</a>
+                </div>
+              </div>
+              <a class="mdemo-row" href="#">Accommodation</a>
+              <div class="mdemo-group">
+                <button type="button" class="mdemo-row" data-mdemo-acc aria-expanded="false">
+                  Wildlife <span class="mdemo-chev" aria-hidden="true"></span>
+                </button>
+                <div class="mdemo-sub" hidden>
+                  <a href="#">Great Migration</a>
+                  <a href="#">Northern Icons</a>
+                  <a href="#">All activities →</a>
+                </div>
+              </div>
+              <div class="mdemo-group">
+                <button type="button" class="mdemo-row" data-mdemo-acc aria-expanded="false">
+                  About <span class="mdemo-chev" aria-hidden="true"></span>
+                </button>
+                <div class="mdemo-sub" hidden>
+                  <p class="mdemo-kicker">The company</p>
+                  <a href="#">About Us</a>
+                  <a href="#">Why Choose Us</a>
+                  <p class="mdemo-kicker">Field and planning</p>
+                  <a href="#">Trip Reports</a>
+                  <a href="#">Gallery</a>
+                </div>
+              </div>
+              <div class="mdemo-util">
+                <a href="#">Enquire</a>
+                <a href="#">Packages</a>
+                <a href="#">Contact</a>
+                <a href="#">Policies</a>
+              </div>
+            </div>
+            <div class="mdemo-foot">
+              <a class="mdemo-book" href="#">Book a safari</a>
+            </div>
+          </aside>
+        </div>
+      </article>
+
+      <article class="mdemo-card mdemo-c" data-mdemo-id="c">
+        <header class="mdemo-card-head">
+          <h2>C · Hub cards</h2>
+          <p>Destinations accordion ina picha + maelezo kama desktop dropdown hub.</p>
+        </header>
+        <div class="mdemo-phone" aria-hidden="true">
+          <div class="mdemo-phone-notch"></div>
+          <div class="mdemo-phone-screen">
+            <div class="mdemo-mini-bar">
+              <img src="/assets/images/from-live-site/brand/bird-logo.png" alt="" width="120" height="28" />
+              <div class="mdemo-mini-bar-icons">
+                <span class="mdemo-pill-icon" aria-hidden="true">⌕</span>
+                <span class="mdemo-pill-icon" aria-hidden="true">≡</span>
+              </div>
+            </div>
+          </div>
+          <aside class="mdemo-drawer">
+            <div class="mdemo-drawer-head">
+              <span>Menu</span>
+              <span class="mdemo-x" aria-hidden="true">×</span>
+            </div>
+            <div class="mdemo-scroll">
+              <a class="mdemo-row" href="#" style="text-decoration: none">Home</a>
+              <a class="mdemo-row" href="#" style="text-decoration: none">Birding</a>
+              <div class="mdemo-group is-open">
+                <button type="button" class="mdemo-row" data-mdemo-acc aria-expanded="true">
+                  Destinations <span class="mdemo-chev" style="margin-left: auto" aria-hidden="true"></span>
+                </button>
+                <div class="mdemo-sub">
+                  <a class="mdemo-hub" href="#">
+                    <img
+                      src="/endemics/perfect-moment-bird-watching-1536x872.jpg"
+                      alt=""
+                      width="52"
+                      height="40"
+                      loading="lazy"
+                    />
+                    <span>
+                      <span class="mdemo-hub-title">Birding destinations</span>
+                      <span class="mdemo-hub-desc">Forests, miombo &amp; endemics</span>
+                    </span>
+                    <span class="mdemo-hub-arrow" aria-hidden="true">→</span>
+                  </a>
+                  <a class="mdemo-hub" href="#">
+                    <img
+                      src="/assets/images/wildlife/destinations/serengeti-national-park/hero.jpg"
+                      alt=""
+                      width="52"
+                      height="40"
+                      loading="lazy"
+                    />
+                    <span>
+                      <span class="mdemo-hub-title">Wildlife destinations</span>
+                      <span class="mdemo-hub-desc">Iconic parks on tailor-made safaris</span>
+                    </span>
+                    <span class="mdemo-hub-arrow" aria-hidden="true">→</span>
+                  </a>
+                </div>
+              </div>
+              <a class="mdemo-row" href="#" style="text-decoration: none">Accommodation</a>
+              <div class="mdemo-group">
+                <button type="button" class="mdemo-row" data-mdemo-acc aria-expanded="false">
+                  Wildlife <span class="mdemo-chev" style="margin-left: auto" aria-hidden="true"></span>
+                </button>
+                <div class="mdemo-sub mdemo-sub-plain" hidden>
+                  <a href="#">Great Migration</a>
+                  <a href="#">Chimps &amp; Lakes</a>
+                  <a href="#">View wildlife safaris →</a>
+                </div>
+              </div>
+              <div class="mdemo-util" style="margin-top: 0.75rem; border: none; padding: 0">
+                <a href="#">Plan your trip</a>
+                <a href="#">Special birds</a>
+              </div>
+            </div>
+            <div class="mdemo-foot">
+              <a class="mdemo-book" href="#">Book a safari</a>
+            </div>
+          </aside>
+        </div>
+      </article>
+
+      <article class="mdemo-card mdemo-d" data-mdemo-id="d">
+        <header class="mdemo-card-head">
+          <h2>D · Minimal sheet</h2>
+          <p>Primary nav pekee + accordion; badala ya tiles 8, tumia search / footer-style links.</p>
+        </header>
+        <div class="mdemo-phone" aria-hidden="true">
+          <div class="mdemo-phone-notch"></div>
+          <div class="mdemo-phone-screen">
+            <div class="mdemo-mini-bar">
+              <img src="/assets/images/from-live-site/brand/bird-logo.png" alt="" width="120" height="28" />
+              <div class="mdemo-mini-bar-icons">
+                <span class="mdemo-pill-icon" aria-hidden="true">⌕</span>
+                <span class="mdemo-pill-icon" aria-hidden="true">≡</span>
+              </div>
+            </div>
+          </div>
+          <aside class="mdemo-drawer">
+            <div class="mdemo-drawer-head">
+              <span>Menu</span>
+              <span class="mdemo-x" aria-hidden="true">×</span>
+            </div>
+            <div class="mdemo-scroll">
+              <a class="mdemo-row" href="#">Home</a>
+              <a class="mdemo-row" href="#">Birding</a>
+              <div class="mdemo-group is-open">
+                <button type="button" class="mdemo-row" data-mdemo-acc aria-expanded="true">Destinations</button>
+                <div class="mdemo-sub">
+                  <a href="#">Birding destinations</a>
+                  <a href="#">Wildlife destinations</a>
+                </div>
+              </div>
+              <a class="mdemo-row" href="#">Accommodation</a>
+              <div class="mdemo-group">
+                <button type="button" class="mdemo-row" data-mdemo-acc aria-expanded="false">Wildlife</button>
+                <div class="mdemo-sub" hidden>
+                  <a href="#">Experiences (6)</a>
+                  <a href="#">View wildlife safaris →</a>
+                </div>
+              </div>
+              <div class="mdemo-group">
+                <button type="button" class="mdemo-row" data-mdemo-acc aria-expanded="false">About</button>
+                <div class="mdemo-sub" hidden>
+                  <a href="#">About Us</a>
+                  <a href="#">Team</a>
+                  <a href="#">Trip Reports</a>
+                </div>
+              </div>
+              <p class="mdemo-search-hint">
+                <strong>Not in menu</strong>
+                Use <em>Search</em> (⌕) or footer for packages, policies, combined tours, and contact.
+              </p>
+            </div>
+            <div class="mdemo-foot">
+              <a class="mdemo-book" href="#">Book a safari</a>
+            </div>
+          </aside>
+        </div>
+      </article>
+    </div>
+
+    <script src="/demo/mobile-nav/mobile-nav-demo.js" defer></script>
+  </body>
+</html>

@@ -81,7 +81,8 @@
     ]
   },
   "stickyQuote": {
-    "image": "assets/images/home/moments/sticky-02.jpg",
+    "image": "endemics/sticky section.jpg",
+    "objectPosition": "50% 30%",
     "quote": "When the savanna opens, every window seat becomes a blind.",
     "cite": "Wildlife safari · Tanzania"
   },
@@ -128,28 +129,28 @@
     "ctaSecondary": { "label": "Explore birding", "href": "birding/index.html" },
     "collage": [
       {
-        "src": "assets/images/home/diamond/upper-section-diamond.jpg",
-        "alt": "Tanzania birding and landscape",
-        "slot": "top",
-        "objectPosition": "50% 42%"
-      },
-      {
         "src": "assets/images/home/diamond/moments-01.jpg",
-        "alt": "Birding moment in Tanzania",
-        "slot": "left",
-        "objectPosition": "50% 45%"
+        "alt": "Birding break in the field, Tanzania",
+        "slot": "topLeft",
+        "objectPosition": "50% 46%"
       },
       {
-        "src": "assets/images/home/diamond/moments-side.jpg",
-        "alt": "Field time on an endemic birding route",
-        "slot": "right",
-        "objectPosition": "50% 48%"
+        "src": "assets/images/home/diamond/upper-section-diamond.jpg",
+        "alt": "Raptor on a mossy branch, Tanzania",
+        "slot": "main",
+        "objectPosition": "48% 44%"
       },
       {
         "src": "endemics/leons.jpg",
         "alt": "Leon Wanjala Nzota, lead guide",
-        "slot": "bottom",
+        "slot": "bottomLeft",
         "objectPosition": "50% 28%"
+      },
+      {
+        "src": "assets/images/home/diamond/moments-side.jpg",
+        "alt": "Guided walk on a birding trail",
+        "slot": "right",
+        "objectPosition": "50% 50%"
       }
     ]
   },

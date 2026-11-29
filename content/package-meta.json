@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-28T07:49:39.684Z",
+  "generatedAt": "2026-11-29T08:49:21.576Z",
   "notes": "Safari interest, intensity, comfort and accommodation are inferred conservatively from package copy. Empty values mean do not filter-match on that axis. Re-run: npm run build:package-meta",
   "packages": {
     "10-day-birding-northern-eastern": {

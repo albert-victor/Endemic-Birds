@@ -178,6 +178,17 @@
   max-width: min(92rem, 100%);
 }
 
+.catalog-section-top {
+  padding-top: 7rem;
+}
+
+@media (max-width: 899px) {
+  .catalog-section-top {
+    padding-top: clamp(4.75rem, 13vw, 5.75rem);
+    padding-bottom: 2rem;
+  }
+}
+
 .catalog-page-head--species {
   max-width: 42rem;
 }
@@ -250,11 +261,43 @@
   .special-birds-page .filters-bar--species {
     grid-template-columns: 1fr;
     gap: 0.85rem;
+    padding: 1rem;
   }
 
   .special-birds-page .filters-bar--species [data-clear-filters] {
     justify-self: start;
     margin-bottom: 0;
+  }
+}
+
+@media (max-width: 899px) {
+  .catalog-page-head--species {
+    max-width: 100%;
+  }
+
+  .catalog-page-head--species .section-lead {
+    font-size: clamp(0.92rem, 3.8vw, 1rem);
+    line-height: 1.55;
+  }
+
+  .catalog-page .special-birds-page {
+    padding-inline: 0;
+  }
+}
+
+@media (max-width: 520px) {
+  .special-birds-grid--catalog {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+  }
+
+  .special-bird-card--catalog .special-bird-card__title {
+    font-size: 1rem;
+    line-height: 1.28;
+  }
+
+  .special-bird-card__caption {
+    padding: 0.65rem 0.75rem 0.85rem;
   }
 }
 
@@ -709,7 +752,7 @@
 }
 
 .species-modal__card {
-  background: linear-gradient(165deg, #fffef9 0%, #f9f5ec 100%);
+  background: linear-gradient(165deg, var(--color-paper) 0%, var(--color-bg-muted) 100%);
   border: 1px solid rgba(28, 74, 58, 0.14);
   border-radius: 0.75rem;
   box-shadow:

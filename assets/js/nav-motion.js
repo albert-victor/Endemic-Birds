@@ -55,14 +55,17 @@
     bindDropdownHover();
 
     const drawer = document.getElementById("nav-drawer");
-    drawer?.querySelectorAll(".nav-drawer-tile").forEach((tile, i) => {
-      tile.style.setProperty("--nav-drawer-i", String(i));
+    drawer?.querySelectorAll(".nav-drawer-links > li").forEach((row, i) => {
+      row.style.setProperty("--nav-drawer-i", String(i));
     });
   }
 
   window.initNavMotion = initNavMotion;
 
-  document.addEventListener("site:layout-ready", initNavMotion);
+  document.addEventListener("site:layout-ready", () => {
+    initNavMotion();
+    requestAnimationFrame(initNavMotion);
+  });
   if (document.querySelector("[data-header]")) {
     initNavMotion();
   }

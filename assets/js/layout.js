@@ -16,11 +16,14 @@
     footerBackground: "endemics/FOOTER.jpg",
   };
 
-  if (!document.querySelector('link[href*="clean-depth.css"]')) {
-    const clean = document.createElement("link");
-    clean.rel = "stylesheet";
-    clean.href = asset("assets/css/clean-depth.css");
-    document.head.appendChild(clean);
+  let cleanDepth = document.querySelector('link[href*="clean-depth.css"]');
+  if (!cleanDepth) {
+    cleanDepth = document.createElement("link");
+    cleanDepth.rel = "stylesheet";
+    cleanDepth.href = asset("assets/css/clean-depth.css");
+    document.head.appendChild(cleanDepth);
+  } else {
+    document.head.appendChild(cleanDepth);
   }
 
   if (!document.querySelector('link[href*="site-enhancements.css"]')) {
@@ -80,6 +83,13 @@
     document.head.appendChild(ph);
   }
 
+  if (!document.querySelector('link[href*="nav-drawer-rail.css"]')) {
+    const railNav = document.createElement("link");
+    railNav.rel = "stylesheet";
+    railNav.href = asset("assets/css/nav-drawer-rail.css");
+    document.head.appendChild(railNav);
+  }
+
   const destinationHubLinks = [
     {
       href: "destinations/birding/index.html#destinations-grid",
@@ -104,16 +114,18 @@
     { href: "wildlife/index.html#activities", label: "All activities" },
   ];
 
-  const drawerLinks = [
-    { href: "plan-your-trip/index.html", label: "Booking & Enquiries" },
-    { href: "accommodations/index.html", label: "Accommodation" },
+  const drawerUtilLinks = [
+    { href: "plan-your-trip/index.html", label: "Enquire" },
+    { href: "packages/index.html", label: "Packages" },
     { href: "birding/special-birds/index.html", label: "Special birds" },
-    { href: "packages/index.html", label: "All Safari Packages" },
-    { href: "destinations/index.html", label: "All destinations" },
-    { href: "combined/index.html", label: "Birding + Wildlife" },
-    { href: "about/policies/index.html", label: "Terms & policies" },
+    { href: "combined/index.html", label: "Birding + wildlife" },
     { href: "about/index.html#contact", label: "Contact" },
+    { href: "about/policies/index.html", label: "Policies" },
   ];
+
+  function drawerAccordionBtn(label) {
+    return `<span class="nav-drawer-tile-label">${label}</span><span class="nav-drawer-chevron" aria-hidden="true"></span>`;
+  }
 
   const navItems = [
     { href: asset("index.html"), label: "Home", id: "home" },
@@ -260,7 +272,7 @@
       )
       .join("");
     return `<li class="nav-drawer-group">
-      <button type="button" class="nav-drawer-accordion nav-drawer-tile" aria-expanded="false" aria-controls="nav-drawer-about" data-drawer-accordion>${item.label}</button>
+      <button type="button" class="nav-drawer-accordion nav-drawer-tile" aria-expanded="false" aria-controls="nav-drawer-about" data-drawer-accordion>${drawerAccordionBtn(item.label)}</button>
       <ul class="nav-drawer-sub" id="nav-drawer-about">${subs}${secondary}</ul>
     </li>`;
   }
@@ -344,11 +356,12 @@
               )
               .join("");
             return `<li class="nav-drawer-group">
-              <button type="button" class="nav-drawer-accordion nav-drawer-tile" aria-expanded="false" data-drawer-accordion>${item.label}</button>
+              <button type="button" class="nav-drawer-accordion nav-drawer-tile" aria-expanded="false" data-drawer-accordion>${drawerAccordionBtn(item.label)}</button>
               <ul class="nav-drawer-sub">${subs}</ul>
             </li>`;
           }
           if (item.mega) {
+            const colTitle = item.columns[0]?.title || "Explore";
             const subs = item.columns
               .flatMap((col) => col.links)
               .map((l) => `<li><a href="${asset(l.href)}">${l.label}</a></li>`)
@@ -357,21 +370,22 @@
               ? `<li><a class="nav-drawer-sub-cta" href="${asset(item.megaCta.href)}">${item.megaCta.label}</a></li>`
               : "";
             return `<li class="nav-drawer-group">
-              <button type="button" class="nav-drawer-accordion nav-drawer-tile" aria-expanded="false" data-drawer-accordion>${item.label}</button>
-              <ul class="nav-drawer-sub">${subs}${cta}</ul>
+              <button type="button" class="nav-drawer-accordion nav-drawer-tile" aria-expanded="false" data-drawer-accordion>${drawerAccordionBtn(item.label)}</button>
+              <ul class="nav-drawer-sub"><li class="nav-drawer-kicker">${colTitle}</li>${subs}${cta}</ul>
             </li>`;
           }
           return "";
         })
         .join("");
 
-      const secondary = drawerLinks
-        .map((l) => `<li class="nav-drawer-secondary"><a class="nav-drawer-tile" href="${asset(l.href)}">${l.label}</a></li>`)
+      const util = drawerUtilLinks
+        .map((l) => `<a class="nav-drawer-util-link" href="${asset(l.href)}">${l.label}</a>`)
         .join("");
 
       return `${primary}
-        <li class="nav-drawer-divider" aria-hidden="true"></li>
-        ${secondary}`;
+        <li class="nav-drawer-util" aria-label="Quick links">
+          <div class="nav-drawer-util-inner">${util}</div>
+        </li>`;
     }
 
     const drawer = buildDrawerNav();
@@ -400,10 +414,10 @@
       </nav>
     </header>
     <div class="nav-drawer-backdrop" data-nav-drawer-backdrop aria-hidden="true"></div>
-    <aside class="nav-drawer" id="nav-drawer" aria-label="Site menu" aria-hidden="true">
+    <aside class="nav-drawer nav-drawer--rail" id="nav-drawer" aria-label="Site menu" aria-hidden="true">
       <div class="nav-drawer-head">
         <button type="button" class="nav-drawer-close" data-nav-drawer-close aria-label="Close menu">×</button>
-        <h2>Menu</h2>
+        <h2>Navigate</h2>
       </div>
       <ul class="nav-drawer-links">${drawer}</ul>
       <div class="nav-drawer-foot">

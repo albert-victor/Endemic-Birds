@@ -433,7 +433,7 @@
   fill: none;
   stroke: currentColor;
   stroke-width: 1.65;
-  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.32));
+  filter: none;
 }
 
 .dest-ind-spot__cap {
@@ -620,6 +620,8 @@
 .dest-row-track--scroll .scroll-reveal-slot {
   flex: 0 0 min(278px, 86vw);
   scroll-snap-align: start;
+  /* Ivory cap is position:absolute – reserve space so the track is not a vertical scroll trap */
+  padding-bottom: 3.5rem;
 }
 
 .carousel-track .scroll-reveal-slot .pkg-ind-sheet,
@@ -627,6 +629,10 @@
   display: block;
   width: 100%;
   height: auto;
+}
+
+.dest-row-track--scroll .dest-ind-spot__frame {
+  margin-bottom: 0.15rem;
 }
 
 /* Card image loading – circular spinner until photo loads */

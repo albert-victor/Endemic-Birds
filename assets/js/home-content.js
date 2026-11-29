@@ -28,17 +28,32 @@
       .replace(/"/g, "&quot;");
   }
 
+  function heroSlideImageMarkup(s, index) {
+    const pos = s.objectPosition || "52% 42%";
+    const posMobile = s.objectPositionMobile || pos;
+    const fetch = index === 0 ? ' fetchpriority="high"' : "";
+    const decoding = index === 0 ? "sync" : "async";
+    const objStyle = `--hero-obj:${pos};--hero-obj-mobile:${posMobile}`;
+    const alt = escapeHtml(s.alt || "");
+    const raster = asset(s.image);
+    const webpPath = String(s.image || "").replace(/\.jpe?g$/i, ".webp");
+    const webp = /\.jpe?g$/i.test(s.image || "") ? asset(webpPath) : "";
+    if (webp) {
+      return `<picture class="hero-push-picture">
+        <source srcset="${webp}" type="image/webp" />
+        <img src="${raster}" alt="${alt}" decoding="${decoding}"${fetch} style="${objStyle}" />
+      </picture>`;
+    }
+    return `<img src="${raster}" alt="${alt}" decoding="${decoding}"${fetch} style="${objStyle}" />`;
+  }
+
   function renderHeroSlides(slides, mediaHost, heroRoot) {
     if (!mediaHost) return;
     mediaHost.innerHTML = slides
       .map((s, i) => {
-        const pos = s.objectPosition || "52% 42%";
-        const posMobile = s.objectPositionMobile || pos;
-        const fetch = i === 0 ? ' fetchpriority="high"' : "";
         const variant = s.variant === "wildlife" ? " hero-push-slide--wildlife" : "";
-        const objStyle = `--hero-obj:${pos};--hero-obj-mobile:${posMobile}`;
         return `<div class="hero-push-slide${i === 0 ? " is-active" : ""}${variant}" data-hero-push-slide data-duration="${s.durationMs || 12000}" data-slide-index="${i}" aria-hidden="${i === 0 ? "false" : "true"}">
-        <img src="${asset(s.image)}" alt="${escapeHtml(s.alt || "")}" decoding="${i === 0 ? "sync" : "async"}"${fetch} style="${objStyle}" />
+        ${heroSlideImageMarkup(s, i)}
         <div class="hero-push-slide-scrim" aria-hidden="true"></div>
       </div>`;
       })
@@ -53,10 +68,13 @@
 
   function renderWhySplit(split) {
     const slotClass = {
-      top: "why-diamond--top",
-      left: "why-diamond--left",
+      topLeft: "why-diamond--topLeft",
+      main: "why-diamond--main",
+      bottomLeft: "why-diamond--bottomLeft",
       right: "why-diamond--right",
-      bottom: "why-diamond--bottom",
+      top: "why-diamond--main",
+      left: "why-diamond--topLeft",
+      bottom: "why-diamond--bottomLeft",
     };
     const collageItems = (split?.collage || []).filter((item) => item.slot && slotClass[item.slot]).slice(0, 4);
     const collage = collageItems
@@ -92,7 +110,7 @@
         ${actions}
       </div>
       <div class="why-diamond-stage reveal-fade-up" data-reveal data-reveal-delay="120" aria-hidden="false">
-        <div class="why-diamond-grid">${collage}</div>
+        <div class="why-diamond-grid why-diamond-grid--cluster">${collage}</div>
       </div>
     </div>`;
   }
@@ -260,7 +278,9 @@
       ${panels
         .map(
           (p, i) => `<article class="home-moments-scroll__block reveal-fade-up" data-reveal style="--moment-i:${i}">
-        <div class="home-moments-scroll__sticky" style="--moment-img: url('${asset(p.image)}')">
+        <div class="home-moments-scroll__sticky" style="--moment-img: url('${asset(p.image)}');${
+            p.objectPosition ? ` --moment-pos: ${p.objectPosition};` : ""
+          }">
           <div class="home-moments-scroll__scrim" aria-hidden="true"></div>
         </div>
         <div class="container home-moments-scroll__panel-wrap">
@@ -299,6 +319,7 @@
     if (!quote) return;
     if (mediaHost) {
       mediaHost.style.backgroundImage = `url('${asset(quote.image)}')`;
+      if (quote.objectPosition) mediaHost.style.backgroundPosition = quote.objectPosition;
     }
     if (quoteEl) quoteEl.textContent = quote.quote;
     if (citeEl) citeEl.textContent = quote.cite;
