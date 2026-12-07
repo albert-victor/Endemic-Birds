@@ -170,17 +170,7 @@
       clearInterval(heroKenBurnsTimer);
       heroKenBurnsTimer = null;
     }
-    const heroSlides = document.querySelectorAll(".hero-slide");
-    if (heroSlides.length <= 1 || reduceMotion) return;
-    let index = heroSlides.length
-      ? [...heroSlides].findIndex((s) => s.classList.contains("is-active"))
-      : 0;
-    if (index < 0) index = 0;
-    heroKenBurnsTimer = setInterval(() => {
-      heroSlides[index].classList.remove("is-active");
-      index = (index + 1) % heroSlides.length;
-      heroSlides[index].classList.add("is-active");
-    }, 8000);
+    /* Landing heroes: first slide only – no timed slide advance */
   }
 
   function initPageHero() {

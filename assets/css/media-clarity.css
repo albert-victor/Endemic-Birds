@@ -1,0 +1,197 @@
+/* Photo & overlay clarity – lifts deliberate matte dimming; layout/behavior unchanged */
+
+:root {
+  --photo-brightness: 1;
+  --photo-saturate: 1.05;
+  --photo-contrast: 1.02;
+}
+
+/* –– Hero (home push) –– */
+.hero-push-slide img,
+.hero-push-slide .hero-push-photo {
+  filter: brightness(var(--photo-brightness)) saturate(var(--photo-saturate)) contrast(var(--photo-contrast));
+  image-rendering: auto;
+  backface-visibility: hidden;
+}
+
+.hero-push-slide-scrim {
+  background: linear-gradient(
+    180deg,
+    rgba(12, 28, 22, 0.14) 0%,
+    rgba(12, 28, 22, 0.02) 40%,
+    rgba(12, 28, 22, 0.22) 72%,
+    rgba(12, 28, 22, 0.58) 100%
+  );
+}
+
+.hero-push-grade {
+  background: linear-gradient(
+    180deg,
+    rgba(18, 40, 32, 0.22) 0%,
+    rgba(18, 40, 32, 0.05) 42%,
+    rgba(12, 28, 22, 0.28) 72%,
+    rgba(12, 28, 22, 0.62) 100%
+  );
+}
+
+.hero-push-noise {
+  opacity: 0.035;
+}
+
+/* –– Landing heroes –– */
+.hero-scrim {
+  background: linear-gradient(
+    180deg,
+    rgba(18, 40, 32, 0.22) 0%,
+    rgba(18, 40, 32, 0.08) 42%,
+    rgba(18, 40, 32, 0.52) 100%
+  );
+}
+
+.page-hero-scrim {
+  background: linear-gradient(180deg, rgba(18, 40, 32, 0.28), rgba(18, 40, 32, 0.58));
+}
+
+/* –– Cards & grids –– */
+.dest-script-overlay {
+  background: linear-gradient(180deg, transparent 38%, rgba(44, 36, 28, 0.52) 100%);
+}
+
+.pkg-corp-media-grade {
+  background: linear-gradient(180deg, transparent 42%, rgba(28, 24, 20, 0.34) 100%);
+}
+
+.dest-card-shade {
+  background: linear-gradient(180deg, transparent 30%, rgba(12, 10, 8, 0.58) 100%);
+}
+
+.theme-rec-card__noise {
+  opacity: 0.04;
+}
+
+.pkg-ind-sheet__warm-scrim {
+  background:
+    linear-gradient(
+      105deg,
+      rgba(58, 52, 46, 0.1) 0%,
+      rgba(107, 95, 82, 0.06) 40%,
+      rgba(196, 160, 98, 0.04) 100%
+    ),
+    rgba(196, 154, 58, 0.03);
+}
+
+.acc-card-split__scrim {
+  opacity: 0.48;
+  background:
+    linear-gradient(
+      128deg,
+      rgba(58, 90, 72, 0.26) 0%,
+      rgba(154, 92, 50, 0.16) 38%,
+      rgba(196, 160, 98, 0.07) 62%,
+      transparent 82%
+    ),
+    linear-gradient(0deg, rgba(44, 36, 28, 0.12) 0%, transparent 42%);
+}
+
+/* –– Home sections –– */
+.home-moments-scroll__sticky {
+  filter: brightness(1) saturate(1.03);
+}
+
+.home-moments-scroll__scrim {
+  background: linear-gradient(
+    105deg,
+    rgba(12, 28, 22, 0.34) 0%,
+    rgba(12, 28, 22, 0.14) 45%,
+    rgba(12, 28, 22, 0.28) 100%
+  );
+}
+
+.home-field-gallery__card::after {
+  background: rgba(12, 28, 22, 0.05);
+}
+
+.home-field-gallery__card img {
+  filter: brightness(1) saturate(1.04) contrast(1.02);
+}
+
+.why-diamond-shape img {
+  filter: brightness(1) saturate(1.04);
+}
+
+.why-split-section .why-diamond-grid--cluster .why-diamond-shape img {
+  filter: brightness(1) saturate(1.05) contrast(1.02);
+}
+
+.why-split-section .why-diamond-grid--cluster .why-diamond-shape::after {
+  opacity: 0.42;
+  background: linear-gradient(
+    155deg,
+    rgba(18, 32, 26, 0.12) 0%,
+    rgba(12, 22, 18, 0.03) 42%,
+    rgba(22, 18, 12, 0.07) 68%,
+    rgba(8, 18, 14, 0.14) 100%
+  );
+}
+
+.why-split-section .why-diamond-grid--cluster .why-diamond:hover .why-diamond-shape::after {
+  opacity: 0.38;
+}
+
+.about-gallery-card::after {
+  background: linear-gradient(
+    180deg,
+    rgba(12, 28, 22, 0.04) 0%,
+    rgba(12, 28, 22, 0.1) 100%
+  );
+}
+
+.about-gallery-card img {
+  filter: brightness(1) saturate(1.04);
+}
+
+.inspire-band-scrim {
+  background:
+    linear-gradient(90deg, rgba(44, 36, 28, 0.55) 0%, rgba(44, 36, 28, 0.28) 45%, rgba(44, 36, 28, 0.42) 100%),
+    rgba(58, 52, 46, 0.14);
+}
+
+.site-footer--photo::before {
+  opacity: 0.26;
+}
+
+.site-footer-scrim {
+  background: linear-gradient(
+    180deg,
+    rgba(32, 26, 22, 0.38) 0%,
+    rgba(36, 30, 25, 0.44) 50%,
+    rgba(40, 33, 28, 0.5) 100%
+  );
+}
+
+/* Body copy: slightly stronger on bright screens (readability only) */
+:root {
+  --color-text-soft: #5c5146;
+}
+
+@media (max-width: 899px) {
+  .hero-push-grade {
+    background: linear-gradient(
+      180deg,
+      rgba(18, 40, 32, 0.1) 0%,
+      rgba(18, 40, 32, 0.02) 34%,
+      rgba(12, 28, 22, 0.32) 64%,
+      rgba(12, 28, 22, 0.68) 100%
+    );
+  }
+
+  .hero-push-slide-scrim {
+    background: linear-gradient(
+      180deg,
+      rgba(12, 28, 22, 0.08) 0%,
+      transparent 38%,
+      rgba(12, 28, 22, 0.2) 70%,
+      rgba(12, 28, 22, 0.52) 100%
+    );
+  }
+}

@@ -9,9 +9,6 @@
     if (!track) return;
     root.dataset.carouselInit = "true";
 
-    const autoplayMs = parseInt(root.dataset.carouselAutoplay || "0", 10);
-    let autoplayTimer = null;
-
     const step = () => {
       const card =
         track.querySelector(
@@ -39,16 +36,6 @@
 
     prev?.addEventListener("click", () => scrollByStep(-1));
     next?.addEventListener("click", () => scrollByStep(1));
-
-    function scheduleAutoplay() {
-      clearInterval(autoplayTimer);
-      if (!autoplayMs || reduceMotion) return;
-      autoplayTimer = setInterval(() => scrollByStep(1), autoplayMs);
-    }
-
-    root.addEventListener("pointerenter", () => clearInterval(autoplayTimer));
-    root.addEventListener("pointerleave", scheduleAutoplay);
-    scheduleAutoplay();
   }
 
   function initDestRowCarousel(row) {
@@ -99,16 +86,6 @@
       },
       { passive: false }
     );
-
-    let timer = null;
-    function schedule() {
-      clearInterval(timer);
-      if (reduceMotion) return;
-      timer = setInterval(() => scrollByStep(1), 4800);
-    }
-    row.addEventListener("pointerenter", () => clearInterval(timer));
-    row.addEventListener("pointerleave", schedule);
-    schedule();
   }
 
   function initReviews(root) {
@@ -192,13 +169,6 @@
     });
 
     applyPage();
-
-    if (reduceMotion || slides.length < 2) return;
-    let timer = setInterval(() => go(page + 1), 7000);
-    stage.addEventListener("pointerenter", () => clearInterval(timer));
-    stage.addEventListener("pointerleave", () => {
-      timer = setInterval(() => go(page + 1), 7000);
-    });
   }
 
   function initPartnersFlow(root) {
@@ -264,13 +234,6 @@
       { passive: true }
     );
 
-    if (reduceMotion) return;
-    let timer = setInterval(step, intervalMs);
-    root.addEventListener("pointerenter", () => clearInterval(timer));
-    root.addEventListener("pointerleave", () => {
-      clearInterval(timer);
-      timer = setInterval(step, intervalMs);
-    });
   }
 
   window.initCarousels = function () {

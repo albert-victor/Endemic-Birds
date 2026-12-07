@@ -1,15 +1,455 @@
 {
-  "schemaVersion": "1.0.0",
-  "updatedAt": "2026-11-20",
-  "folderConvention": "assets/images/species/{slug}/",
+  "schemaVersion": "1.1.0",
+  "updatedAt": "2026-12-04",
+  "folderConvention": "assets/images/species/{slug}/ and catalogue/{label}/",
   "namingHints": [
     "Folder name must match species slug from content/bird-species-index.json",
-    "Use hero.jpg (or hero.webp) as the main image; additional files become gallery slides",
+    "catalogue/ subfolders map by common name (e.g. ruaha chat → myrmecocichla-collaris)",
     "Run npm run build:bird-index after changing checklists, then npm run scan:bird-media"
   ],
-  "bySlug": {},
+  "bySlug": {
+    "hirundo-angolensis": {
+      "images": [
+        {
+          "src": "catalogue/angola swallow/_MG_8452.JPG",
+          "alt": "Hirundo Angolensis",
+          "verifiedPhoto": true,
+          "primary": true,
+          "imageRole": "species"
+        },
+        {
+          "src": "catalogue/angola swallow/_MG_8454.JPG",
+          "alt": "Hirundo Angolensis",
+          "verifiedPhoto": true,
+          "primary": false,
+          "imageRole": "species"
+        },
+        {
+          "src": "catalogue/angola swallow/_MG_8464.JPG",
+          "alt": "Hirundo Angolensis",
+          "verifiedPhoto": true,
+          "primary": false,
+          "imageRole": "species"
+        },
+        {
+          "src": "catalogue/angola swallow/_MG_8472.JPG",
+          "alt": "Hirundo Angolensis",
+          "verifiedPhoto": true,
+          "primary": false,
+          "imageRole": "species"
+        }
+      ]
+    },
+    "oriolus-monacha": {
+      "images": [
+        {
+          "src": "catalogue/Black-headed oriole/_MG_8258.JPG",
+          "alt": "Oriolus Monacha",
+          "verifiedPhoto": true,
+          "primary": true,
+          "imageRole": "species"
+        },
+        {
+          "src": "catalogue/Black-headed oriole/_MG_8260.JPG",
+          "alt": "Oriolus Monacha",
+          "verifiedPhoto": true,
+          "primary": false,
+          "imageRole": "species"
+        },
+        {
+          "src": "catalogue/Black-headed oriole/_MG_8263.JPG",
+          "alt": "Oriolus Monacha",
+          "verifiedPhoto": true,
+          "primary": false,
+          "imageRole": "species"
+        }
+      ]
+    },
+    "turdoides-gambiensis": {
+      "images": [
+        {
+          "src": "catalogue/black-loard babbler/_MG_8390.JPG",
+          "alt": "Turdoides Gambiensis",
+          "verifiedPhoto": true,
+          "primary": true,
+          "imageRole": "species"
+        },
+        {
+          "src": "catalogue/black-loard babbler/_MG_8391.JPG",
+          "alt": "Turdoides Gambiensis",
+          "verifiedPhoto": true,
+          "primary": false,
+          "imageRole": "species"
+        },
+        {
+          "src": "catalogue/black-loard babbler/_MG_8395.JPG",
+          "alt": "Turdoides Gambiensis",
+          "verifiedPhoto": true,
+          "primary": false,
+          "imageRole": "species"
+        }
+      ]
+    },
+    "ardeotis-kori": {
+      "images": [
+        {
+          "src": "catalogue/Bustard/_MG_6152.JPG",
+          "alt": "Kori Bustard",
+          "verifiedPhoto": true,
+          "primary": true,
+          "imageRole": "species"
+        },
+        {
+          "src": "catalogue/Bustard/_MG_6165.JPG",
+          "alt": "Kori Bustard",
+          "verifiedPhoto": true,
+          "primary": false,
+          "imageRole": "species"
+        },
+        {
+          "src": "catalogue/Bustard/_MG_6702.JPG",
+          "alt": "Kori Bustard",
+          "verifiedPhoto": true,
+          "primary": false,
+          "imageRole": "species"
+        }
+      ]
+    },
+    "dendropicos-fuscens": {
+      "images": [
+        {
+          "src": "catalogue/cardinal woodpecker/_MG_6509.JPG",
+          "alt": "Dendropicos Fuscens",
+          "verifiedPhoto": true,
+          "primary": true,
+          "imageRole": "species"
+        },
+        {
+          "src": "catalogue/cardinal woodpecker/_MG_6512.JPG",
+          "alt": "Dendropicos Fuscens",
+          "verifiedPhoto": true,
+          "primary": false,
+          "imageRole": "species"
+        }
+      ]
+    },
+    "charadrius-tricollaris": {
+      "images": [
+        {
+          "src": "catalogue/chested banded plover/_MG_6047.JPG",
+          "alt": "Three-banded Plover",
+          "verifiedPhoto": true,
+          "primary": true,
+          "imageRole": "species"
+        },
+        {
+          "src": "catalogue/chested banded plover/_MG_6050.JPG",
+          "alt": "Three-banded Plover",
+          "verifiedPhoto": true,
+          "primary": false,
+          "imageRole": "species"
+        }
+      ]
+    },
+    "melierax-gabar": {
+      "images": [
+        {
+          "src": "catalogue/chunting goshawk/_MG_6305.JPG",
+          "alt": "Melierax Gabar",
+          "verifiedPhoto": true,
+          "primary": true,
+          "imageRole": "species"
+        },
+        {
+          "src": "catalogue/chunting goshawk/_MG_6308.JPG",
+          "alt": "Melierax Gabar",
+          "verifiedPhoto": true,
+          "primary": false,
+          "imageRole": "species"
+        }
+      ]
+    },
+    "campocolinus-coqui": {
+      "images": [
+        {
+          "src": "catalogue/coqui francoline/_MG_6122.JPG",
+          "alt": "Coqui Francolin",
+          "verifiedPhoto": true,
+          "primary": true,
+          "imageRole": "species"
+        },
+        {
+          "src": "catalogue/coqui francoline/_MG_6123.JPG",
+          "alt": "Coqui Francolin",
+          "verifiedPhoto": true,
+          "primary": false,
+          "imageRole": "species"
+        }
+      ]
+    },
+    "phalacrocorax-carbo": {
+      "images": [
+        {
+          "src": "catalogue/cormoant/_MG_9765.JPG",
+          "alt": "Phalacrocorax Carbo",
+          "verifiedPhoto": true,
+          "primary": true,
+          "imageRole": "species"
+        },
+        {
+          "src": "catalogue/cormoant/_MG_9773.JPG",
+          "alt": "Phalacrocorax Carbo",
+          "verifiedPhoto": true,
+          "primary": false,
+          "imageRole": "species"
+        }
+      ]
+    },
+    "cursorius-rufus": {
+      "images": [
+        {
+          "src": "catalogue/courser/_MG_7384.JPG",
+          "alt": "Cursorius Rufus",
+          "verifiedPhoto": true,
+          "primary": true,
+          "imageRole": "species"
+        },
+        {
+          "src": "catalogue/courser/IMG_7097.JPG",
+          "alt": "Cursorius Rufus",
+          "verifiedPhoto": true,
+          "primary": false,
+          "imageRole": "species"
+        },
+        {
+          "src": "catalogue/courser/IMG_7099.JPG",
+          "alt": "Cursorius Rufus",
+          "verifiedPhoto": true,
+          "primary": false,
+          "imageRole": "species"
+        }
+      ]
+    },
+    "calendulauda-alopex": {
+      "images": [
+        {
+          "src": "catalogue/fawn-collared lark/_MG_6329.JPG",
+          "alt": "Calendulauda Alopex",
+          "verifiedPhoto": true,
+          "primary": true,
+          "imageRole": "species"
+        },
+        {
+          "src": "catalogue/fawn-collared lark/_MG_6334.JPG",
+          "alt": "Calendulauda Alopex",
+          "verifiedPhoto": true,
+          "primary": false,
+          "imageRole": "species"
+        }
+      ]
+    },
+    "phoenicopterus-minor": {
+      "images": [
+        {
+          "src": "catalogue/Flamingo/_MG_5535.JPG",
+          "alt": "Phoenicopterus Minor",
+          "verifiedPhoto": true,
+          "primary": true,
+          "imageRole": "species"
+        },
+        {
+          "src": "catalogue/Flamingo/_MG_5538.JPG",
+          "alt": "Phoenicopterus Minor",
+          "verifiedPhoto": true,
+          "primary": false,
+          "imageRole": "species"
+        },
+        {
+          "src": "catalogue/Flamingo/_MG_6053.JPG",
+          "alt": "Phoenicopterus Minor",
+          "verifiedPhoto": true,
+          "primary": false,
+          "imageRole": "species"
+        }
+      ]
+    },
+    "laniarius-funebris": {
+      "images": [
+        {
+          "src": "catalogue/Gonolek/_MG_8480.JPG",
+          "alt": "Slate-colored Boubou",
+          "verifiedPhoto": true,
+          "primary": true,
+          "imageRole": "species"
+        },
+        {
+          "src": "catalogue/Gonolek/_MG_8488.JPG",
+          "alt": "Slate-colored Boubou",
+          "verifiedPhoto": true,
+          "primary": false,
+          "imageRole": "species"
+        },
+        {
+          "src": "catalogue/Gonolek/_MG_8501.JPG",
+          "alt": "Slate-colored Boubou",
+          "verifiedPhoto": true,
+          "primary": false,
+          "imageRole": "species"
+        },
+        {
+          "src": "catalogue/Gonolek/_MG_8516.JPG",
+          "alt": "Slate-colored Boubou",
+          "verifiedPhoto": true,
+          "primary": false,
+          "imageRole": "species"
+        },
+        {
+          "src": "catalogue/Gonolek/_MG_8541.JPG",
+          "alt": "Slate-colored Boubou",
+          "verifiedPhoto": true,
+          "primary": false,
+          "imageRole": "species"
+        }
+      ]
+    },
+    "falco-rupicoloides": {
+      "images": [
+        {
+          "src": "catalogue/greater kestrel/_MG_8244.JPG",
+          "alt": "Greater Kestrel",
+          "verifiedPhoto": true,
+          "primary": true,
+          "imageRole": "species"
+        },
+        {
+          "src": "catalogue/greater kestrel/_MG_8245.JPG",
+          "alt": "Greater Kestrel",
+          "verifiedPhoto": true,
+          "primary": false,
+          "imageRole": "species"
+        }
+      ]
+    },
+    "balearica-regulorum": {
+      "images": [
+        {
+          "src": "catalogue/grey-crowned crane/_MG_5437.JPG",
+          "alt": "Grey Crowned Crane",
+          "verifiedPhoto": true,
+          "primary": true,
+          "imageRole": "species"
+        },
+        {
+          "src": "catalogue/grey-crowned crane/_MG_5445.JPG",
+          "alt": "Grey Crowned Crane",
+          "verifiedPhoto": true,
+          "primary": false,
+          "imageRole": "species"
+        }
+      ]
+    },
+    "halcyon-leucocephala": {
+      "images": [
+        {
+          "src": "catalogue/grey-headed kingfisher/_MG_5585.JPG",
+          "alt": "Grey-headed Kingfisher",
+          "verifiedPhoto": true,
+          "primary": true,
+          "imageRole": "species"
+        },
+        {
+          "src": "catalogue/grey-headed kingfisher/_MG_5589.JPG",
+          "alt": "Grey-headed Kingfisher",
+          "verifiedPhoto": true,
+          "primary": false,
+          "imageRole": "species"
+        },
+        {
+          "src": "catalogue/grey-headed kingfisher/_MG_5593.JPG",
+          "alt": "Grey-headed Kingfisher",
+          "verifiedPhoto": true,
+          "primary": false,
+          "imageRole": "species"
+        }
+      ]
+    },
+    "tockus-alboterminatus": {
+      "images": [
+        {
+          "src": "catalogue/hornbill/_MG_5294.JPG",
+          "alt": "Tockus Alboterminatus",
+          "verifiedPhoto": true,
+          "primary": true,
+          "imageRole": "species"
+        },
+        {
+          "src": "catalogue/hornbill/_MG_5295.JPG",
+          "alt": "Tockus Alboterminatus",
+          "verifiedPhoto": true,
+          "primary": false,
+          "imageRole": "species"
+        },
+        {
+          "src": "catalogue/hornbill/_MG_5303.JPG",
+          "alt": "Tockus Alboterminatus",
+          "verifiedPhoto": true,
+          "primary": false,
+          "imageRole": "species"
+        },
+        {
+          "src": "catalogue/hornbill/_MG_5306.JPG",
+          "alt": "Tockus Alboterminatus",
+          "verifiedPhoto": true,
+          "primary": false,
+          "imageRole": "species"
+        }
+      ]
+    },
+    "myrmecocichla-collaris": {
+      "images": [
+        {
+          "src": "catalogue/ruaha chat/1b06bda3-40c7-4281-8e60-e83addacfba0.jpg",
+          "alt": "Ruaha Chat",
+          "verifiedPhoto": true,
+          "primary": true,
+          "imageRole": "species"
+        },
+        {
+          "src": "catalogue/ruaha chat/7d9d2ce9-e857-403a-ad6a-4e62a40171da.jpg",
+          "alt": "Ruaha Chat",
+          "verifiedPhoto": true,
+          "primary": false,
+          "imageRole": "species"
+        },
+        {
+          "src": "catalogue/ruaha chat/b72a3577-b174-464d-890e-38d0f4191e16.jpg",
+          "alt": "Ruaha Chat",
+          "verifiedPhoto": true,
+          "primary": false,
+          "imageRole": "species"
+        },
+        {
+          "src": "catalogue/ruaha chat/eeaf81ce-4a14-4114-85f9-0ec28cf4fde6.jpg",
+          "alt": "Ruaha Chat",
+          "verifiedPhoto": true,
+          "primary": false,
+          "imageRole": "species"
+        }
+      ]
+    }
+  },
   "scan": {
-    "foldersScanned": 0,
-    "unlinkedFolders": []
+    "foldersScanned": 18,
+    "unlinkedFolders": [
+      "catalogue/anterops",
+      "catalogue/Bat eard fox",
+      "catalogue/boomslanger",
+      "catalogue/Buffalow",
+      "catalogue/Cheaters",
+      "catalogue/Chempanzi",
+      "catalogue/crip springer(wildlife)",
+      "catalogue/dawf mongoose",
+      "catalogue/Eland (wildlife)"
+    ]
   }
 }

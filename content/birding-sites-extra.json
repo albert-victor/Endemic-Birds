@@ -10,14 +10,32 @@
       "name": "Amani Nature Reserve (East Usambara)",
       "location": "Tanga Region · East Usambara Mountains",
       "summary": "Lowland and mid-elevation East Usambara forest – classic Eastern Arc birding with Usambara akalat, greenbuls and forest-edge species on the Amani plateau.",
-      "keySpecies": ["Usambara Akalat", "Usambara Weaver", "Green-headed Oriole", "East Usambara forest greenbuls"],
+      "keySpecies": [
+        "Usambara Akalat",
+        "Usambara Weaver",
+        "Green-headed Oriole",
+        "East Usambara forest greenbuls"
+      ],
       "whyItMatters": [
         "Anchor site on multi-day Usambara modules in national endemic itineraries.",
         "Pairs with West Usambara (Magamba) for a full East Arc list on one trip."
       ],
-      "packageSlugs": ["22-days-endemic-birding-tours", "22-days-birding-itinerary-north-east-south-pemba", "15-days-tanzania-birding-tour"],
-      "heroImage": "assets/images/from-live-site/destinations/eastern-destination.jpg",
-      "imageStatus": "placeholder"
+      "packageSlugs": [
+        "22-days-endemic-birding-tours",
+        "22-days-birding-itinerary-north-east-south-pemba",
+        "15-days-tanzania-birding-tour"
+      ],
+      "heroImage": "destinations/amani-nature-reserve/main image.jpg",
+      "imageStatus": "complete",
+      "gallery": [
+        "destinations/amani-nature-reserve/main image.jpg",
+        "destinations/amani-nature-reserve/3c00cbe0-cd38-4eb3-9792-ca6421af989a.jpg",
+        "destinations/amani-nature-reserve/8e0f8cbb-51e3-4786-88d4-2fa5912ffa5d.jpg",
+        "destinations/amani-nature-reserve/221b5539-6d61-454b-a581-24e0c77d7b35.jpg",
+        "destinations/amani-nature-reserve/119994e8-5246-42e0-99f6-16774c62be02.jpg",
+        "destinations/amani-nature-reserve/d430380d-e824-4a5f-a7e9-7e74a5f48615.jpg"
+      ],
+      "heroImagePosition": "center 40%"
     },
     {
       "id": "magamba",
@@ -27,10 +45,28 @@
       "name": "West Usambara (Magamba)",
       "location": "Tanga Region · West Usambara Mountains",
       "summary": "Magamba and West Usambara escarpment forests – montane specialists and views over the Usambara–Pare block.",
-      "keySpecies": ["Usambara Eagle-Owl", "Fischer's Turaco", "Montane forest robin-chats and white-eyes"],
-      "packageSlugs": ["22-days-endemic-birding-tours", "15-days-tanzania-birding-tour"],
-      "heroImage": "assets/images/from-live-site/destinations/eastern-destination.jpg",
-      "imageStatus": "placeholder"
+      "keySpecies": [
+        "Usambara Eagle-Owl",
+        "Fischer's Turaco",
+        "Montane forest robin-chats and white-eyes"
+      ],
+      "packageSlugs": [
+        "22-days-endemic-birding-tours",
+        "15-days-tanzania-birding-tour"
+      ],
+      "heroImage": "destinations/west-usambara-magamba/27d98d7e-7485-41a2-b555-1faa907acd21.jpg",
+      "imageStatus": "complete",
+      "gallery": [
+        "destinations/west-usambara-magamba/27d98d7e-7485-41a2-b555-1faa907acd21.jpg",
+        "destinations/west-usambara-magamba/ca0b7da4-b461-4671-90f9-abb03e4317c4.jpg",
+        "destinations/west-usambara-magamba/d4436930-24c6-4261-b32c-27d99e3c13c3.jpg",
+        "destinations/west-usambara-magamba/Red-capped Forest Warbler.jpg",
+        "destinations/west-usambara-magamba/Sharp's Akalat.jpg",
+        "destinations/west-usambara-magamba/Spot throat.jpg",
+        "destinations/west-usambara-magamba/Usambara Akalat.jpg",
+        "destinations/west-usambara-magamba/Usambara Weaver.jpg"
+      ],
+      "heroImagePosition": "center 40%"
     },
     {
       "id": "pemba",
@@ -40,8 +76,17 @@
       "name": "Pemba Island",
       "location": "Pemba · Zanzibar archipelago",
       "summary": "Island endemics in clove-forest mosaics – Pemba scops-owl, sunbirds and Ngezi forest specials on short flights from Dar es Salaam.",
-      "keySpecies": ["Pemba Scops-Owl", "Pemba Sunbird", "Pemba White-eye", "Mangrove and coastal species"],
-      "packageSlugs": ["22-days-endemic-birding-tours", "20-day-endemic-birding-tanzania", "22-days-birding-itinerary-north-east-south-pemba"],
+      "keySpecies": [
+        "Pemba Scops-Owl",
+        "Pemba Sunbird",
+        "Pemba White-eye",
+        "Mangrove and coastal species"
+      ],
+      "packageSlugs": [
+        "22-days-endemic-birding-tours",
+        "20-day-endemic-birding-tanzania",
+        "22-days-birding-itinerary-north-east-south-pemba"
+      ],
       "heroImage": "assets/images/from-live-site/destinations/eastern-destination.jpg",
       "imageStatus": "placeholder"
     },
@@ -53,7 +98,10 @@
       "name": "South Pare & Chome",
       "location": "Kilimanjaro / Tanga · South Pare Mountains",
       "summary": "Undervisited South Pare ridges linking East Usambara travel days – forest patches and escarpment birding when routes include the Pare block.",
-      "keySpecies": ["South Pare forest specialists", "Eastern Arc transition species"],
+      "keySpecies": [
+        "South Pare forest specialists",
+        "Eastern Arc transition species"
+      ],
       "packageSlugs": [],
       "heroImage": "assets/images/from-live-site/destinations/eastern-destination.jpg",
       "imageStatus": "placeholder",
@@ -67,10 +115,30 @@
       "name": "Kitulo Plateau National Park",
       "location": "Mbeya Region · Southern Highlands",
       "summary": "Montane grassland plateau ('Serengeti of flowers') with highland birds and seasonal botany – often paired with Ruaha or Mbeya legs.",
-      "keySpecies": ["Blue Swallow (seasonal)", "Highland pipits and chats", "Ridge forest edge species"],
-      "packageSlugs": ["20-day-endemic-birds-southern"],
-      "heroImage": "assets/images/southern-circuit/ruaha/hero.jpg",
-      "imageStatus": "placeholder"
+      "keySpecies": [
+        "Blue Swallow (seasonal)",
+        "Highland pipits and chats",
+        "Ridge forest edge species"
+      ],
+      "packageSlugs": [
+        "20-day-endemic-birds-southern"
+      ],
+      "heroImage": "destinations/kitulo-national-park/card-image.jpg",
+      "imageStatus": "complete",
+      "gallery": [
+        "destinations/kitulo-national-park/card-image.jpg",
+        "destinations/kitulo-national-park/large-section.jpg",
+        "destinations/kitulo-national-park/4b615e98-5a0f-4b1d-a51d-5f2558c7b866.jpg",
+        "destinations/kitulo-national-park/48beb622-1361-4503-917f-450b728c596f.jpg",
+        "destinations/kitulo-national-park/590a1e14-6d64-4f28-9dca-1a0dda0da641.jpg",
+        "destinations/kitulo-national-park/16983ece-47da-4ff0-ac67-80511559474e.jpg",
+        "destinations/kitulo-national-park/afb15ffd-48ec-4420-bed7-70a89fe363c9.jpg",
+        "destinations/kitulo-national-park/c1046476-b2f1-4c01-b90e-46b6aecc4a17.jpg",
+        "destinations/kitulo-national-park/d6df09af-9568-4309-9ac9-6327f5767c76.jpg",
+        "destinations/kitulo-national-park/e345767b-42fb-4e07-8b78-a637d20542e2.jpg",
+        "destinations/kitulo-national-park/ef794245-98b7-4626-b6f4-e8c66b9e61bc.jpg"
+      ],
+      "heroImagePosition": "center 40%"
     },
     {
       "id": "rungwe",
@@ -80,7 +148,9 @@
       "name": "Mount Rungwe",
       "location": "Mbeya Region · Southern Highlands",
       "summary": "Volcanic massif above Mbeya – montane forest transitions near Kitulo and Southern Highland endemics on exploratory routes.",
-      "keySpecies": ["Montane forest birds of the Mbeya highlands"],
+      "keySpecies": [
+        "Montane forest birds of the Mbeya highlands"
+      ],
       "packageSlugs": [],
       "heroImage": "assets/images/southern-circuit/ruaha/hero.jpg",
       "imageStatus": "placeholder",
@@ -94,10 +164,27 @@
       "name": "Mufindi Forest",
       "location": "Iringa Region · Southern Highlands",
       "summary": "Cool rainforest patches above the Iringa–Mufindi escarpment – published on southern endemic itineraries with lodge-based forest birding.",
-      "keySpecies": ["Southern highland forest species", "Fruit-eaters and robin-chats in lodge forest"],
-      "packageSlugs": ["19-days-southern-tanzania-birding-trip", "19-days-southern-endemic-birding", "14-days-southern-tanzania-birding-tour"],
-      "heroImage": "assets/images/from-live-site/destinations/southern-destination.jpg",
-      "imageStatus": "placeholder"
+      "keySpecies": [
+        "Southern highland forest species",
+        "Fruit-eaters and robin-chats in lodge forest"
+      ],
+      "packageSlugs": [
+        "19-days-southern-tanzania-birding-trip",
+        "19-days-southern-endemic-birding",
+        "14-days-southern-tanzania-birding-tour"
+      ],
+      "heroImage": "destinations/mufindi-forest/main image.jpg",
+      "imageStatus": "complete",
+      "gallery": [
+        "destinations/mufindi-forest/main image.jpg",
+        "destinations/mufindi-forest/60e5864e-32f3-4f4d-92d2-b6f54fa86b06.jpg",
+        "destinations/mufindi-forest/268ef9ba-b33f-4232-9abe-bec5477f2019.jpg",
+        "destinations/mufindi-forest/612bf612-d493-4711-befe-ba2db8b04e71.jpg",
+        "destinations/mufindi-forest/8100e24a-101b-4e9a-81a8-665c13cdc2a9.jpg",
+        "destinations/mufindi-forest/62299c67-4516-4dad-9645-3c05b8d3cdb3.jpg",
+        "destinations/mufindi-forest/69474891-07ab-48fa-b920-cb5121b73614.jpg"
+      ],
+      "heroImagePosition": "center 40%"
     },
     {
       "id": "arusha-birding",
@@ -107,8 +194,17 @@
       "name": "Arusha National Park",
       "location": "Arusha Region · Northern Circuit",
       "summary": "Momella lakes, montane forest on Mount Meru skirts and Ngurdoto crater rim – strong northern starter or finisher for birding groups.",
-      "keySpecies": ["Flamingos on Momella", "Narina Trogon", "Hartlaub's Turaco", "Forest and wetland edge species"],
-      "packageSlugs": ["10-day-birdwatching-northern", "12-day-endemic-birds-northern", "15-days-tanzania-birding-tour"],
+      "keySpecies": [
+        "Flamingos on Momella",
+        "Narina Trogon",
+        "Hartlaub's Turaco",
+        "Forest and wetland edge species"
+      ],
+      "packageSlugs": [
+        "10-day-birdwatching-northern",
+        "12-day-endemic-birds-northern",
+        "15-days-tanzania-birding-tour"
+      ],
       "heroImage": "assets/images/wildlife/destinations/arusha-national-park/hero.jpg",
       "imageStatus": "partial"
     },
@@ -120,10 +216,31 @@
       "name": "Lake Manyara National Park",
       "location": "Manyara Region · Rift Valley",
       "summary": "Rift escarpment, groundwater forest and soda lake edge – thousands of flamingos and classic Manyara forest birds on northern combination routes.",
-      "keySpecies": ["Pink-backed Pelican", "Silvery-cheeked Hornbill", "Ground-hornbill", "Flamingos"],
-      "packageSlugs": ["15-days-tanzania-birding-tour", "15-days-birding-wildlife-photographic", "8-days-northern-tarangire-manyara-ngorongoro-serengeti"],
-      "heroImage": "assets/images/wildlife/destinations/lake-manyara-national-park/hero.jpg",
-      "imageStatus": "partial"
+      "keySpecies": [
+        "Pink-backed Pelican",
+        "Silvery-cheeked Hornbill",
+        "Ground-hornbill",
+        "Flamingos"
+      ],
+      "packageSlugs": [
+        "15-days-tanzania-birding-tour",
+        "15-days-birding-wildlife-photographic",
+        "8-days-northern-tarangire-manyara-ngorongoro-serengeti"
+      ],
+      "heroImage": "destinations/lake-manyara-birding/3b85ad0b-230e-4a62-ad47-80eabbf58d38.jpg",
+      "imageStatus": "complete",
+      "gallery": [
+        "destinations/lake-manyara-birding/3b85ad0b-230e-4a62-ad47-80eabbf58d38.jpg",
+        "destinations/lake-manyara-birding/20bdcf52-4cd6-4b99-9404-611387e7256e.jpg",
+        "destinations/lake-manyara-birding/36a62107-9ef0-4f69-ae56-62f3e14040d6.jpg",
+        "destinations/lake-manyara-birding/737b8cd2-4473-4ee7-a2e6-348c2cbaadb8.jpg",
+        "destinations/lake-manyara-birding/9356fd88-0990-40a2-9685-3023eede68ab.jpg",
+        "destinations/lake-manyara-birding/51685452-b864-4f57-9d39-2b3f99157432.jpg",
+        "destinations/lake-manyara-birding/93663484-bc27-4000-a000-d7e9ac34fe30.jpg",
+        "destinations/lake-manyara-birding/a287ec0e-ddbd-4429-8c46-7471409ab781.jpg",
+        "destinations/lake-manyara-birding/c50e27d8-6524-4611-85c5-7cf51daf4a6e.jpg"
+      ],
+      "heroImagePosition": "center 40%"
     },
     {
       "id": "ngorongoro-birding",
@@ -133,10 +250,24 @@
       "name": "Ngorongoro Highlands & Crater",
       "location": "Arusha Region · Ngorongoro Conservation Area",
       "summary": "Crater floor grassland birds and highland forest on the rim – combines with northern birding and wildlife itineraries.",
-      "keySpecies": ["Crowned Crane", "Rift valley grassland species", "Highland forest specials on the rim"],
-      "packageSlugs": ["15-days-tanzania-birding-tour", "4-days-ngorongoro-crater-escape", "8-days-northern-tarangire-manyara-ngorongoro-serengeti"],
-      "heroImage": "assets/images/wildlife/destinations/ngorongoro-conservation-area/hero.jpg",
-      "imageStatus": "partial"
+      "keySpecies": [
+        "Crowned Crane",
+        "Rift valley grassland species",
+        "Highland forest specials on the rim"
+      ],
+      "packageSlugs": [
+        "15-days-tanzania-birding-tour",
+        "4-days-ngorongoro-crater-escape",
+        "8-days-northern-tarangire-manyara-ngorongoro-serengeti"
+      ],
+      "heroImage": "destinations/ngorongoro-birding/0c8e9d88-2115-4b12-81f1-7e74369d2fc1.jpg",
+      "imageStatus": "complete",
+      "gallery": [
+        "destinations/ngorongoro-birding/0c8e9d88-2115-4b12-81f1-7e74369d2fc1.jpg",
+        "destinations/ngorongoro-birding/bae7abb8-560a-458e-97f5-0cd1fa0381b2.jpg",
+        "destinations/ngorongoro-birding/d894f7d3-9d5a-454e-addc-536d34824f4d.jpg"
+      ],
+      "heroImagePosition": "center 40%"
     }
   ]
 }

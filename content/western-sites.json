@@ -28,8 +28,9 @@
         "10-days-chimpanzee-tracking",
         "10-days-south-west-tanzania"
       ],
-      "heroImage": "assets/images/western-circuit/mahale/hero.jpg",
+      "heroImage": "assets/images/western-circuit/mahale/card-chimp.jpg",
       "gallery": [
+        "assets/images/western-circuit/mahale/card-chimp.jpg",
         "assets/images/western-circuit/mahale/gallery-1.jpg",
         "assets/images/western-circuit/mahale/gallery-2.jpg",
         "assets/images/western-circuit/mahale/gallery-3.jpg",
@@ -61,8 +62,9 @@
         "9-days-mahale-gombe-burigi-minziro",
         "10-days-chimpanzee-tracking"
       ],
-      "heroImage": "assets/images/western-circuit/gombe/hero.jpg",
+      "heroImage": "assets/images/western-circuit/gombe/card-chimp.jpg",
       "gallery": [
+        "assets/images/western-circuit/gombe/card-chimp.jpg",
         "assets/images/western-circuit/gombe/gallery-1.jpg",
         "assets/images/western-circuit/gombe/gallery-2.jpg",
         "assets/images/western-circuit/gombe/gallery-3.jpg",
@@ -93,15 +95,25 @@
       "packageSlugs": [
         "10-days-south-west-tanzania"
       ],
-      "heroImage": "assets/images/western-circuit/katavi/hero.jpg",
+      "heroImage": "destinations/katavi-national-park/0fb9784e-04f5-4d58-b295-e9d0e40d2b1d.jpg",
       "gallery": [
-        "assets/images/western-circuit/katavi/gallery-1.jpg",
-        "assets/images/western-circuit/katavi/gallery-2.jpg",
-        "assets/images/western-circuit/katavi/gallery-3.jpg",
-        "assets/images/western-circuit/katavi/gallery-4.jpg",
-        "assets/images/western-circuit/katavi/gallery-5.jpg"
+        "destinations/katavi-national-park/0fb9784e-04f5-4d58-b295-e9d0e40d2b1d.jpg",
+        "destinations/katavi-national-park/1d6c758f-eed0-48ca-8304-100eab55a2c3.jpg",
+        "destinations/katavi-national-park/3fd03a92-e7af-4f9e-a5f0-dfbc2ec3ab4e.jpg",
+        "destinations/katavi-national-park/5e394aaf-a5e7-4966-a2b4-d9b371cc96d0.jpg",
+        "destinations/katavi-national-park/5ff6b2d0-6afc-457a-9e89-b290ac615e69.jpg",
+        "destinations/katavi-national-park/9b59f0d4-1908-49dc-a071-25cadbabe290.jpg",
+        "destinations/katavi-national-park/987a2b95-dd8b-47dc-aca1-d435cfe63abd.jpg",
+        "destinations/katavi-national-park/05295b02-7138-42f8-8e90-b71d58e0a56f.jpg",
+        "destinations/katavi-national-park/80730f64-2f4c-4880-9e30-319354065dc8.jpg",
+        "destinations/katavi-national-park/588637ad-3b33-4455-a08e-a37c279516eb.jpg",
+        "destinations/katavi-national-park/b63e369b-fe6a-4bd3-8840-759845187a59.jpg",
+        "destinations/katavi-national-park/ca3b64ad-b1f1-4d90-818b-cbdb2695181c.jpg",
+        "destinations/katavi-national-park/cc8d13dd-cab2-47f7-a0a8-65f9e76d659e.jpg",
+        "destinations/katavi-national-park/fb9c06d9-d33b-45b5-b274-c12903fe8dea.jpg"
       ],
-      "imageStatus": "complete"
+      "imageStatus": "complete",
+      "heroImagePosition": "center 40%"
     },
     {
       "id": "rubondo",
@@ -189,11 +201,22 @@
       "packageSlugs": [
         "9-days-mahale-gombe-burigi-minziro"
       ],
-      "heroImage": "assets/images/from-live-site/destinations/western-destination.jpg",
+      "heroImage": "destinations/minziro-forest-reserve/African Black-headed Oriole (Oriolus larvatus)..jpg",
       "gallery": [
-        "assets/images/from-live-site/destinations/western-destination.jpg"
+        "destinations/minziro-forest-reserve/African Black-headed Oriole (Oriolus larvatus)..jpg",
+        "destinations/minziro-forest-reserve/Black-bellied Turaco.jpg",
+        "destinations/minziro-forest-reserve/Black-faced Rufous Warbler.jpg",
+        "destinations/minziro-forest-reserve/Black-throated Apalis (Apalis jacksoni),.jpg",
+        "destinations/minziro-forest-reserve/Eastern Plantain-eater (Crinifer zonurus).jpg",
+        "destinations/minziro-forest-reserve/Green Hylia (Hylia prasina).jpg",
+        "destinations/minziro-forest-reserve/Hairy-breasterd Barbet.jpg",
+        "destinations/minziro-forest-reserve/Jamesons's wattle-eye.jpg",
+        "destinations/minziro-forest-reserve/Masked Apalis (Apalis binotata).jpg",
+        "destinations/minziro-forest-reserve/White-chinned Prinia (Schistolais leucopogon)..jpg",
+        "destinations/minziro-forest-reserve/Yellow-crested Woodpecker (Dendropicos xantholophus).jpg"
       ],
-      "imageStatus": "complete"
+      "imageStatus": "complete",
+      "heroImagePosition": "center 40%"
     }
   ]
 }

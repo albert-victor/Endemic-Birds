@@ -4,6 +4,10 @@
 
   const prefix = window.__ASSET_PREFIX__ || "/";
   const asset = (p) => prefix + String(p).replace(/^\//, "");
+  const assetEncoded = (p) => {
+    const raw = String(p || "").replace(/^\//, "");
+    return prefix + raw.split("/").map(encodeURIComponent).join("/");
+  };
   const PAGE_SIZE = 48;
   const SPECIALTY_LABEL = "Specialty";
 
@@ -116,7 +120,7 @@
     const revealStyle = typeof revealIndex === "number" ? ` style="--reveal-i:${revealIndex}"` : "";
 
     const media = photo
-      ? `<img src="${asset(photo.src)}" alt="${escapeHtml(photo.alt || meta.commonName)}" loading="lazy" decoding="async" width="400" height="300" />`
+      ? `<img src="${assetEncoded(photo.src)}" alt="${escapeHtml(photo.alt || meta.commonName)}" loading="lazy" decoding="async" width="400" height="300" />`
       : `<span class="special-bird-card__placeholder" aria-hidden="true"><span class="special-bird-card__initials">${escapeHtml(initials(meta.commonName))}</span><span class="special-bird-card__placeholder-label">Image on the way</span></span>`;
 
     return `<article class="special-bird-card special-bird-card--catalog"${revealStyle}>

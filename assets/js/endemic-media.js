@@ -8,7 +8,7 @@
   };
 
   let pool = [];
-  let footerPath = "endemics/FOOTER.jpg";
+  let footerPath = "assets/images/main images/_MG_6189.JPG";
   let ready = null;
 
   /** Paths that are real photography – never replace with pool fallbacks. */
@@ -17,8 +17,17 @@
     "northern-circuit/",
     "southern-circuit/",
     "western-circuit/",
+    "destinations/",
     "assets/images/",
   ];
+
+  function encodePathSegments(rel) {
+    return String(rel || "")
+      .replace(/^\//, "")
+      .split("/")
+      .map((seg) => encodeURIComponent(seg))
+      .join("/");
+  }
 
   function hashString(str) {
     let h = 0;
@@ -58,9 +67,10 @@
     if (
       stripped.startsWith("assets/") ||
       stripped.startsWith("endemics/") ||
+      stripped.startsWith("destinations/") ||
       stripped.startsWith("content/")
     ) {
-      return `/${stripped}`;
+      return `/${encodePathSegments(stripped)}`;
     }
     return asset(raw);
   }

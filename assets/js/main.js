@@ -1,4 +1,19 @@
 (function () {
+  if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+
+  function snapScrollTop() {
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" in window ? "instant" : "auto" });
+  }
+
+  if (document.body?.dataset?.detail) snapScrollTop();
+  window.addEventListener(
+    "pageshow",
+    (e) => {
+      if (document.body?.dataset?.detail || e.persisted) snapScrollTop();
+    },
+    { passive: true }
+  );
+
   let headerBound = false;
 
   function bindHeader() {
@@ -150,6 +165,11 @@
     });
 
     document.addEventListener("click", (e) => {
+      const navLink = e.target.closest(".nav-dropdown a[href], .nav-mega a[href], .nav-about-panel a[href]");
+      if (navLink?.getAttribute("href")) {
+        closeDropdowns();
+        return;
+      }
       if (!e.target.closest(".nav-item.has-dropdown")) closeDropdowns();
     });
 

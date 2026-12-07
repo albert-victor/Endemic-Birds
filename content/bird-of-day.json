@@ -1,15 +1,25 @@
 {
-  "sectionTitle": "Special birds",
-  "sectionLead": "Slideshow of target species – tap the info icon for notes and safari links in this section, or browse the",
+  "sectionTitle": "From our photo catalogue",
+  "sectionLead": "Verified field photos of target species – not stock images. Swipe the slideshow or tap a name in the list.",
   "rotation": "dayOfYear",
   "speciesSlugs": [
-    "iringa-akalat",
-    "udzungwa-forest-partridge",
-    "rufous-winged-sunbird",
-    "usambara-akalat",
-    "kilombero-weaver",
-    "beesleys-lark",
-    "african-pitta",
-    "pemba-scops-owl"
+    "myrmecocichla-collaris",
+    "laniarius-funebris",
+    "halcyon-leucocephala",
+    "balearica-regulorum",
+    "tockus-alboterminatus",
+    "ardeotis-kori",
+    "phoenicopterus-minor",
+    "falco-rupicoloides",
+    "dendropicos-fuscens",
+    "hirundo-angolensis",
+    "melierax-gabar",
+    "calendulauda-alopex",
+    "campocolinus-coqui",
+    "charadrius-tricollaris",
+    "cursorius-rufus",
+    "turdoides-gambiensis",
+    "oriolus-monacha",
+    "phalacrocorax-carbo"
   ]
 }

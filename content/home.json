@@ -7,7 +7,10 @@
       "objectPosition": "58% 42%",
       "objectPositionMobile": "62% 30%",
       "durationMs": 14000,
-      "titleLines": ["Let's Go Birding,", "Tanzania"],
+      "titleLines": [
+        "Let's Go Birding,",
+        "Tanzania"
+      ],
       "lead": "Specialist-led birding and wildlife safaris from Iringa – Tanzania and East Africa, with indigenous guides and small groups.",
       "ctaText": "Explore birding safaris",
       "ctaHref": "birding/index.html",
@@ -19,7 +22,10 @@
       "objectPosition": "55% 48%",
       "objectPositionMobile": "50% 42%",
       "durationMs": 12000,
-      "titleLines": ["Let's Go Birding,", "Tanzania"],
+      "titleLines": [
+        "Let's Go Birding,",
+        "Tanzania"
+      ],
       "lead": "Forests, miombo and savanna – unhurried field time, tailor-made routes and max six guests per vehicle.",
       "ctaText": "Explore birding safaris",
       "ctaHref": "birding/index.html",
@@ -31,7 +37,10 @@
       "objectPosition": "48% 38%",
       "objectPositionMobile": "44% 46%",
       "durationMs": 12000,
-      "titleLines": ["Let's Go Birding,", "Tanzania"],
+      "titleLines": [
+        "Let's Go Birding,",
+        "Tanzania"
+      ],
       "lead": "Eastern Arc forests to northern plains – routes built for habitats, not coach-tour tick lists.",
       "ctaText": "Explore birding safaris",
       "ctaHref": "birding/index.html",
@@ -43,7 +52,10 @@
       "objectPosition": "52% 40%",
       "objectPositionMobile": "48% 36%",
       "durationMs": 13000,
-      "titleLines": ["Wildlife & birding,", "Tanzania"],
+      "titleLines": [
+        "Wildlife & birding,",
+        "Tanzania"
+      ],
       "lead": "The same private circuits host classic wildlife safaris – Serengeti migration, crater country, chimps and southern bush – led by specialist guides from Iringa.",
       "ctaText": "Explore wildlife safaris",
       "ctaHref": "wildlife/index.html",
@@ -70,14 +82,38 @@
     "title": "Field & camp scenes",
     "lead": "A few moments from recent routes – forests, wetlands and savanna light across Tanzania.",
     "images": [
-      { "src": "assets/images/home/gallery/01.jpg", "alt": "Birding stop on a southern Tanzania route" },
-      { "src": "assets/images/home/gallery/02.jpg", "alt": "Forest trail birding in Tanzania" },
-      { "src": "assets/images/home/gallery/03.jpg", "alt": "Safari vehicle on a birding circuit" },
-      { "src": "assets/images/home/gallery/04.jpg", "alt": "Wetland and savanna birding" },
-      { "src": "assets/images/home/gallery/05.jpg", "alt": "Guests scanning from the vehicle" },
-      { "src": "assets/images/home/gallery/06.jpg", "alt": "Eastern Arc forest understory" },
-      { "src": "assets/images/home/gallery/07.jpg", "alt": "Camp and field breakfast light" },
-      { "src": "assets/images/home/gallery/08.jpg", "alt": "Guide and guests on a woodland walk" }
+      {
+        "src": "assets/images/home/gallery/01.jpg",
+        "alt": "Birding stop on a southern Tanzania route"
+      },
+      {
+        "src": "assets/images/home/gallery/02.jpg",
+        "alt": "Forest trail birding in Tanzania"
+      },
+      {
+        "src": "assets/images/home/gallery/03.jpg",
+        "alt": "Safari vehicle on a birding circuit"
+      },
+      {
+        "src": "assets/images/home/gallery/04.jpg",
+        "alt": "Wetland and savanna birding"
+      },
+      {
+        "src": "assets/images/home/gallery/05.jpg",
+        "alt": "Guests scanning from the vehicle"
+      },
+      {
+        "src": "assets/images/home/gallery/06.jpg",
+        "alt": "Eastern Arc forest understory"
+      },
+      {
+        "src": "assets/images/home/gallery/07.jpg",
+        "alt": "Camp and field breakfast light"
+      },
+      {
+        "src": "assets/images/home/gallery/08.jpg",
+        "alt": "Guide and guests on a woodland walk"
+      }
     ]
   },
   "stickyQuote": {
@@ -87,23 +123,70 @@
     "cite": "Wildlife safari · Tanzania"
   },
   "birdingDestinations": [
-    { "slug": "serengeti-national-park", "name": "Serengeti National Park", "image": "endemics/serengeti-birds-tanzania-joy-tours.webp" },
-    { "slug": "arusha-national-park", "name": "Arusha National Park", "image": "endemics/arusha park.jpg" },
-    { "slug": "ngorongoro-crater", "name": "Ngorongoro Conservation Area", "image": "endemics/flamingos-lake-arusha-1536x872.jpg" },
-    { "slug": "mahale-mountains-national-park", "name": "Mahale Mountains National Park", "image": "endemics/western-destination.jpg" },
-    { "slug": "gombe-stream-national-park", "name": "Gombe Stream National Park", "image": "endemics/western-destination.jpg" },
-    { "slug": "katavi-national-park", "name": "Katavi National Park", "image": "endemics/southern-destination.jpg" },
-    { "slug": "nyerere-national-park", "name": "Nyerere National Park", "image": "endemics/southern-destination.jpg" },
-    { "slug": "uluti-mountain", "name": "Uluguru Mountains", "image": "endemics/european-bee-eater-bee-ea.jpeg" },
-    { "slug": "mkomazi-national-park", "name": "Mkomazi National Park", "image": "endemics/arusha.jpg" }
+    {
+      "slug": "amani-nature-reserve",
+      "name": "Amani Nature Reserve"
+    },
+    {
+      "slug": "udzungwa-mountains",
+      "name": "Udzungwa Mountains"
+    },
+    {
+      "slug": "ngorongoro-birding",
+      "name": "Ngorongoro Highlands & Crater"
+    },
+    {
+      "slug": "minziro-forest-reserve",
+      "name": "Minziro Forest Reserve"
+    },
+    {
+      "slug": "mufindi-forest",
+      "name": "Mufindi Forest"
+    },
+    {
+      "slug": "mikumi-national-park",
+      "name": "Mikumi National Park"
+    },
+    {
+      "slug": "west-usambara-magamba",
+      "name": "West Usambara (Magamba)"
+    },
+    {
+      "slug": "kitulo-national-park",
+      "name": "Kitulo National Park"
+    }
   ],
   "wildlifeDestinations": [
-    { "slug": "serengeti-national-park", "name": "Serengeti", "image": "endemics/leons.jpg" },
-    { "slug": "ruaha-national-park", "name": "Ruaha", "image": "endemics/southern-destination.jpg" },
-    { "slug": "tarangire-national-park", "name": "Tarangire", "image": "endemics/Bird-Watching-in-mikumi-national-park.jpg" },
-    { "slug": "ngorongoro-crater", "name": "Ngorongoro", "image": "endemics/flamingos-lake-arusha-1536x872.jpg" },
-    { "slug": "nyerere-national-park", "name": "Nyerere", "image": "endemics/southern-destination.jpg" },
-    { "slug": "katavi-national-park", "name": "Katavi", "image": "endemics/kori-bustard-serengeti-savannah-1536x872.jpg" }
+    {
+      "slug": "serengeti-national-park",
+      "name": "Serengeti",
+      "image": "assets/images/northern-circuit/serengeti/hero.jpg"
+    },
+    {
+      "slug": "ruaha-national-park",
+      "name": "Ruaha",
+      "image": "destinations/ruaha-national-park/_DSC8274.JPG"
+    },
+    {
+      "slug": "tarangire-national-park",
+      "name": "Tarangire",
+      "image": "assets/images/northern-circuit/tarangire/hero.jpg"
+    },
+    {
+      "slug": "ngorongoro-crater",
+      "name": "Ngorongoro",
+      "image": "destinations/ngorongoro-birding/0c8e9d88-2115-4b12-81f1-7e74369d2fc1.jpg"
+    },
+    {
+      "slug": "nyerere-national-park",
+      "name": "Nyerere",
+      "image": "assets/images/southern-circuit/nyerere/hero.jpg"
+    },
+    {
+      "slug": "katavi-national-park",
+      "name": "Katavi",
+      "image": "destinations/katavi-national-park/05295b02-7138-42f8-8e90-b71d58e0a56f.jpg"
+    }
   ],
   "featuredAccommodations": [
     "ruaha-river-lodge",
@@ -112,21 +195,61 @@
     "mufindi-fish-lodge"
   ],
   "wildlifeActivities": [
-    { "slug": "great-migration", "title": "Great Migration", "href": "wildlife/index.html#great-migration" },
-    { "slug": "chimp-tracking", "title": "Chimpanzee Tracking", "href": "wildlife/index.html#chimp-tracking" },
-    { "slug": "day-walking", "title": "Day Walking Safaris", "href": "wildlife/index.html#walking" },
-    { "slug": "trekking", "title": "Trekking & Escarpments", "href": "wildlife/index.html#trekking" },
-    { "slug": "photographic", "title": "Photographic Safaris", "href": "wildlife/index.html#photographic" },
-    { "slug": "luxury-flying", "title": "Luxury Flying Safaris", "href": "packages/10-days-luxury-flying-safari/" }
+    {
+      "slug": "great-migration",
+      "title": "Great Migration",
+      "href": "wildlife/index.html#great-migration"
+    },
+    {
+      "slug": "chimp-tracking",
+      "title": "Chimpanzee Tracking",
+      "href": "wildlife/index.html#chimp-tracking"
+    },
+    {
+      "slug": "day-walking",
+      "title": "Day Walking Safaris",
+      "href": "wildlife/index.html#walking"
+    },
+    {
+      "slug": "trekking",
+      "title": "Trekking & Escarpments",
+      "href": "wildlife/index.html#trekking"
+    },
+    {
+      "slug": "photographic",
+      "title": "Photographic Safaris",
+      "href": "wildlife/index.html#photographic"
+    },
+    {
+      "slug": "luxury-flying",
+      "title": "Luxury Flying Safaris",
+      "href": "packages/10-days-luxury-flying-safari/"
+    }
   ],
-  "partners": [],
+  "partners": [
+    { "name": "IUCN", "logo": "assets/images/certifications/IUCN_logo.svg.webp" },
+    { "name": "TATO", "logo": "assets/images/certifications/tato.png" },
+    { "name": "Tanzania Tourist Board", "logo": "assets/images/certifications/ttb.png" },
+    { "name": "TANAPA", "logo": "assets/images/certifications/tanapa-logo.png" },
+    { "name": "UNESCO", "logo": "assets/images/certifications/unesco-logo.png" },
+    { "name": "NCAA", "logo": "assets/images/certifications/ncaa-logo.png" },
+    { "name": "UNWTO", "logo": "assets/images/certifications/unwto-mark.svg" },
+    { "name": "Zanzibar Commission for Tourism", "logo": "assets/images/certifications/zct-logo.jpg" },
+    { "name": "African Tourism Board", "logo": "assets/images/certifications/african-tourism-board.jpg" }
+  ],
   "whySplit": {
     "eyebrowScript": "Why choose us",
     "titleScript": "Let your list",
     "titleBold": "take flight",
     "lead": "We are a dedicated safari company based in Tanzania, East Africa, and we are leading top birding safaris, wildlife safaris and nature tours in Tanzania, Uganda and Rwanda. Our birding tours have become a top choice for many first-time visitors and even returning clients to our birding destinations in the region. We also offer a wide variety of tailor-made tours, where our guests help to select the destinations and species they would love to see on their safari in Tanzania and East Africa.",
-    "ctaPrimary": { "label": "Plan your trip", "href": "plan-your-trip/index.html" },
-    "ctaSecondary": { "label": "Explore birding", "href": "birding/index.html" },
+    "ctaPrimary": {
+      "label": "Plan your trip",
+      "href": "plan-your-trip/index.html"
+    },
+    "ctaSecondary": {
+      "label": "Explore birding",
+      "href": "birding/index.html"
+    },
     "collage": [
       {
         "src": "assets/images/home/diamond/moments-01.jpg",

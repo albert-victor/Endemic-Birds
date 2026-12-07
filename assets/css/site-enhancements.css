@@ -1828,3 +1828,8 @@ body.has-footer-compact #main + #site-footer,
 body.has-footer-compact .site-footer--compact {
   margin-top: 0;
 }
+
+.dest-rows--birding-highlights {
+  margin-bottom: 2.25rem;
+  width: 100%;
+}

@@ -6,14 +6,14 @@
     "brandLogo": "assets/images/from-live-site/brand/bird-logo.png",
     "brandLogoLight": "assets/images/from-live-site/brand/endemic-birds-logo-light.png",
     "homeHeroSlides": [
-      "endemics/slideshow-main.jpg",
-      "endemics/perfect-moment-bird-watching-1536x872.jpg",
-      "endemics/lilac-breasted-roller-birding-safari-768x602.jpg",
-      "endemics/hero-MG_7124-scaled.jpg"
+      "assets/images/home/hero/slide-birding-1.jpg",
+      "assets/images/home/hero/slide-birding-2.jpg",
+      "assets/images/home/hero/slide-birding-3.jpg",
+      "assets/images/home/hero/slide-wildlife-1.jpg"
     ],
-    "footerBackground": "endemics/FOOTER.jpg",
+    "footerBackground": "assets/images/main images/_MG_6189.JPG",
     "aboutHero": "endemics/about-page.jpg",
-    "aboutInline": "endemics/perfect-moment-bird-watching-1536x872.jpg"
+    "aboutInline": "assets/images/main images/in-field1.jpg"
   },
   "contact": {
     "location": "Iringa, Tanzania",

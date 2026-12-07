@@ -1402,6 +1402,10 @@ body.nav-drawer-open {
 }
 
 /* Detail pages: hide chrome until main is populated (avoids footer-first flash) */
+body[data-detail]:has(#main:empty) {
+  overflow: hidden;
+}
+
 body[data-detail]:has(#main:empty) #site-header,
 body[data-detail]:has(#main:empty) #site-footer,
 body[data-detail]:has(#main:empty) .fab-whatsapp {
@@ -1430,8 +1434,42 @@ body[data-detail]:has(#main:empty) #main {
   margin-top: 0.35rem;
 }
 
+.detail-gallery-top-band .gallery-collage--multi {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(0.75rem, 1.5vw, 1rem);
+}
+
+@media (min-width: 900px) {
+  .detail-gallery-top-band .gallery-collage--multi {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  .detail-gallery-top-band .gallery-collage--multi[data-gallery-count="3"] {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .detail-gallery-top-band .gallery-item {
+    aspect-ratio: 4 / 3;
+    min-height: clamp(11rem, 20vw, 16rem);
+  }
+}
+
+@media (min-width: 640px) {
+  .detail-gallery-top-band .gallery-collage--multi {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 .detail-gallery-top-band .gallery-item img {
   border-radius: 0.65rem;
+  object-position: center 38%;
+}
+
+body[data-detail="circuit-site"] .detail-gallery-top-band .gallery-item img,
+body[data-detail="southern-site"] .detail-gallery-top-band .gallery-item img {
+  object-fit: cover;
+  object-position: center 35%;
 }
 
 .alt-card-grid--pkg-visits {
@@ -1479,6 +1517,28 @@ body[data-detail]:has(#main:empty) #main {
   grid-template-columns: repeat(3, 1fr);
 }
 
+/* Destination “In pictures” – larger tiles (override 4-col gallery defaults) */
+.detail-gallery-top-band .gallery-collage--multi,
+.detail-gallery-top-band .gallery-collage--multi[data-gallery-count="2"] {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.detail-gallery-top-band .gallery-collage--multi[data-gallery-count="3"] {
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 640px) {
+  .detail-gallery-top-band .gallery-collage--multi[data-gallery-count="3"] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 900px) {
+  .detail-gallery-top-band .gallery-collage--multi[data-gallery-count="3"] {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
 .gallery-item {
   margin: 0;
   border-radius: var(--radius-lg);
@@ -1514,6 +1574,15 @@ body[data-detail]:has(#main:empty) #main {
 
 .gallery-item:hover img {
   transform: scale(1.02);
+}
+
+.gallery-collage--clamp:not(.is-expanded) .gallery-item--extra {
+  display: none;
+}
+
+.gallery-collage-more {
+  margin: 1rem 0 0;
+  text-align: center;
 }
 
 /* Legacy alias if any page still outputs .gallery-strip */
@@ -3201,6 +3270,19 @@ a.nav-drawer-tile[aria-current="page"],
 
 .page-hero.is-visible::before {
   transform: scale(1);
+}
+
+@media (min-width: 900px) {
+  body[data-detail="circuit-site"] .page-hero,
+  body[data-detail="southern-site"] .page-hero {
+    min-height: min(88svh, 780px);
+  }
+
+  body[data-detail="circuit-site"] .page-hero::before,
+  body[data-detail="southern-site"] .page-hero::before {
+    background-size: cover;
+    background-position: var(--page-hero-position, center 38%);
+  }
 }
 
 .page-hero-scrim {

@@ -7,7 +7,7 @@
   const asset = (p) => (p.startsWith("http") ? p : prefix + p.replace(/^\//, ""));
 
   const DEFAULT_PHOTO = {
-    src: "endemics/slideshow-main.jpg",
+    src: "assets/images/home/hero/slide-birding-1.jpg",
     alt: "Malachite kingfisher, Tanzania birding",
     position: "72% 42%",
   };

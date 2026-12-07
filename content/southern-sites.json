@@ -24,14 +24,15 @@
         "Sanje Falls trails and forest walks give unhurried time for skulkers, mixed-species flocks and photographic forest light."
       ],
       "generalNotes": "Gateway forests on many southern endemic birding routes between Mikumi, Ruaha and the Kilombero floodplain.",
-      "heroImage": "assets/images/southern-circuit/udzungwa/hero.jpg",
+      "heroImage": "destinations/udzungwa-mountains/171965085.xYlmvlv2.RufouswingedSunbird4.jpg",
       "gallery": [
-        "assets/images/southern-circuit/udzungwa/gallery-1.jpg",
-        "assets/images/southern-circuit/udzungwa/gallery-2.jpg",
-        "assets/images/southern-circuit/udzungwa/gallery-3.jpg",
-        "assets/images/southern-circuit/udzungwa/gallery-4.jpg",
-        "assets/images/southern-circuit/udzungwa/gallery-6.jpg",
-        "assets/images/southern-circuit/udzungwa/gallery-wildlife-colobus.jpg"
+        "destinations/udzungwa-mountains/171965085.xYlmvlv2.RufouswingedSunbird4.jpg",
+        "destinations/udzungwa-mountains/171965100.pKbr21n1.RufouswingedSunbird5.jpg",
+        "destinations/udzungwa-mountains/171975226.4BA9ArNA.Spotthroat.jpg",
+        "destinations/udzungwa-mountains/171982295.Pj5TWKZ6.IringaAkalat4.jpg",
+        "destinations/udzungwa-mountains/171986902.q2QBX7VU.SwynnertonsRobin3 (1).jpg",
+        "destinations/udzungwa-mountains/172303123.V9IXW22h.UdzungwaRedColobus2.jpg",
+        "destinations/udzungwa-mountains/486251203_1232215955578565_1190110822328643579_n.jpg"
       ],
       "imageStatus": "complete"
     },
@@ -80,15 +81,14 @@
         "Strong complement to forest days in Udzungwa and wilderness days in Ruaha on one southern circuit."
       ],
       "generalNotes": "Hippo pools and baobab-lined plains are standard birding stops on Endemic Birds southern routes.",
-      "heroImage": "assets/images/southern-circuit/mikumi/hero.jpg",
+      "heroImage": "destinations/mikumi-national-park/Arnots Chat.jpg",
       "gallery": [
-        "assets/images/southern-circuit/mikumi/gallery-1.jpg",
-        "assets/images/southern-circuit/mikumi/gallery-2.jpg",
-        "assets/images/southern-circuit/mikumi/gallery-3.jpg",
-        "assets/images/southern-circuit/mikumi/gallery-4.jpg",
-        "assets/images/southern-circuit/mikumi/gallery-5.jpg"
+        "destinations/mikumi-national-park/Arnots Chat.jpg",
+        "destinations/mikumi-national-park/Arrow-marked Babbler (Turdoides jardineii).jpg",
+        "destinations/mikumi-national-park/Racket-tailed Roller.jpg"
       ],
-      "imageStatus": "complete"
+      "imageStatus": "complete",
+      "heroImagePosition": "center 40%"
     },
     {
       "id": "ruaha",
@@ -110,21 +110,23 @@
         "Huge, remote country means quiet roads, riverine gullies and baobab studded ridges – excellent for photographers."
       ],
       "generalNotes": "Based in Iringa, Endemic Birds treats Ruaha as a core southern endemic and wildlife anchor.",
-      "heroImage": "assets/images/southern-circuit/ruaha/hero.jpg",
+      "heroImage": "destinations/ruaha-national-park/_DSC8274.JPG",
       "gallery": [
-        "assets/images/southern-circuit/ruaha/gallery-1.jpg",
-        "assets/images/southern-circuit/ruaha/gallery-2.jpg",
-        "assets/images/southern-circuit/ruaha/gallery-3.jpg",
-        "assets/images/southern-circuit/ruaha/gallery-4.jpg",
-        "assets/images/southern-circuit/ruaha/gallery-5.jpg"
+        "destinations/ruaha-national-park/_DSC8274.JPG",
+        "destinations/ruaha-national-park/_DSC8290.JPG",
+        "destinations/ruaha-national-park/_DSC8295.JPG",
+        "destinations/ruaha-national-park/_DSC8304.JPG",
+        "destinations/ruaha-national-park/_DSC8311.JPG",
+        "destinations/ruaha-national-park/_DSC8313.JPG"
       ],
-      "imageStatus": "complete"
+      "imageStatus": "complete",
+      "heroImagePosition": "center 40%"
     },
     {
       "id": "uluti",
       "slug": "uluti-mountain",
-      "name": "Uluti Mountain",
-      "displayNameNote": "Listed on endemicbirds.co.tz; corresponds to the Uluguru massif above Morogoro (Eastern Arc).",
+      "name": "Udzungwa Escarpment (Uluti)",
+      "displayNameNote": "Site menu name Uluti; escarpment birding above the Udzungwa–Kilombero corridor (also linked from southern circuit itineraries).",
       "location": "Morogoro Region · Uluguru Mountains, Eastern Arc",
       "summary": "Green Uluguru escarpments rising above Morogoro – montane forest, Choma waterfalls and arc endemics on the southern/eastern birding corridor.",
       "keySpecies": [
@@ -139,7 +141,7 @@
         "Water catchment forests feed the Ruvu system and hold montane species at accessible day-hike or multi-day altitudes.",
         "Natural pairing with Mikumi savanna and Udzungwa forest on combined southern–Eastern Arc itineraries."
       ],
-      "generalNotes": "We use the Uluti listing name from the live site menu; field routes target Uluguru forest and village trails from Morogoro.",
+      "generalNotes": "Listed as Uluti on historic menus – we title the page Udzungwa Escarpment (Uluti) for clarity on escarpment and miombo-edge birding.",
       "heroImage": "assets/images/southern-circuit/uluti/hero.jpg",
       "gallery": [
         "assets/images/southern-circuit/uluti/gallery-1.jpg",
@@ -169,11 +171,15 @@
         "Low tourism footprint means authentic forest birding when access and season align."
       ],
       "generalNotes": "Typically combined with Morogoro-area arc sites on advanced southern endemic routes – logistics confirmed per departure.",
-      "heroImage": "assets/images/from-live-site/destinations/eastern-arc-mountain.jpg",
+      "heroImage": "destinations/rubeho-mountains/gallardy sunbird.jpg",
       "gallery": [
-        "assets/images/from-live-site/destinations/eastern-arc-mountain.jpg"
+        "destinations/rubeho-mountains/gallardy sunbird.jpg",
+        "destinations/rubeho-mountains/Rubeho Akalat.jpg",
+        "destinations/rubeho-mountains/Rubeho Warbler.jpg",
+        "destinations/rubeho-mountains/SkyeDouble-collared Sunbird.jpg"
       ],
-      "imageStatus": "complete"
+      "imageStatus": "complete",
+      "heroImagePosition": "center 40%"
     },
     {
       "id": "nyerere",
@@ -234,11 +240,16 @@
         "19-days-southern-endemic-birding",
         "22-days-birding-itinerary-north-east-south-pemba"
       ],
-      "heroImage": "assets/images/from-live-site/destinations/eastern-destination.jpg",
+      "heroImage": "destinations/rondo-plateau/BohmsBeeeater5.jpg",
       "gallery": [
-        "assets/images/from-live-site/destinations/eastern-destination.jpg"
+        "destinations/rondo-plateau/BohmsBeeeater5.jpg",
+        "destinations/rondo-plateau/Bohm's Beeeater5.jpg",
+        "destinations/rondo-plateau/East Coast Akalat.jpg",
+        "destinations/rondo-plateau/Pel's Fishing Owl.jpg",
+        "destinations/rondo-plateau/Reichenow's batis.jpg"
       ],
-      "imageStatus": "complete"
+      "imageStatus": "complete",
+      "heroImagePosition": "center 40%"
     },
     {
       "id": "kilombero-plains",

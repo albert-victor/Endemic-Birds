@@ -6,14 +6,16 @@
     const raw = String(path || "").replace(/^\//, "");
     if (raw.startsWith("http://") || raw.startsWith("https://")) return raw;
     const stripped = raw.replace(/^(\.\.\/)+/, "");
-    if (stripped.startsWith("assets/") || stripped.startsWith("endemics/")) return `/${stripped}`;
+    if (stripped.startsWith("assets/") || stripped.startsWith("endemics/") || stripped.startsWith("destinations/")) {
+      return `/${stripped.split("/").map(encodeURIComponent).join("/")}`;
+    }
     return asset(raw);
   }
 
   const DEFAULT_MEDIA = {
     brandLogo: "assets/images/from-live-site/brand/bird-logo.png",
     brandLogoLight: "assets/images/from-live-site/brand/endemic-birds-logo-light.png",
-    footerBackground: "endemics/FOOTER.jpg",
+    footerBackground: "assets/images/main images/_MG_6189.JPG",
   };
 
   let cleanDepth = document.querySelector('link[href*="clean-depth.css"]');
@@ -90,12 +92,19 @@
     document.head.appendChild(railNav);
   }
 
+  if (!document.querySelector('link[href*="media-clarity.css"]')) {
+    const mediaClarity = document.createElement("link");
+    mediaClarity.rel = "stylesheet";
+    mediaClarity.href = asset("assets/css/media-clarity.css");
+    document.head.appendChild(mediaClarity);
+  }
+
   const destinationHubLinks = [
     {
       href: "destinations/birding/index.html#destinations-grid",
       label: "Birding destinations",
       desc: "Forests, miombo & endemics – Tanzania birding circuits",
-      image: "endemics/perfect-moment-bird-watching-1536x872.jpg",
+      image: "assets/images/main images/in-field1.jpg",
     },
     {
       href: "wildlife/index.html#destinations",
@@ -106,11 +115,11 @@
   ];
 
   const wildlifeActivities = [
-    { href: "wildlife/activities/great-migration-plains/", label: "Great Migration" },
-    { href: "wildlife/activities/ngorongoro-northern-icons/", label: "Northern Icons" },
-    { href: "wildlife/activities/chimps-lake-forests/", label: "Chimps & Lakes" },
-    { href: "wildlife/activities/southern-western-wilderness/", label: "Southern Wilderness" },
-    { href: "wildlife/activities/bush-beach-luxury/", label: "Bush & Beach" },
+    { href: "wildlife/activities/great-migration-plains/index.html", label: "Great Migration" },
+    { href: "wildlife/activities/ngorongoro-northern-icons/index.html", label: "Northern Icons" },
+    { href: "wildlife/activities/chimps-lake-forests/index.html", label: "Chimps & Lakes" },
+    { href: "wildlife/activities/southern-western-wilderness/index.html", label: "Southern Wilderness" },
+    { href: "wildlife/activities/bush-beach-luxury/index.html", label: "Bush & Beach" },
     { href: "wildlife/index.html#activities", label: "All activities" },
   ];
 
@@ -128,14 +137,14 @@
   }
 
   const navItems = [
-    { href: asset("index.html"), label: "Home", id: "home" },
-    { href: asset("birding/index.html"), label: "Birding", id: "birding" },
+    { href: "index.html", label: "Home", id: "home" },
+    { href: "birding/index.html", label: "Birding", id: "birding" },
     {
       label: "Destinations",
       id: "destinations",
       dropdown: destinationHubLinks,
     },
-    { href: asset("accommodations/index.html"), label: "Accommodation", id: "accommodations" },
+    { href: "accommodations/index.html", label: "Accommodation", id: "accommodations" },
     {
       label: "Wildlife",
       id: "wildlife",
@@ -223,9 +232,16 @@
     return item.id && current === item.id;
   }
 
+  function navHref(href) {
+    if (!href) return "";
+    if (href.startsWith("http") || href.startsWith("#")) return href;
+    return asset(href.replace(/^\//, ""));
+  }
+
   function renderNavLink(item) {
     const active = isActive(item) ? ' aria-current="page"' : "";
-    return `<a class="nav-rail-link nav-link-animated" href="${item.href}"${active}>${item.label}</a>`;
+    const href = item.href?.startsWith("http") ? item.href : navHref(String(item.href || "").replace(/^(\.\.\/)+/, ""));
+    return `<a class="nav-rail-link nav-link-animated" href="${href}"${active}>${item.label}</a>`;
   }
 
   function renderMegaColumn(col) {
@@ -346,7 +362,8 @@
           if (item.groups) return renderDrawerAbout(item);
           if (item.href && !item.dropdown && !item.mega) {
             const active = isActive(item) ? ' aria-current="page"' : "";
-            return `<li><a class="nav-drawer-tile" href="${item.href}"${active}>${item.label}</a></li>`;
+            const href = item.href?.startsWith("http") ? item.href : navHref(item.href);
+            return `<li><a class="nav-drawer-tile" href="${href}"${active}>${item.label}</a></li>`;
           }
           if (item.dropdown) {
             const subs = item.dropdown

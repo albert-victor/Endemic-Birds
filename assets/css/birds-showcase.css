@@ -153,16 +153,21 @@
   background: linear-gradient(145deg, #0f261e 0%, #1c4a3a 45%, #2d5c4a 100%);
 }
 
+.birds-showcase__slide-bg {
+  background: linear-gradient(160deg, #1a3329 0%, #0f261e 55%, #0a1a14 100%);
+}
+
 .birds-showcase__slide-bg img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transform: scale(1.02);
+  object-position: center;
+  transform: scale(1);
   transition: transform 8s ease;
 }
 
 .birds-showcase__slide.is-active .birds-showcase__slide-bg img {
-  transform: scale(1.06);
+  transform: scale(1.015);
 }
 
 .birds-showcase__slide-scrim {
@@ -276,6 +281,48 @@
   border-radius: 999px;
   background: rgba(15, 38, 30, 0.55);
   backdrop-filter: blur(8px);
+}
+
+.birds-showcase__species-list {
+  grid-column: 1 / -1;
+  flex-shrink: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.45rem;
+  justify-content: center;
+  align-content: flex-start;
+  max-height: min(6rem, 22vh);
+  overflow-y: auto;
+  padding: 0.45rem 0.15rem 0.1rem;
+  margin-top: 0.35rem;
+  -webkit-overflow-scrolling: touch;
+}
+
+.birds-showcase__species-chip {
+  font-family: inherit;
+  font-size: 0.68rem;
+  font-weight: 600;
+  line-height: 1.2;
+  padding: 0.32rem 0.62rem;
+  border-radius: 999px;
+  border: 1px solid rgba(15, 38, 30, 0.14);
+  background: rgba(255, 255, 255, 0.94);
+  color: var(--showcase-deep);
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.birds-showcase__species-chip:hover {
+  border-color: rgba(196, 149, 42, 0.45);
+}
+
+.birds-showcase__species-chip.is-active {
+  background: var(--showcase-forest);
+  color: #fff;
+  border-color: transparent;
 }
 
 .birds-showcase__arrow {
@@ -410,6 +457,7 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center;
   opacity: 0;
   transition: opacity 0.45s ease;
 }

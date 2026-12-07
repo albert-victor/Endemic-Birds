@@ -36,15 +36,7 @@
     const objStyle = `--hero-obj:${pos};--hero-obj-mobile:${posMobile}`;
     const alt = escapeHtml(s.alt || "");
     const raster = asset(s.image);
-    const webpPath = String(s.image || "").replace(/\.jpe?g$/i, ".webp");
-    const webp = /\.jpe?g$/i.test(s.image || "") ? asset(webpPath) : "";
-    if (webp) {
-      return `<picture class="hero-push-picture">
-        <source srcset="${webp}" type="image/webp" />
-        <img src="${raster}" alt="${alt}" decoding="${decoding}"${fetch} style="${objStyle}" />
-      </picture>`;
-    }
-    return `<img src="${raster}" alt="${alt}" decoding="${decoding}"${fetch} style="${objStyle}" />`;
+    return `<img class="hero-push-photo" src="${raster}" alt="${alt}" decoding="${decoding}"${fetch} style="${objStyle}" width="1920" height="1080" />`;
   }
 
   function renderHeroSlides(slides, mediaHost, heroRoot) {
@@ -167,6 +159,20 @@
         slug: dest.slug || item.slug,
         name: dest.name || item.name,
         image: dest.heroImage || item.image,
+      };
+    });
+  }
+
+  function mergeBirdingHomeDestinations(homeItems, sites) {
+    const bySlug = new Map((sites || []).map((s) => [s.slug, s]));
+    return (homeItems || []).map((item) => {
+      const site = bySlug.get(item.slug);
+      if (!site) return item;
+      return {
+        ...item,
+        slug: site.slug || item.slug,
+        name: site.name || item.name,
+        image: site.heroImage || item.image,
       };
     });
   }
@@ -325,12 +331,17 @@
     if (citeEl) citeEl.textContent = quote.cite;
   }
 
+  const birdingSitesPromise = window.EndemicBirdingDests?.loadBirdingDestinationSites
+    ? window.EndemicBirdingDests.loadBirdingDestinationSites()
+    : Promise.resolve([]);
+
   Promise.all([
     fetch(asset("content/home.json")).then((r) => r.json()),
     fetch(asset("content/packages.json")).then((r) => r.json()),
     fetch(asset("content/wildlife-destinations.json"))
       .then((r) => (r.ok ? r.json() : []))
       .catch(() => []),
+    birdingSitesPromise,
     fetch(asset("content/accommodations.json"))
       .then((r) => (r.ok ? r.json() : { accommodations: [] }))
       .catch(() => ({ accommodations: [] })),
@@ -338,7 +349,7 @@
       .then((r) => (r.ok ? r.json() : { galleries: {} }))
       .catch(() => ({ galleries: {} })),
   ])
-    .then(([home, packages, wildlifeCatalog, accData, accGalleries]) => {
+    .then(([home, packages, wildlifeCatalog, birdingSites, accData, accGalleries]) => {
       window.__PACKAGE_WDEST_MAP__ = Object.fromEntries((wildlifeCatalog || []).map((d) => [d.slug, d]));
       const heroRoot = mount.querySelector("[data-hero-push]");
       renderHeroSlides(home.heroSlides || [], mount.querySelector("[data-hero-push-media]"), heroRoot);
@@ -348,9 +359,10 @@
 
       const destHost = mount.querySelector("[data-home-dest-rows]");
       if (destHost) {
+        const birdingHome = mergeBirdingHomeDestinations(home.birdingDestinations, birdingSites);
         const wildlifeHome = mergeWildlifeHomeDestinations(home.wildlifeDestinations, wildlifeCatalog);
         destHost.innerHTML =
-          renderDestRow("Birding destinations", home.birdingDestinations || []) +
+          renderDestRow("Birding destinations", birdingHome) +
           renderDestRow("Wildlife destinations", wildlifeHome, { wildlife: true });
       }
 
@@ -391,22 +403,30 @@
 
       const partnersHost = mount.querySelector("[data-home-partners]");
       const partnersSection = document.querySelector("[data-home-partners-section]");
-      fetch(asset("content/partners.json"))
+      const accreditations = (home.partners || []).filter((p) => p.name && p.logo);
+
+      function applyHomePartners(carousel) {
+        const html = renderPartners(carousel);
+        if (partnersHost) partnersHost.innerHTML = html;
+        if (partnersSection) partnersSection.hidden = !carousel.length;
+        if (window.initCarousels) window.initCarousels();
+      }
+
+      const partnersReady = fetch(asset("content/partners.json"))
         .then((r) => (r.ok ? r.json() : { commercial: { current: [] } }))
         .then((pdata) => {
           const verified = (pdata.commercial?.current || []).filter((p) => p.verified === true);
-          const html = renderPartners(
-            verified.map((p) => ({
-              name: p.name,
-              logo: p.logo,
-            }))
-          );
-          if (partnersHost) partnersHost.innerHTML = html;
-          if (partnersSection) partnersSection.hidden = !verified.length;
+          const commercial = verified.map((p) => ({ name: p.name, logo: p.logo }));
+          const seen = new Set();
+          return [...accreditations, ...commercial].filter((p) => {
+            const key = p.logo;
+            if (seen.has(key)) return false;
+            seen.add(key);
+            return true;
+          });
         })
-        .catch(() => {
-          if (partnersSection) partnersSection.hidden = true;
-        });
+        .catch(() => accreditations)
+        .then(applyHomePartners);
 
       const reviewsHost = mount.querySelector("[data-home-reviews]");
       if (reviewsHost) reviewsHost.innerHTML = renderReviews(home.reviews || []);
@@ -414,7 +434,9 @@
       if (window.initHeroPush) window.initHeroPush();
       if (window.EndemicUI?.initCardMedia) window.EndemicUI.initCardMedia(mount);
 
-      document.dispatchEvent(new CustomEvent("site:content-rendered"));
+      partnersReady.finally(() => {
+        document.dispatchEvent(new CustomEvent("site:content-rendered"));
+      });
     })
     .catch(console.error);
 })();

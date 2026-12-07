@@ -1,11 +1,11 @@
 {
   "schemaVersion": "1.0.0",
-  "generatedAt": "2026-11-20",
+  "generatedAt": "2026-12-04",
   "generatedFrom": "content/destination-checklists.json",
   "summary": {
     "speciesCount": 652,
     "distinctScientificNames": 650,
-    "inSpecialCatalog": 7,
+    "inSpecialCatalog": 8,
     "destinationLinks": 27
   },
   "species": [
@@ -6791,10 +6791,10 @@
         "ruaha-national-park"
       ],
       "sourceLabels": [
-        "Your record"
+        "Specialty"
       ],
-      "inSpecialCatalog": false,
-      "specialCatalogSlug": null
+      "inSpecialCatalog": true,
+      "specialCatalogSlug": "myrmecocichla-collaris"
     },
     {
       "slug": "sheppardia-aurantiithorax",
@@ -16345,10 +16345,10 @@
           "ruaha-national-park"
         ],
         "sourceLabels": [
-          "Your record"
+          "Specialty"
         ],
-        "inSpecialCatalog": false,
-        "specialCatalogSlug": null
+        "inSpecialCatalog": true,
+        "specialCatalogSlug": "myrmecocichla-collaris"
       },
       "sheppardia-aurantiithorax": {
         "slug": "sheppardia-aurantiithorax",

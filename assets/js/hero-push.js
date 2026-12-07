@@ -171,7 +171,6 @@
       if (next === index && !userTriggered) return;
       if (reduceMotion) {
         setActive(next);
-        schedule();
         return;
       }
       if (busy) return;
@@ -196,16 +195,9 @@
         current.removeEventListener("transitionend", done);
         busy = false;
         setActive(next);
-        schedule();
       };
       current.addEventListener("transitionend", done, { once: true });
       window.setTimeout(done, 850);
-    }
-
-    function schedule() {
-      clearTimeout(timer);
-      if (reduceMotion || !multi) return;
-      timer = setTimeout(() => goTo((index + 1) % slides.length), slideDuration(index));
     }
 
     root._heroTimer = timer;
@@ -220,11 +212,7 @@
     prevBtn?.addEventListener("click", () => multi && goTo((index - 1 + slides.length) % slides.length, true));
     nextBtn?.addEventListener("click", () => multi && goTo((index + 1) % slides.length, true));
 
-    root.addEventListener("pointerenter", () => clearTimeout(timer));
-    root.addEventListener("pointerleave", schedule);
-
     setActive(index);
-    schedule();
     root.classList.add("is-ready");
   }
 

@@ -1,7 +1,7 @@
 /* African pattern overlay 1 – footer scrim + coloured buttons only */
 
 :root {
-  --african-pattern-url: url("../../endemics/pattern-overlay1.jpg");
+  --african-pattern-url: none;
   --african-pattern-tile: 260px;
   --african-pattern-btn-opacity: 0.14;
   --african-pattern-footer-opacity: 0.055;

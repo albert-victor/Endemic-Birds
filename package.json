@@ -4,7 +4,10 @@
   "private": true,
   "description": "Endemic Birds Tanzania – specialist birding safaris site",
   "scripts": {
-    "build": "node scripts/build-package-meta.mjs && node scripts/validate-tour-calendar.mjs && node scripts/build-legal-pages.mjs && node scripts/build-accommodation-galleries.mjs && node scripts/build-pages.mjs",
+    "build": "node scripts/sync-destination-folder-images.mjs && node scripts/build-package-meta.mjs && node scripts/validate-tour-calendar.mjs && node scripts/build-legal-pages.mjs && node scripts/build-accommodation-galleries.mjs && node scripts/build-pages.mjs",
+    "sync:destination-images": "node scripts/sync-destination-folder-images.mjs",
+    "rebuild:endemic-images": "node scripts/rebuild-endemic-images.mjs",
+    "build:site-gallery": "node scripts/build-site-gallery.mjs",
     "build:accommodation-galleries": "node scripts/build-accommodation-galleries.mjs",
     "build:package-meta": "node scripts/build-package-meta.mjs",
     "audit:packages": "node scripts/audit-package-itineraries.mjs",

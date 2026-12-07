@@ -1,7 +1,4 @@
 (function () {
-  const roots = document.querySelectorAll("[data-catalog]");
-  if (!roots.length) return;
-
   const prefix = window.__ASSET_PREFIX__ || "/";
   const asset = (p) => prefix + p.replace(/^\//, "");
 
@@ -12,6 +9,17 @@
   async function loadJson(file) {
     const res = await fetch(asset(`content/${file}`));
     return res.json();
+  }
+
+  function sortBirdingSitesByHighlights(sites, highlightSlugs) {
+    const order = highlightSlugs || [];
+    const rank = new Map(order.map((slug, i) => [slug, i]));
+    return [...(sites || [])].sort((a, b) => {
+      const ra = rank.has(a.slug) ? rank.get(a.slug) : 1000;
+      const rb = rank.has(b.slug) ? rank.get(b.slug) : 1000;
+      if (ra !== rb) return ra - rb;
+      return String(a.name).localeCompare(String(b.name));
+    });
   }
 
   async function loadBirdingDestinationSites() {
@@ -37,7 +45,10 @@
     return unique;
   }
 
-  window.EndemicBirdingDests = { loadBirdingDestinationSites };
+  window.EndemicBirdingDests = { loadBirdingDestinationSites, sortBirdingSitesByHighlights };
+
+  const roots = document.querySelectorAll("[data-catalog]");
+  if (!roots.length) return;
 
   function filterBirdingSite(site, fd) {
     const circuit = fd.get("circuit") || "all";
@@ -147,7 +158,12 @@
 
     if (typeParam === "birding" && window.EndemicUI?.renderBirdingDestinationsGrid) {
       document.body.classList.add("destinations-mode-birding");
-      const unique = await loadBirdingDestinationSites();
+      const [unique, home] = await Promise.all([
+        loadBirdingDestinationSites(),
+        loadJson("home.json").catch(() => ({})),
+      ]);
+      const highlightSlugs = (home.birdingDestinations || []).map((d) => d.slug);
+      const sortList = (list) => sortBirdingSitesByHighlights(list, highlightSlugs);
 
       function renderBirdingList(list) {
         if (!grid) return;
@@ -176,7 +192,7 @@
             const qs = params.toString();
             history.replaceState(null, "", qs ? `${location.pathname}?${qs}` : location.pathname);
           }
-          renderBirdingList(unique.filter((s) => filterBirdingSite(s, fd)));
+          renderBirdingList(sortList(unique.filter((s) => filterBirdingSite(s, fd))));
         };
         form.addEventListener("change", apply);
         form.querySelector("[data-clear-filters]")?.addEventListener("click", (e) => {
@@ -193,7 +209,7 @@
         }
         apply();
       } else {
-        renderBirdingList(unique);
+        renderBirdingList(sortList(unique));
       }
       document.dispatchEvent(new CustomEvent("site:content-rendered"));
       return;

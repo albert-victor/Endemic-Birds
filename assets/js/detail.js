@@ -9,6 +9,13 @@
 
   const prefix = window.__ASSET_PREFIX__ || "/";
   const asset = (p) => prefix + p.replace(/^\//, "");
+  const assetEncoded = (p) => {
+    const raw = String(p || "").replace(/^\//, "");
+    const segs = raw.split("/").map((s) => encodeURIComponent(s));
+    return prefix + segs.join("/");
+  };
+
+  const GALLERY_VISIBLE_MAX = 8;
 
   async function heroUrl(key, preferred) {
     if (window.EndemicMedia?.whenReady) await window.EndemicMedia.whenReady();
@@ -195,8 +202,21 @@
     </section>`;
   }
 
+  function mountGalleryExpand() {
+    document.querySelectorAll("[data-gallery-expand]").forEach((btn) => {
+      if (btn.dataset.galleryExpandInit) return;
+      btn.dataset.galleryExpandInit = "1";
+      btn.addEventListener("click", () => {
+        const collage = btn.closest(".detail-gallery-top-band__inner, .detail-section--gallery")?.querySelector("[data-gallery-collage]");
+        if (collage) collage.classList.add("is-expanded");
+        btn.hidden = true;
+      });
+    });
+  }
+
   function finishDetailRender() {
-    window.scrollTo(0, 0);
+    mountGalleryExpand();
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" in window ? "instant" : "auto" });
     document.dispatchEvent(new CustomEvent("site:content-rendered"));
   }
 
@@ -382,15 +402,16 @@
   }
 
   function gatherGallerySources(record) {
-    const hero = record.heroImage;
-    let items = (record.gallery || []).filter(Boolean);
-    if (!items.length) {
-      return hero ? [hero] : [];
+    const items = (record.gallery || []).filter(Boolean);
+    if (items.length) {
+      const seen = new Set();
+      return items.filter((src) => {
+        if (seen.has(src)) return false;
+        seen.add(src);
+        return true;
+      });
     }
-    if (hero) {
-      items = items.filter((src) => src !== hero);
-    }
-    return items.length ? items : hero ? [hero] : [];
+    return record.heroImage ? [record.heroImage] : [];
   }
 
   function galleryCollageClass(count) {
@@ -405,17 +426,22 @@
       return null;
     }
     const label = record[nameKey] || record.name || "Destination";
-    const collageClass = galleryCollageClass(items.length);
-    const multi = items.length > 1;
-    const collage = `<div class="${collageClass}" data-gallery-collage data-gallery-count="${items.length}">${items
+    const displayCount = items.length;
+    const collageClass = galleryCollageClass(displayCount);
+    const multi = displayCount > 1;
+    const hasMore = displayCount > GALLERY_VISIBLE_MAX;
+    const collage = `<div class="${collageClass}${hasMore ? " gallery-collage--clamp" : ""}" data-gallery-collage data-gallery-count="${displayCount}"${hasMore ? ` data-gallery-total="${displayCount}"` : ""}>${items
       .map(
         (src, i) =>
-          `<figure class="gallery-item${multi && i === 0 && items.length >= 4 ? " gallery-item--lead" : ""}">
-            <img src="${asset(src)}" alt="${escapeHtml(label)} – photo ${i + 1}" loading="${i === 0 ? "eager" : "lazy"}" decoding="async" />
+          `<figure class="gallery-item${multi && i === 0 && displayCount >= 4 ? " gallery-item--lead" : ""}${hasMore && i >= GALLERY_VISIBLE_MAX ? " gallery-item--extra" : ""}">
+            <img src="${assetEncoded(src)}" alt="${escapeHtml(label)} – photo ${i + 1}" loading="${i === 0 ? "eager" : "lazy"}" decoding="async" />
           </figure>`
       )
       .join("")}</div>`;
-    return { label, collage };
+    const moreBtn = hasMore
+      ? `<p class="gallery-collage-more"><button type="button" class="btn btn-outline btn-sm" data-gallery-expand>View more images</button></p>`
+      : "";
+    return { label, collage, moreBtn };
   }
 
   function renderGallerySection(record, nameKey = "name", options = {}) {
@@ -426,12 +452,14 @@
         <div class="container detail-gallery-top-band__inner">
           <h2 id="gallery-top-heading" class="detail-gallery-top-band__title">In pictures</h2>
           ${block.collage}
+          ${block.moreBtn || ""}
         </div>
       </section>`;
     }
     return `<section class="detail-section detail-section--wide detail-section--gallery reveal" data-reveal>
       <h2>Gallery</h2>
       ${block.collage}
+      ${block.moreBtn || ""}
     </section>`;
   }
 
@@ -538,6 +566,11 @@
     return renderDestinationPackagesBand(linked, site.name);
   }
 
+  function isFieldDestinationHero(path) {
+    const p = String(path || "").replace(/\\/g, "/");
+    return p.startsWith("destinations/") || p.includes("/destinations/");
+  }
+
   async function renderCircuitSite() {
     const circuitKey = document.body.dataset.circuit || "southern";
     const resolved = await resolveBirdingSite(slug, circuitKey);
@@ -581,13 +614,14 @@
       : "";
 
     const siteHero = await heroUrl(site.slug, site.heroImage);
-    const heroPosition = site.heroImagePosition
-      ? `--page-hero-position: ${site.heroImagePosition};`
-      : "";
+    const fieldHero = isFieldDestinationHero(site.heroImage);
+    const heroPos = site.heroImagePosition || (fieldHero ? "center 40%" : "");
+    const heroPosition = heroPos ? `--page-hero-position: ${heroPos};` : "";
     const heroStyle = `--page-hero-img: url('${siteHero}');${heroPosition}`;
+    const heroFitAttr = fieldHero ? ' data-hero-fit="field"' : "";
 
     document.getElementById("main").innerHTML = `
-      <section class="page-hero" style="${heroStyle}">
+      <section class="page-hero"${heroFitAttr} style="${heroStyle}">
         <div class="page-hero-scrim"></div>
         <div class="container page-hero-inner">
           ${breadcrumbs([

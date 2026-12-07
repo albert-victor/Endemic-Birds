@@ -324,10 +324,10 @@
         "description": "Safari, habitat and birding photography from Endemic Birds routes across Southern Tanzania and the Eastern Arc."
       },
       "eyebrow": "Gallery",
-      "title": "Safari and habitat imagery",
-      "lead": "Field scenes from our birding and wildlife routes – forests, miombo, wetlands and camp light across Tanzania.",
+      "title": "Safari & field photography",
+      "lead": "Full archive from our main images folder – grouped by how we label files in the field (in the field, moments, slideshow, wildlife and bush scenes).",
       "status": "published",
-      "imageSource": "content/home.json#fieldGallery",
+      "imageSource": "content/site-gallery.json",
       "related": [
         { "label": "Trip reports", "href": "about/trip-reports/index.html" },
         { "label": "Why choose us", "href": "about/why-choose-us/index.html" },

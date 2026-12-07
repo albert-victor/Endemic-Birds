@@ -178,6 +178,21 @@
       ]
     },
     {
+      "slug": "myrmecocichla-collaris",
+      "commonName": "Ruaha Chat",
+      "scientificName": "Myrmecocichla collaris",
+      "category": "endemic",
+      "whyItMatters": "Ruaha endemic – bold black-and-white chat of rocky kopjes and miombo edges in Tanzania's greatest wilderness park.",
+      "habitatRegion": "Ruaha National Park · Southern miombo",
+      "destinationSlugs": ["ruaha-national-park"],
+      "packageSlugs": ["19-days-southern-endemic-birding", "14-days-southern-tanzania-birding-tour", "8-days-birding-around-iringa"],
+      "overview": "A must for serious southern listers – pairs miombo hornbills and bush with rocky outcrop scanning.",
+      "identificationNotes": "Male black with white wing patch and rump; female grey-brown with pale throat. Often on boulders and termite mounds.",
+      "habitatDistribution": "Ruaha and adjacent miombo–rocky escarpment country in central Tanzania.",
+      "viewingContext": "Dry-season mornings on kopje roads and riverine ridges; scope helps on distant rocks.",
+      "images": []
+    },
+    {
       "slug": "african-pitta",
       "commonName": "African Pitta",
       "scientificName": "Pitta angolensis",

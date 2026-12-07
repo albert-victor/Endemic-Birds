@@ -47,7 +47,7 @@
       const cat = labels[sp.category] || sp.category;
       const primary = images[0];
       const extra = images.slice(1);
-      const autoplay = !reduceMotion && extra.length > 0;
+      const autoplay = false;
 
       const thumbs =
         images.length > 1

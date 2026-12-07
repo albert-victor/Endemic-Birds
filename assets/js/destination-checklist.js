@@ -181,11 +181,6 @@
           </div>
         </header>
 
-        <p class="dest-checklist__note">
-          <span class="dest-checklist__note-icon" aria-hidden="true">i</span>
-          Categories group birds for itinerary planning (endemic, specialty, and similar). They are not IUCN Red List ratings, and this is not a complete census of every bird in the park.
-        </p>
-
         <div class="dest-checklist__toolbar">
           ${renderFilterChips(checklist.sourceStatusCounts, count)}
           <div class="dest-checklist__toolbar-actions">
