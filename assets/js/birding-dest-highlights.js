@@ -23,6 +23,10 @@
           slug: site.slug || item.slug,
           name: site.name || item.name,
           image: site.heroImage || item.image,
+          heroImage: site.heroImage,
+          wildlifeHeroImage: site.wildlifeHeroImage,
+          experienceTypes: site.experienceTypes,
+          siteKind: site.siteKind,
         };
       })
       .filter(Boolean);

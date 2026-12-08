@@ -408,6 +408,25 @@
   box-shadow: 0 2px 8px rgba(44, 36, 28, 0.08);
 }
 
+/* Dual birding + wildlife parks: context-specific tag + frame (shared image e.g. Ruaha skips accent ring). */
+.dest-ind-spot--context-birding .dest-ind-spot__tag {
+  color: #f4f7f5;
+  background: rgba(28, 74, 58, 0.92);
+}
+
+.dest-ind-spot--context-wildlife .dest-ind-spot__tag {
+  color: #fff9ef;
+  background: rgba(140, 88, 18, 0.94);
+}
+
+.dest-ind-spot--context-birding:not(.dest-ind-spot--dual-shared) .dest-ind-spot__img {
+  box-shadow: 0 0 0 2px rgba(28, 74, 58, 0.28);
+}
+
+.dest-ind-spot--context-wildlife:not(.dest-ind-spot--dual-shared) .dest-ind-spot__img {
+  box-shadow: 0 0 0 2px rgba(196, 145, 42, 0.38);
+}
+
 .dest-ind-spot__like,
 .pkg-ind-sheet__like {
   position: absolute;

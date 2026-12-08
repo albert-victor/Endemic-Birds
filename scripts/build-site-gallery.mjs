@@ -7,14 +7,17 @@ import { fileURLToPath } from "url";
 
 const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const mainDir = path.join(root, "assets", "images", "main images");
+const optDir = path.join(root, "assets", "images", "main-images-opt");
 const outPath = path.join(root, "content", "site-gallery.json");
 const PREFIX = "assets/images/main images";
+const OPT_PREFIX = "assets/images/main-images-opt";
 
 const IMAGE_RE = /\.(jpe?g|png|webp|gif)$/i;
 
 const SECTION_RULES = [
   { id: "in-the-field", match: /^(in-filed|in-field)/i, eyebrow: "In the field", title: "In the field" },
   { id: "moments", match: /^moments/i, eyebrow: "Safari moments", title: "Moments on route" },
+  { id: "serengeti", match: /^serenget/i, eyebrow: "Serengeti", title: "Serengeti plains" },
   { id: "route-highlights", match: /^slideshow/i, eyebrow: "On route", title: "Highlights from the bush" },
   { id: "wildlife", match: /(impala|kudu|eland|mongoose|springer|wildlife)/i, eyebrow: "Wildlife", title: "Wildlife on safari" },
   { id: "featured", match: /upper-section|diamond/i, eyebrow: "Featured", title: "Featured frames" },
@@ -36,6 +39,23 @@ function rel(file) {
   return `${PREFIX}/${file}`.replace(/\\/g, "/");
 }
 
+function imageEntry(file) {
+  const jpgName = file.replace(/\.(jpe?g|png|webp)$/i, ".jpg");
+  const optJpg = path.join(optDir, jpgName);
+  const optWebp = path.join(optDir, jpgName.replace(/\.jpg$/i, ".webp"));
+  if (fs.existsSync(optJpg)) {
+    const entry = {
+      src: `${OPT_PREFIX}/${jpgName}`.replace(/\\/g, "/"),
+      alt: PUBLIC_ALT,
+    };
+    if (fs.existsSync(optWebp)) {
+      entry.srcWebp = `${OPT_PREFIX}/${jpgName.replace(/\.jpg$/i, ".webp")}`.replace(/\\/g, "/");
+    }
+    return entry;
+  }
+  return { src: rel(file), alt: PUBLIC_ALT };
+}
+
 const sectionsMap = new Map();
 
 if (fs.existsSync(mainDir)) {
@@ -54,14 +74,19 @@ if (fs.existsSync(mainDir)) {
         images: [],
       });
     }
-    sectionsMap.get(rule.id).images.push({
-      src: rel(file),
-      alt: PUBLIC_ALT,
-    });
+    sectionsMap.get(rule.id).images.push(imageEntry(file));
   }
 }
 
-const sectionOrder = ["in-the-field", "moments", "route-highlights", "tanzania-scenes", "wildlife", "featured"];
+const sectionOrder = [
+  "in-the-field",
+  "moments",
+  "serengeti",
+  "route-highlights",
+  "tanzania-scenes",
+  "wildlife",
+  "featured",
+];
 const sections = sectionOrder
   .map((id) => sectionsMap.get(id))
   .filter(Boolean)
@@ -71,7 +96,7 @@ const total = sections.reduce((n, s) => n + s.images.length, 0);
 
 const doc = {
   generatedAt: new Date().toISOString(),
-  source: PREFIX,
+  source: fs.existsSync(optDir) ? OPT_PREFIX : PREFIX,
   totalImages: total,
   page: {
     eyebrow: "Gallery",

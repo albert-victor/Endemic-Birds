@@ -8,6 +8,8 @@
     "sync:destination-images": "node scripts/sync-destination-folder-images.mjs",
     "rebuild:endemic-images": "node scripts/rebuild-endemic-images.mjs",
     "build:site-gallery": "node scripts/build-site-gallery.mjs",
+    "optimize:main-images": "node scripts/optimize-main-images.mjs",
+    "build:gallery-assets": "npm run optimize:main-images && npm run build:site-gallery && npm run build:home-images",
     "build:accommodation-galleries": "node scripts/build-accommodation-galleries.mjs",
     "build:package-meta": "node scripts/build-package-meta.mjs",
     "audit:packages": "node scripts/audit-package-itineraries.mjs",
@@ -21,6 +23,7 @@
     "merge:live": "node scripts/extract-live-content.mjs && node scripts/merge-live-into-content.mjs",
     "import:itineraries": "node scripts/import-itineraries-from-live.mjs",
     "import:docx": "node scripts/import-itineraries-from-docx.mjs",
+    "import:pages": "node scripts/import-pages-docx.mjs",
     "smoke:docx": "node scripts/smoke-docx-import.mjs",
     "smoke:site": "node scripts/smoke-site.mjs",
     "import:package-assets": "node scripts/import-package-assets.mjs",
@@ -32,7 +35,8 @@
     "build:bird-checklists": "node scripts/build-destination-checklists.mjs",
     "build:bird-index": "node scripts/build-bird-species-index.mjs",
     "scan:bird-media": "node scripts/scan-bird-species-media.mjs",
-    "build:bird-data": "npm run build:bird-checklists && npm run build:bird-index && npm run scan:bird-media",
+    "optimize:catalogue": "node scripts/optimize-catalogue-images.mjs",
+    "build:bird-data": "npm run build:bird-checklists && npm run build:bird-index && npm run optimize:catalogue && npm run scan:bird-media",
     "build:home-images": "node scripts/build-home-images.mjs",
     "dev": "npm run build && serve . -l 3000",
     "start": "npm run build && serve . -l 3000",
@@ -40,6 +44,7 @@
   },
   "devDependencies": {
     "jszip": "^3.10.2",
-    "serve": "^14.2.4"
+    "serve": "^14.2.4",
+    "sharp": "^0.35.6"
   }
 }

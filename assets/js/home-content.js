@@ -148,17 +148,24 @@
     "ngorongoro-crater": "ngorongoro-conservation-area",
   };
 
-  function mergeWildlifeHomeDestinations(homeItems, catalog) {
+  function mergeWildlifeHomeDestinations(homeItems, catalog, birdingSites) {
     const bySlug = new Map((catalog || []).map((d) => [d.slug, d]));
+    const birdBySlug = new Map((birdingSites || []).map((s) => [s.slug, s]));
     return (homeItems || []).map((item) => {
       const lookupSlug = WILDLIFE_HOME_SLUG_ALIASES[item.slug] || item.slug;
       const dest = bySlug.get(lookupSlug) || bySlug.get(item.slug);
-      if (!dest) return item;
+      const site = birdBySlug.get(dest?.slug || lookupSlug || item.slug);
+      if (!dest && !site) return item;
+      const wildlifeImage = dest?.heroImage || site?.wildlifeHeroImage || site?.heroImage || item.image;
       return {
         ...item,
-        slug: dest.slug || item.slug,
-        name: dest.name || item.name,
-        image: dest.heroImage || item.image,
+        slug: dest?.slug || site?.slug || item.slug,
+        name: dest?.name || site?.name || item.name,
+        image: wildlifeImage,
+        heroImage: site?.heroImage || dest?.heroImage,
+        wildlifeHeroImage: site?.wildlifeHeroImage || dest?.heroImage,
+        experienceTypes: site?.experienceTypes,
+        siteKind: site?.siteKind,
       };
     });
   }
@@ -173,6 +180,10 @@
         slug: site.slug || item.slug,
         name: site.name || item.name,
         image: site.heroImage || item.image,
+        heroImage: site.heroImage,
+        wildlifeHeroImage: site.wildlifeHeroImage,
+        experienceTypes: site.experienceTypes,
+        siteKind: site.siteKind,
       };
     });
   }
@@ -227,7 +238,11 @@
     </div>`;
   }
 
-  function renderReviews(reviews) {
+  const DEFAULT_GOOGLE_REVIEWS_URL =
+    "https://maps.app.goo.gl/UouZPy2fvotTgfrJ8?g_st=awb";
+
+  function renderReviews(reviews, googleReviewsUrl) {
+    const googleHref = googleReviewsUrl || DEFAULT_GOOGLE_REVIEWS_URL;
     const cards = reviews
       .map((r, i) => {
         const code = r.countryCode || r.country?.slice(0, 2)?.toUpperCase() || "TZ";
@@ -260,11 +275,14 @@
 
     return `<div class="reviews-shell-inner" data-reviews-stage>
       <div class="reviews-shell-bar">
-        <span class="reviews-shell-brand" aria-hidden="true">
-          <svg class="reviews-ta-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="currentColor" opacity="0.12"/><path fill="currentColor" d="M12 4.5c-3.2 0-5.8 2.4-5.8 5.4 0 4.1 5.8 9.6 5.8 9.6s5.8-5.5 5.8-9.6c0-3-2.6-5.4-5.8-5.4zm0 7.4a2 2 0 110-4 2 2 0 010 4z"/></svg>
-          Guest reviews · TripAdvisor, Booking &amp; more
+        <span class="reviews-shell-brand">
+          <i class="fa-brands fa-google reviews-google-icon" aria-hidden="true"></i>
+          Guest reviews on Google
         </span>
-        <a class="reviews-shell-cta" href="https://www.tripadvisor.com/Search?q=Endemic+Birds+Tanzania" target="_blank" rel="noopener noreferrer">See all reviews</a>
+        <a class="reviews-shell-cta reviews-shell-cta--google" href="${escapeHtml(googleHref)}" target="_blank" rel="noopener noreferrer">
+          <i class="fa-brands fa-google" aria-hidden="true"></i>
+          <span>Google Business</span>
+        </a>
       </div>
       <div class="reviews-carousel">
         <button type="button" class="reviews-nav reviews-nav--prev" data-reviews-prev aria-label="Previous reviews"><span aria-hidden="true">‹</span></button>
@@ -306,7 +324,7 @@
     if (!block?.images?.length) return "";
     const tiles = block.images
       .map(
-        (img, i) => `<figure class="home-field-gallery__card reveal-fade-up" data-reveal style="--gal-i:${i}">
+        (img, i) => `<figure class="home-field-gallery__card">
         <img src="${asset(img.src)}" alt="${escapeHtml(img.alt || "")}" loading="lazy" decoding="async" width="480" height="360" />
       </figure>`
       )
@@ -315,9 +333,9 @@
       <header class="home-section-head home-section-head--center">
         <p class="eyebrow reveal-fade-up" data-reveal>${escapeHtml(block.eyebrow || "Gallery")}</p>
         <h2 class="section-title reveal-fade-up" id="field-gallery-heading" data-reveal>${escapeHtml(block.title || "")}</h2>
-        <p class="section-lead reveal-fade-up" data-reveal data-reveal-delay="80">${escapeHtml(block.lead || "")}</p>
+        <p class="section-lead reveal-fade-up" data-reveal>${escapeHtml(block.lead || "")}</p>
       </header>
-      <div class="home-field-gallery__grid reveal-stagger" data-reveal-stagger>${tiles}</div>
+      <div class="home-field-gallery__grid reveal-stagger" data-reveal-stagger data-reveal-stagger-cap="6">${tiles}</div>
     </div>`;
   }
 
@@ -348,8 +366,11 @@
     fetch(asset("content/accommodation-galleries.json"))
       .then((r) => (r.ok ? r.json() : { galleries: {} }))
       .catch(() => ({ galleries: {} })),
+    fetch(asset("content/site.json"))
+      .then((r) => (r.ok ? r.json() : {}))
+      .catch(() => ({})),
   ])
-    .then(([home, packages, wildlifeCatalog, birdingSites, accData, accGalleries]) => {
+    .then(([home, packages, wildlifeCatalog, birdingSites, accData, accGalleries, siteDoc]) => {
       window.__PACKAGE_WDEST_MAP__ = Object.fromEntries((wildlifeCatalog || []).map((d) => [d.slug, d]));
       const heroRoot = mount.querySelector("[data-hero-push]");
       renderHeroSlides(home.heroSlides || [], mount.querySelector("[data-hero-push-media]"), heroRoot);
@@ -360,7 +381,7 @@
       const destHost = mount.querySelector("[data-home-dest-rows]");
       if (destHost) {
         const birdingHome = mergeBirdingHomeDestinations(home.birdingDestinations, birdingSites);
-        const wildlifeHome = mergeWildlifeHomeDestinations(home.wildlifeDestinations, wildlifeCatalog);
+        const wildlifeHome = mergeWildlifeHomeDestinations(home.wildlifeDestinations, wildlifeCatalog, birdingSites);
         destHost.innerHTML =
           renderDestRow("Birding destinations", birdingHome) +
           renderDestRow("Wildlife destinations", wildlifeHome, { wildlife: true });
@@ -429,7 +450,12 @@
         .then(applyHomePartners);
 
       const reviewsHost = mount.querySelector("[data-home-reviews]");
-      if (reviewsHost) reviewsHost.innerHTML = renderReviews(home.reviews || []);
+      const googleReviewsUrl = siteDoc?.contact?.googleBusinessReviews;
+      if (reviewsHost) {
+        delete reviewsHost.dataset.reviewsInit;
+        reviewsHost.innerHTML = renderReviews(home.reviews || [], googleReviewsUrl);
+        if (window.initCarousels) window.initCarousels();
+      }
 
       if (window.initHeroPush) window.initHeroPush();
       if (window.EndemicUI?.initCardMedia) window.EndemicUI.initCardMedia(mount);

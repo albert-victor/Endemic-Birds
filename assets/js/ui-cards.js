@@ -115,8 +115,25 @@
     </div>`;
   }
 
+  function journeyRatingStars(p) {
+    const label = p.featured ? "Guest favourite" : "Highly rated route";
+    return `<div class="pkg-card-rating pkg-card-rating--compact" aria-label="${escapeHtml(label)}">
+      <span class="pkg-stars" aria-hidden="true">★★★★★</span>
+    </div>`;
+  }
+
   function renderPrice() {
-    return `<span class="pkg-card-price">On request</span>`;
+    return `<span class="pkg-card-price"><span class="pkg-card-price__sym" aria-hidden="true">$</span><span class="pkg-card-price__text">On request</span></span>`;
+  }
+
+  function packageBentoShortMeta(p) {
+    const cat = categoryLabels[p.category] || p.category;
+    return `${p.durationDays} days · ${cat}`;
+  }
+
+  function renderBentoFeaturedMark(p) {
+    if (!p.featured) return "";
+    return `<span class="pkg-bento-featured">Featured</span>`;
   }
 
   function shortTitle(title) {
@@ -137,36 +154,41 @@
     const list = packages.slice(0, 3);
     if (list.length < 3) return "";
     const [main, sideA, sideB] = list;
-    const mainTags = packageTags(main).slice(0, 3);
-    return `<div class="pkg-bento reveal" data-reveal>
-      <a class="pkg-bento-main" href="${asset(`packages/${main.slug}/`)}">
-        ${cardMediaWrap("pkg-bento-media", asset(main.heroImage))}
-        <div class="pkg-bento-overlay"></div>
-        <p class="pkg-bento-tags">${renderTagLine(mainTags)}</p>
-        <div class="pkg-bento-cap">
-          <div class="pkg-card-meta-row">${journeyRating(main)}${renderPrice()}</div>
-          <h3 class="card-title-sans">${escapeHtml(shortTitle(main.title))}</h3>
-          <p>${escapeHtml(main.summary)}</p>
-        </div>
-      </a>
-      <a class="pkg-bento-side" href="${asset(`packages/${sideA.slug}/`)}">
-        ${cardMediaWrap("pkg-bento-media", asset(sideA.heroImage))}
+    const bentoSideCap = (p) =>
+      `<a class="pkg-bento-side" href="${asset(`packages/${p.slug}/`)}">
+        ${cardMediaWrap("pkg-bento-media", asset(p.heroImage))}
         <div class="pkg-bento-overlay"></div>
         <div class="pkg-bento-side-cap">
-          <p class="pkg-bento-tags pkg-bento-tags--mini">${renderTagLine(packageTags(sideA), 2)}</p>
-          <div class="pkg-card-meta-row pkg-card-meta-row--compact">${journeyRating(sideA)}${renderPrice()}</div>
-          <h3 class="card-title-sans">${escapeHtml(shortTitle(sideA.title))}</h3>
+          <div class="pkg-bento-side-cap__top">
+            ${renderBentoFeaturedMark(p)}
+            <p class="pkg-bento-kicker pkg-bento-kicker--side">${escapeHtml(packageBentoShortMeta(p))}</p>
+          </div>
+          <div class="pkg-bento-cap__meta pkg-bento-cap__meta--side">${journeyRatingStars(p)}${renderPrice()}</div>
+          <h3 class="card-title-sans">${escapeHtml(shortTitle(p.title))}</h3>
         </div>
-      </a>
-      <a class="pkg-bento-side" href="${asset(`packages/${sideB.slug}/`)}">
-        ${cardMediaWrap("pkg-bento-media", asset(sideB.heroImage))}
-        <div class="pkg-bento-overlay"></div>
-        <div class="pkg-bento-side-cap">
-          <p class="pkg-bento-tags pkg-bento-tags--mini">${renderTagLine(packageTags(sideB), 2)}</p>
-          <div class="pkg-card-meta-row pkg-card-meta-row--compact">${journeyRating(sideB)}${renderPrice()}</div>
-          <h3 class="card-title-sans">${escapeHtml(shortTitle(sideB.title))}</h3>
-        </div>
-      </a>
+      </a>`;
+    return `<div class="catalog-bento-block">
+      <header class="catalog-bento-head">
+        <p class="eyebrow">Featured safaris</p>
+        <p class="catalog-bento-lead">Editor&rsquo;s picks at the top – hand-picked routes from our birding collection.</p>
+      </header>
+      <div class="pkg-bento reveal" data-reveal>
+        <a class="pkg-bento-main" href="${asset(`packages/${main.slug}/`)}">
+          ${cardMediaWrap("pkg-bento-media", asset(main.heroImage))}
+          <div class="pkg-bento-overlay"></div>
+          <div class="pkg-bento-main-top">
+            ${renderBentoFeaturedMark(main)}
+            <p class="pkg-bento-kicker">${escapeHtml(packageBentoShortMeta(main))}</p>
+          </div>
+          <div class="pkg-bento-cap">
+            <div class="pkg-bento-cap__meta">${journeyRatingStars(main)}${renderPrice()}</div>
+            <h3 class="card-title-sans">${escapeHtml(shortTitle(main.title))}</h3>
+            <p class="pkg-bento-summary">${escapeHtml(main.summary)}</p>
+          </div>
+        </a>
+        ${bentoSideCap(sideA)}
+        ${bentoSideCap(sideB)}
+      </div>
     </div>`;
   }
 
@@ -311,30 +333,31 @@
     return String(path || "").includes("assets/images/wildlife/");
   }
 
-  function homeDestSpotImageSrc(item, slug, wildlife, asset) {
-    const path = item.image;
-    if (!path) return asset("");
-    if (wildlife || isWildlifePhotoPath(path)) {
-      return (window.EndemicMedia?.mediaUrl && window.EndemicMedia.mediaUrl(path)) || asset(path);
+  function homeDestSpotImageSrc(item, slug, wildlife) {
+    if (wildlife) {
+      const path = item.wildlifeHeroImage || item.image;
+      return destSpotImageSrc(slug, path, { wildlife: true });
     }
-    const imagePath = window.EndemicMedia?.resolveHero?.(slug, path) || path;
-    return (window.EndemicMedia?.mediaUrl && window.EndemicMedia.mediaUrl(imagePath)) || asset(imagePath);
+    const path = item.heroImage || item.image;
+    return destSpotImageSrc(slug, path, { wildlife: false });
   }
 
   function renderHomeDestSpot(item, asset, options = {}) {
     const wildlife = options.wildlife;
     const slug = item.slug;
     const href = wildlife ? asset(`wildlife/destinations/${slug}/`) : asset(`destinations/${slug}/`);
-    const imgSrc = homeDestSpotImageSrc(item, slug, wildlife, asset);
+    const imgSrc = asset(homeDestSpotImageSrc(item, slug, wildlife));
+    const tag = wildlife ? wildlifeSpotTypeTag({ ...item, slug }) : birdingDestTypeTag(item);
     return renderIndividualDestSpot({
       href,
       imgSrc,
       mediaFallback: item.image || slug,
       title: item.name,
       scriptLine: destSpotScriptLine({ ...item, slug }),
-      tag: wildlife ? wildlifeDestTypeTag({ name: item.name, slug }) : "Birding",
+      tag,
       imgLoading: "eager",
       revealIndex: options.revealIndex,
+      spotClass: destSpotContextClass(item, wildlife ? "wildlife" : "birding"),
     });
   }
 
@@ -462,6 +485,50 @@
     island: "Island site",
   };
 
+  const DUAL_BIRDING_WILDLIFE_SLUGS = new Set([
+    "serengeti-national-park",
+    "ruaha-national-park",
+    "nyerere-national-park",
+    "mikumi-national-park",
+    "katavi-national-park",
+    "tarangire-national-park",
+  ]);
+
+  const RUAHA_SHARED_IMAGE_SLUG = "ruaha-national-park";
+
+  function isDualBirdingWildlife(entity) {
+    if (!entity) return false;
+    const types = entity.experienceTypes;
+    if (types?.includes("wildlife") && types?.includes("birding")) return true;
+    if (entity.slug && DUAL_BIRDING_WILDLIFE_SLUGS.has(entity.slug)) return true;
+    if (entity.wildlifeHeroImage && entity.heroImage && entity.wildlifeHeroImage !== entity.heroImage) return true;
+    return false;
+  }
+
+  function dualUsesSharedHero(entity) {
+    if (!entity) return false;
+    if (entity.slug === RUAHA_SHARED_IMAGE_SLUG) return true;
+    if (isDualBirdingWildlife(entity) && !entity.wildlifeHeroImage) return true;
+    if (
+      isDualBirdingWildlife(entity) &&
+      entity.wildlifeHeroImage &&
+      entity.heroImage &&
+      entity.wildlifeHeroImage === entity.heroImage
+    ) {
+      return true;
+    }
+    return false;
+  }
+
+  function destSpotImageSrc(slug, path, { wildlife = false } = {}) {
+    if (!path) return "";
+    if (wildlife || isWildlifePhotoPath(path)) {
+      return (window.EndemicMedia?.mediaUrl && window.EndemicMedia.mediaUrl(path)) || path;
+    }
+    const imagePath = window.EndemicMedia?.resolveHero?.(slug, path) || path;
+    return (window.EndemicMedia?.mediaUrl && window.EndemicMedia.mediaUrl(imagePath)) || imagePath;
+  }
+
   function trimSpotSubdetail(text, maxLen = 54) {
     let t = String(text || "").replace(/\s+/g, " ").trim();
     if (!t) return "";
@@ -495,8 +562,20 @@
   }
 
   function birdingDestTypeTag(site) {
+    if (isDualBirdingWildlife(site)) return "Birding";
     if (site?.siteKind && BIRDING_SPOT_KIND_TAGS[site.siteKind]) return BIRDING_SPOT_KIND_TAGS[site.siteKind];
     return "Birding";
+  }
+
+  function wildlifeSpotTypeTag(dest) {
+    return isDualBirdingWildlife(dest) ? "Wildlife" : wildlifeDestTypeTag(dest);
+  }
+
+  function destSpotContextClass(entity, context) {
+    if (!isDualBirdingWildlife(entity)) return "";
+    const shared = dualUsesSharedHero(entity);
+    const base = context === "wildlife" ? "dest-ind-spot--context-wildlife" : "dest-ind-spot--context-birding";
+    return shared ? `${base} dest-ind-spot--dual-shared` : base;
   }
 
   function formatDestSpotTitleHtml(name) {
@@ -532,9 +611,11 @@
     imgLoading = "eager",
     mediaFallback = "",
     revealIndex,
+    spotClass = "",
   }) {
     const fallbackAttr = mediaFallback ? ` data-media-fallback="${escapeHtml(mediaFallback)}"` : "";
-    return `<a class="dest-ind-spot"${revealIndexStyle(revealIndex)} href="${href}">
+    const cls = spotClass ? `dest-ind-spot ${spotClass}` : "dest-ind-spot";
+    return `<a class="${cls}"${revealIndexStyle(revealIndex)} href="${href}">
       <div class="dest-ind-spot__frame">
         <div class="dest-ind-spot__photo">
           <div class="dest-ind-spot__img card-media-wrap"${fallbackAttr}>${cardMediaMarkup(imgSrc, "", imgLoading)}</div>
@@ -572,15 +653,16 @@
 
   function renderBirdingSiteSpot(site, asset, circuitLabel, revealIndex) {
     const href = asset(`destinations/${site.slug}/`);
-    const hero = window.EndemicMedia?.resolveHero?.(site.slug, site.heroImage) || site.heroImage;
-    const circuit = circuitLabel || site.circuit || "";
+    const imgSrc = asset(destSpotImageSrc(site.slug, site.heroImage, { wildlife: false }));
     return renderIndividualDestSpot({
       href,
-      imgSrc: asset(hero),
+      imgSrc,
+      mediaFallback: site.heroImage || site.slug,
       title: site.name,
       scriptLine: destSpotScriptLine(site),
       tag: birdingDestTypeTag(site),
       revealIndex,
+      spotClass: destSpotContextClass(site, "birding"),
     });
   }
 
@@ -595,11 +677,13 @@
   function renderWildlifeDestSpot(d, asset, revealIndex) {
     return renderIndividualDestSpot({
       href: asset(`wildlife/destinations/${d.slug}/`),
-      imgSrc: asset(d.heroImage),
+      imgSrc: asset(destSpotImageSrc(d.slug, d.heroImage, { wildlife: true })),
+      mediaFallback: d.heroImage || d.slug,
       title: d.name,
       scriptLine: destSpotScriptLine(d),
-      tag: wildlifeDestTypeTag(d),
+      tag: wildlifeSpotTypeTag(d),
       revealIndex,
+      spotClass: destSpotContextClass(d, "wildlife"),
     });
   }
 

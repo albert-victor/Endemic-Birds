@@ -1,0 +1,55 @@
+{
+  "notes": "Removed slide33 (5), slid-2 (7), cefadbb7 (8). Tune objectPosition in demo after preview.",
+  "slides": [
+    {
+      "file": "slide.JPG",
+      "objectPosition": "52% 38%",
+      "objectPositionMobile": "50% 35%",
+      "eyebrow": "Tanzania",
+      "titleLines": ["Let's Go Birding,", "Tanzania"],
+      "lead": "Specialist-led birding and wildlife safaris from Iringa – Tanzania and East Africa, with indigenous guides and small groups.",
+      "ctaStyle": "outline"
+    },
+    {
+      "file": "IMG_6920.JPG",
+      "objectPosition": "48% 42%",
+      "objectPositionMobile": "50% 40%",
+      "eyebrow": "In the field",
+      "titleLines": ["Forests &", "miombo"],
+      "lead": "Unhurried field time on tailor-made routes – max six guests per vehicle.",
+      "ctaStyle": "gold"
+    },
+    {
+      "file": "slide-01.JPG",
+      "objectPosition": "55% 40%",
+      "objectPositionMobile": "52% 38%",
+      "eyebrow": "Eastern Arc",
+      "titleLines": ["Endemics &", "specialties"],
+      "lead": "Routes built around habitat and target list – not coach-tour tick chasing.",
+      "ctaStyle": "solid"
+    },
+    {
+      "file": "slide-3.JPG",
+      "objectPosition": "50% 45%",
+      "objectPositionMobile": "50% 42%",
+      "eyebrow": "Wildlife",
+      "titleLines": ["Birding &", "wildlife"],
+      "lead": "Northern plains to southern wilderness – one team, one coherent journey.",
+      "ctaStyle": "wildlife",
+      "variant": "wildlife",
+      "ctaText": "Explore wildlife safaris",
+      "ctaHref": "wildlife/index.html"
+    },
+    {
+      "file": "slide-1.jpg",
+      "objectPosition": "50% 40%",
+      "objectPositionMobile": "50% 38%",
+      "eyebrow": "Plan with us",
+      "titleLines": ["Let's Go Birding,", "Tanzania"],
+      "lead": "Tell us your dates and targets – we shape the route around the birds you need.",
+      "ctaStyle": "outline",
+      "ctaText": "Plan your trip",
+      "ctaHref": "plan-your-trip/index.html"
+    }
+  ]
+}

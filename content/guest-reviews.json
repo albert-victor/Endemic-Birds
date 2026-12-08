@@ -1,0 +1,67 @@
+{
+  "sourceDocx": "pages/Guest_Reviews_Endemic_Birds_and_Wildlife_Experiences.docx",
+  "googleBusinessUrl": "https://maps.app.goo.gl/UouZPy2fvotTgfrJ8?g_st=awb",
+  "importCommand": "node scripts/import-pages-docx.mjs",
+  "googleReviews": [
+    {
+      "name": "Philip Johnson",
+      "country": "United States",
+      "countryCode": "US",
+      "source": "Google",
+      "tour": "One-month birding trip for Tanzania’s key species",
+      "date": "Google review",
+      "rating": 5,
+      "text": "Two companions and I just spent a month with Leons looking for and finding Tanzania’s key species of birds. I’ve been birding worldwide for almost 40 years and have used many guides. Leons ranks among the very best. He knows all the locations, and can spot birds near and far by both sight and sound. He is congenial and completely dependable in all facets of such a trip, from wrestling a Land Rover up the roughest roads to arranging porters to carry your gear up to high forest camps. He has my highest recommendation."
+    },
+    {
+      "name": "Trevor Jones",
+      "country": "United Kingdom",
+      "countryCode": "GB",
+      "source": "Google",
+      "tour": "Birding in Tanzania",
+      "date": "Google review",
+      "rating": 5,
+      "text": "You will not find a better birder, and more charming guide, anywhere in Tanzania. Leons was taught by and keeps alive the legacy of Liz B, our much missed matriarch."
+    },
+    {
+      "name": "Yuval Dax",
+      "country": "Israel",
+      "countryCode": "IL",
+      "source": "Google",
+      "tour": "7-day birding safari: Ngorongoro, Serengeti and Manyara",
+      "date": "Google review",
+      "rating": 5,
+      "text": "Our birding safari trip with Leons was the best ever by far - it’s a life-changing experience. If you are looking for knowledge, expertise and hard to find wildlife he is the best choice."
+    },
+    {
+      "name": "Bush “Rab” Bode",
+      "country": "United States",
+      "countryCode": "US",
+      "source": "Google",
+      "tour": "5-day birding trip to the Udzungwa Mountains",
+      "date": "Google review",
+      "rating": 5,
+      "text": "Leons is a fantastic birder and guide. He arranged an amazing 5 day birding trip to the Udzungwa Mountains - one that I will never forget. I hope to be able to go birding with him again one day. Highly recommended!"
+    },
+    {
+      "name": "Andrea Weinzierl",
+      "country": "Germany",
+      "countryCode": "DE",
+      "source": "Google",
+      "tour": "Two-week southern circuit safari, including Lake Malawi",
+      "date": "Google review",
+      "rating": 5,
+      "text": "We had an amazing two week safari in the southern circuit visiting parks, historical monuments, hiking and beach at Lake Malawi. Leons was a competent and dependable organizer, driver and guide. He is a really nice guy and we always enjoyed his company."
+    },
+    {
+      "name": "Nao Ota",
+      "country": "Japan",
+      "countryCode": "JP",
+      "source": "Google",
+      "tour": "Ornithological fieldwork",
+      "date": "Google review",
+      "rating": 5,
+      "text": "I hired Leons for my ornithological fieldwork. Thanks to him, my fieldwork was a great success. He is very nice and polite person. He is also good at speaking English and has a wide variety of knowledge about birds (of course other animals and Tanzania cultures too). His guide is so clear, informative and interesting. I highly recommend his company for your safari. I’m sure that you will have amazing experiences with his tour!"
+    }
+  ]
+}

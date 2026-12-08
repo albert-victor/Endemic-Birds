@@ -1,3 +1,54 @@
+(function endemicScrollNav() {
+  if (window.__endemicScrollNav) return;
+  window.__endemicScrollNav = true;
+  if ("scrollRestoration" in history) history.scrollRestoration = "auto";
+  const SCROLL_KEY = "endemic-scroll:";
+  function scrollTopInstant() {
+    window.scrollTo({ top: 0, left: 0, behavior: "auto" });
+  }
+  function scrollToHash() {
+    const raw = location.hash;
+    if (!raw || raw.length < 2) return false;
+    let id = raw.slice(1);
+    try {
+      id = decodeURIComponent(id);
+    } catch (_) {}
+    const el = document.getElementById(id);
+    if (!el) return false;
+    const header = document.querySelector("[data-header]");
+    const offset = (header?.offsetHeight || 72) + 12;
+    const top = el.getBoundingClientRect().top + window.scrollY - offset;
+    window.scrollTo({ top: Math.max(0, top), behavior: "auto" });
+    return true;
+  }
+  window.endemicScrollToHash = scrollToHash;
+  if (!location.hash) scrollTopInstant();
+  window.addEventListener("pagehide", () => {
+    try {
+      sessionStorage.setItem(SCROLL_KEY + location.href, String(window.scrollY));
+    } catch (_) {}
+  });
+  window.addEventListener("pageshow", (e) => {
+    if (!e.persisted) {
+      if (!location.hash) scrollTopInstant();
+      return;
+    }
+    try {
+      const y = parseInt(sessionStorage.getItem(SCROLL_KEY + location.href) || "", 10);
+      if (!Number.isNaN(y) && y > 0) {
+        requestAnimationFrame(() => window.scrollTo({ top: y, left: 0, behavior: "auto" }));
+      }
+    } catch (_) {}
+  });
+  document.addEventListener(
+    "site:content-rendered",
+    () => {
+      if (location.hash) scrollToHash();
+    },
+    { passive: true }
+  );
+})();
+
 (function () {
   const prefix = window.__ASSET_PREFIX__ || "/";
   const asset = (p) => (p.startsWith("http") ? p : prefix + p.replace(/^\//, ""));
@@ -59,8 +110,23 @@
   if (!document.querySelector('link[href*="fonts.googleapis.com/css2?family=Marck')) {
     const marck = document.createElement("link");
     marck.rel = "stylesheet";
-    marck.href = "https://fonts.googleapis.com/css2?family=Marck+Script&display=swap";
+    marck.href =
+      "https://fonts.googleapis.com/css2?family=Marck+Script&family=Outfit:wght@700;800&display=swap";
     document.head.appendChild(marck);
+  }
+
+  if (!document.querySelector('link[href*="family=Outfit"]')) {
+    const outfit = document.createElement("link");
+    outfit.rel = "stylesheet";
+    outfit.href = "https://fonts.googleapis.com/css2?family=Outfit:wght@700;800&display=swap";
+    document.head.appendChild(outfit);
+  }
+
+  if (!document.querySelector('link[href*="brand-display-v3.css"]')) {
+    const brandV3 = document.createElement("link");
+    brandV3.rel = "stylesheet";
+    brandV3.href = asset("assets/css/brand-display-v3.css");
+    document.head.appendChild(brandV3);
   }
 
   if (!document.querySelector('link[href*="font-awesome"]')) {
@@ -101,16 +167,18 @@
 
   const destinationHubLinks = [
     {
-      href: "destinations/birding/index.html#destinations-grid",
+      href: "destinations/birding/index.html",
       label: "Birding destinations",
       desc: "Forests, miombo & endemics – Tanzania birding circuits",
-      image: "assets/images/main images/in-field1.jpg",
+      image: "assets/images/home/hero/slide-hero-01.jpg",
+      imagePosition: "52% 38%",
     },
     {
       href: "wildlife/index.html#destinations",
       label: "Wildlife destinations",
       desc: "Iconic parks & conservation areas on tailor-made safaris",
-      image: "assets/images/wildlife/destinations/serengeti-national-park/hero.jpg",
+      image: "destinations/serengeti-national-park/serengetiwild-main.jpg",
+      imagePosition: "50% 42%",
     },
   ];
 
@@ -180,6 +248,11 @@
           title: "Field and planning",
           links: [
             {
+              href: "about/tour-training/index.html",
+              label: "Tour Training",
+              desc: "Familiarisation for guides and operators",
+            },
+            {
               href: "about/trip-reports/index.html",
               label: "Trip Reports",
               desc: "Field notes, published when they are ready",
@@ -190,9 +263,9 @@
               desc: "Field, habitat and wildlife moments from our routes",
             },
             {
-              href: "about/tour-training/index.html",
-              label: "Tour Training",
-              desc: "Familiarisation for guides and operators",
+              href: "about/photographers/index.html",
+              label: "Photographers",
+              desc: "Thanks to photographers who share work on our routes",
             },
           ],
         },
@@ -311,8 +384,9 @@
         if (item.dropdown) {
           const menuLinks = item.dropdown
             .map((l) => {
+              const thumbPos = l.imagePosition ? ` style="object-position:${l.imagePosition}"` : "";
               const thumb = l.image
-                ? `<span class="nav-hub-thumb"><img src="${asset(l.image)}" alt="" width="80" height="60" loading="lazy" decoding="async" /></span>`
+                ? `<span class="nav-hub-thumb"><img src="${asset(l.image)}" alt="" width="96" height="120" loading="lazy" decoding="async"${thumbPos} /></span>`
                 : "";
               return `<li><a class="nav-hub-link" href="${asset(l.href)}" role="menuitem">
                   ${thumb}
@@ -320,7 +394,7 @@
                     <span class="nav-hub-link-title">${l.label}</span>
                     ${l.desc ? `<span class="nav-hub-link-desc">${l.desc}</span>` : ""}
                   </span>
-                  <span class="nav-hub-arrow" aria-hidden="true">→</span>
+                  <span class="nav-hub-arrow nav-hub-arrow--fa" aria-hidden="true"><i class="fa-solid fa-arrow-right"></i></span>
                 </a></li>`;
             })
             .join("");
@@ -407,7 +481,7 @@
 
     const drawer = buildDrawerNav();
 
-    return `<header class="site-header site-header--rail" data-header>
+    return `<header id="site-header" class="site-header site-header--rail" data-header>
       <nav class="nav-pill nav-rail" aria-label="Primary">
         <a class="nav-brand" href="${asset("index.html")}" aria-label="Endemic Birds Tanzania home">
           <img class="nav-brand-logo nav-brand-logo--on-light" src="${asset(logoOnLight)}" alt="Endemic Birds Tanzania" width="240" height="56" decoding="async" />
@@ -450,7 +524,7 @@
       <div class="site-search-panel">
         <div class="site-search-head">
           <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
-          <input type="search" data-site-search-input placeholder="Packages, parks, destinations…" autocomplete="off" spellcheck="false" />
+          <input type="text" data-site-search-input placeholder="Packages, parks, destinations…" autocomplete="off" spellcheck="false" role="searchbox" aria-label="Search packages, parks, and destinations" />
           <button type="button" class="site-search-close" data-site-search-close aria-label="Close search">×</button>
         </div>
         <ul class="site-search-results" data-site-search-results>
@@ -558,6 +632,7 @@
       footerLink(asset("birding/special-birds/index.html"), "Special birds"),
       footerLink(asset("about/trip-reports/index.html"), "Trip reports"),
       footerLink(asset("about/gallery/index.html"), "Gallery"),
+      footerLink(asset("about/photographers/index.html"), "Photographers"),
       footerLink(asset("about/team/index.html"), "Our team"),
       footerLink(asset("about/why-choose-us/index.html"), "Why choose us"),
       footerLink(asset("about/partners/index.html"), "Our partners"),
@@ -572,7 +647,7 @@
 
     return `<footer class="site-footer site-footer--photo" style="--footer-photo: url('${footerPhoto}')">
       <div class="site-footer-scrim" aria-hidden="true"></div>
-      <div class="container footer-grid footer-grid--rich reveal-stagger" data-reveal-stagger>
+      <div class="container footer-grid footer-grid--rich reveal-stagger" data-reveal-stagger data-reveal-once>
         <div class="footer-brand footer-brand-col">
           <a class="footer-brand-lockup" href="${asset("index.html")}">
             <img class="footer-brand-logo-full" src="${asset(logoOnDark)}" alt="Endemic Birds Tanzania" width="300" height="72" decoding="async" />
@@ -604,7 +679,7 @@
           </ul>
         </div>
       </div>
-      <div class="container footer-bottom footer-bottom--rich reveal-fade-up" data-reveal data-reveal-mirror>
+      <div class="container footer-bottom footer-bottom--rich reveal-fade-up" data-reveal data-reveal-once>
         <p>© ${year} Endemic Birds &amp; Wildlife Experiences Ltd.</p>
         <nav class="footer-bottom-links" aria-label="Footer legal">
           <a href="${asset("about/index.html")}">About</a>

@@ -29,15 +29,31 @@
         "12-day-endemic-birds-northern",
         "22-days-endemic-birding-tours"
       ],
-      "heroImage": "assets/images/northern-circuit/tarangire/hero.jpg",
+      "heroImage": "destinations/tarangire-national-park/main.jpg",
       "gallery": [
-        "assets/images/northern-circuit/tarangire/gallery-1.jpg",
-        "assets/images/northern-circuit/tarangire/gallery-2.jpg",
-        "assets/images/northern-circuit/tarangire/gallery-3.jpg",
-        "assets/images/northern-circuit/tarangire/gallery-4.jpg",
-        "assets/images/northern-circuit/tarangire/gallery-5.jpg"
+        "destinations/tarangire-national-park/2eb38e54-1f86-404b-8beb-124b0d2c4b45.jpg",
+        "destinations/tarangire-national-park/4d35a741-9ea6-435e-a427-f9499dab1ea8.jpg",
+        "destinations/tarangire-national-park/64a0f320-1b4d-4ed4-8a66-ed5b2df08854.jpg",
+        "destinations/tarangire-national-park/main.jpg"
       ],
-      "imageStatus": "complete"
+      "imageStatus": "complete",
+      "heroImagePosition": "center 40%",
+      "experienceTypes": [
+        "birding",
+        "wildlife"
+      ],
+      "wildlifeHeroImage": "assets/images/wildlife/destinations/tarangire-national-park/hero.jpg",
+      "wildlifeGallery": [
+        "destinations/tarangire-national-park/2eb38e54-1f86-404b-8beb-124b0d2c4b45.jpg",
+        "destinations/tarangire-national-park/4d35a741-9ea6-435e-a427-f9499dab1ea8.jpg",
+        "destinations/tarangire-national-park/64a0f320-1b4d-4ed4-8a66-ed5b2df08854.jpg",
+        "destinations/tarangire-national-park/main.jpg",
+        "assets/images/wildlife/destinations/tarangire-national-park/gallery-1.jpg",
+        "assets/images/wildlife/destinations/tarangire-national-park/gallery-2.jpg",
+        "assets/images/wildlife/destinations/tarangire-national-park/gallery-3.jpg",
+        "assets/images/wildlife/destinations/tarangire-national-park/gallery-4.jpg",
+        "assets/images/wildlife/destinations/tarangire-national-park/gallery-5.jpg"
+      ]
     },
     {
       "id": "serengeti",
@@ -64,15 +80,49 @@
         "15-days-birding-wildlife-photographic",
         "22-days-endemic-birding-tours"
       ],
-      "heroImage": "assets/images/northern-circuit/serengeti/hero.jpg",
+      "heroImage": "destinations/serengeti-national-park/main.jpg",
       "gallery": [
-        "assets/images/northern-circuit/serengeti/gallery-1.jpg",
-        "assets/images/northern-circuit/serengeti/gallery-2.jpg",
-        "assets/images/northern-circuit/serengeti/gallery-3.jpg",
-        "assets/images/northern-circuit/serengeti/gallery-4.jpg",
-        "assets/images/northern-circuit/serengeti/gallery-5.jpg"
+        "destinations/serengeti-national-park/01e47bd8-b50e-47b5-a16c-45582541cf60.jpg",
+        "destinations/serengeti-national-park/0c8445d6-5971-40d4-984f-677cd696165c.jpg",
+        "destinations/serengeti-national-park/2020bccc-f46f-47e7-a683-bbcae1fba7b6.jpg",
+        "destinations/serengeti-national-park/403a67d9-3c46-433d-82cb-99809c79a832.jpg",
+        "destinations/serengeti-national-park/58395ef6-e153-442f-92a2-189a6761e9c9.jpg",
+        "destinations/serengeti-national-park/5bf0c259-f86e-4e70-bdfa-22ec4f74ec5d.jpg",
+        "destinations/serengeti-national-park/5c19575a-72f5-40c6-9e4c-7ac1f7cde404.jpg",
+        "destinations/serengeti-national-park/89a92847-ae18-430a-b048-521601cc00ca.jpg",
+        "destinations/serengeti-national-park/92a313cf-0c2c-4831-8565-16eb7bf95e9f.jpg",
+        "destinations/serengeti-national-park/9b731d92-d6ac-4f77-80ac-c8ae1dea8b66.jpg",
+        "destinations/serengeti-national-park/a95b018a-c069-4058-8cd8-c58563fce7fb.jpg",
+        "destinations/serengeti-national-park/beeb334a-4aef-4197-923b-5e386b6cbdc4.jpg",
+        "destinations/serengeti-national-park/d2341e24-f8cb-47a9-a7d2-bf9b6d883b1b.jpg",
+        "destinations/serengeti-national-park/main.jpg",
+        "destinations/serengeti-national-park/main2.jpg"
       ],
-      "imageStatus": "complete"
+      "imageStatus": "complete",
+      "heroImagePosition": "center 40%",
+      "wildlifeHeroImage": "destinations/serengeti-national-park/serengetiwild-main.jpg",
+      "experienceTypes": [
+        "birding",
+        "wildlife"
+      ],
+      "wildlifeGallery": [
+        "destinations/serengeti-national-park/serengeti-wild.jpg",
+        "destinations/serengeti-national-park/serengeti-wild2.jpg",
+        "destinations/serengeti-national-park/serengetiwild-main.jpg",
+        "destinations/serengeti-national-park/serengetiwild10.jpg",
+        "destinations/serengeti-national-park/serengetiwild11.jpg",
+        "destinations/serengeti-national-park/serengetiwild12.jpg",
+        "destinations/serengeti-national-park/serengetiwild4.jpg",
+        "destinations/serengeti-national-park/serengetiwild5.jpg",
+        "destinations/serengeti-national-park/serengetiwild7.jpg",
+        "destinations/serengeti-national-park/serengetiwild8.jpg",
+        "destinations/serengeti-national-park/serengetiwild9.jpg",
+        "assets/images/wildlife/destinations/serengeti-national-park/gallery-1.jpg",
+        "assets/images/wildlife/destinations/serengeti-national-park/gallery-2.jpg",
+        "assets/images/wildlife/destinations/serengeti-national-park/gallery-3.jpg",
+        "assets/images/wildlife/destinations/serengeti-national-park/gallery-4.jpg",
+        "assets/images/wildlife/destinations/serengeti-national-park/gallery-5.jpg"
+      ]
     }
   ]
 }

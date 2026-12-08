@@ -1,10 +1,12 @@
 {
   "schemaVersion": "1.1.0",
-  "updatedAt": "2026-12-04",
-  "folderConvention": "assets/images/species/{slug}/ and catalogue/{label}/",
+  "updatedAt": "2026-12-08",
+  "folderConvention": "assets/images/species/{slug}/, catalogue/{label}/, and species-named files under destinations/{site}/",
   "namingHints": [
     "Folder name must match species slug from content/bird-species-index.json",
     "catalogue/ subfolders map by common name (e.g. ruaha chat → myrmecocichla-collaris)",
+    "destinations/ photos link when the file name matches the species common or scientific name",
+    "Run npm run optimize:catalogue before scan when adding heavy originals under catalogue/",
     "Run npm run build:bird-index after changing checklists, then npm run scan:bird-media"
   ],
   "bySlug": {
@@ -15,28 +17,36 @@
           "alt": "Hirundo Angolensis",
           "verifiedPhoto": true,
           "primary": true,
-          "imageRole": "species"
+          "imageRole": "species",
+          "srcCard": "catalogue/_opt/angola swallow/_MG_8452.webp",
+          "srcLarge": "catalogue/_opt/angola swallow/_MG_8452-lg.webp"
         },
         {
           "src": "catalogue/angola swallow/_MG_8454.JPG",
           "alt": "Hirundo Angolensis",
           "verifiedPhoto": true,
           "primary": false,
-          "imageRole": "species"
+          "imageRole": "species",
+          "srcCard": "catalogue/_opt/angola swallow/_MG_8454.webp",
+          "srcLarge": "catalogue/_opt/angola swallow/_MG_8454-lg.webp"
         },
         {
           "src": "catalogue/angola swallow/_MG_8464.JPG",
           "alt": "Hirundo Angolensis",
           "verifiedPhoto": true,
           "primary": false,
-          "imageRole": "species"
+          "imageRole": "species",
+          "srcCard": "catalogue/_opt/angola swallow/_MG_8464.webp",
+          "srcLarge": "catalogue/_opt/angola swallow/_MG_8464-lg.webp"
         },
         {
           "src": "catalogue/angola swallow/_MG_8472.JPG",
           "alt": "Hirundo Angolensis",
           "verifiedPhoto": true,
           "primary": false,
-          "imageRole": "species"
+          "imageRole": "species",
+          "srcCard": "catalogue/_opt/angola swallow/_MG_8472.webp",
+          "srcLarge": "catalogue/_opt/angola swallow/_MG_8472-lg.webp"
         }
       ]
     },
@@ -47,21 +57,27 @@
           "alt": "Oriolus Monacha",
           "verifiedPhoto": true,
           "primary": true,
-          "imageRole": "species"
+          "imageRole": "species",
+          "srcCard": "catalogue/_opt/Black-headed oriole/_MG_8258.webp",
+          "srcLarge": "catalogue/_opt/Black-headed oriole/_MG_8258-lg.webp"
         },
         {
           "src": "catalogue/Black-headed oriole/_MG_8260.JPG",
           "alt": "Oriolus Monacha",
           "verifiedPhoto": true,
           "primary": false,
-          "imageRole": "species"
+          "imageRole": "species",
+          "srcCard": "catalogue/_opt/Black-headed oriole/_MG_8260.webp",
+          "srcLarge": "catalogue/_opt/Black-headed oriole/_MG_8260-lg.webp"
         },
         {
           "src": "catalogue/Black-headed oriole/_MG_8263.JPG",
           "alt": "Oriolus Monacha",
           "verifiedPhoto": true,
           "primary": false,
-          "imageRole": "species"
+          "imageRole": "species",
+          "srcCard": "catalogue/_opt/Black-headed oriole/_MG_8263.webp",
+          "srcLarge": "catalogue/_opt/Black-headed oriole/_MG_8263-lg.webp"
         }
       ]
     },
@@ -72,21 +88,27 @@
           "alt": "Turdoides Gambiensis",
           "verifiedPhoto": true,
           "primary": true,
-          "imageRole": "species"
+          "imageRole": "species",
+          "srcCard": "catalogue/_opt/black-loard babbler/_MG_8390.webp",
+          "srcLarge": "catalogue/_opt/black-loard babbler/_MG_8390-lg.webp"
         },
         {
           "src": "catalogue/black-loard babbler/_MG_8391.JPG",
           "alt": "Turdoides Gambiensis",
           "verifiedPhoto": true,
           "primary": false,
-          "imageRole": "species"
+          "imageRole": "species",
+          "srcCard": "catalogue/_opt/black-loard babbler/_MG_8391.webp",
+          "srcLarge": "catalogue/_opt/black-loard babbler/_MG_8391-lg.webp"
         },
         {
           "src": "catalogue/black-loard babbler/_MG_8395.JPG",
           "alt": "Turdoides Gambiensis",
           "verifiedPhoto": true,
           "primary": false,
-          "imageRole": "species"
+          "imageRole": "species",
+          "srcCard": "catalogue/_opt/black-loard babbler/_MG_8395.webp",
+          "srcLarge": "catalogue/_opt/black-loard babbler/_MG_8395-lg.webp"
         }
       ]
     },
@@ -97,21 +119,27 @@
           "alt": "Kori Bustard",
           "verifiedPhoto": true,
           "primary": true,
-          "imageRole": "species"
+          "imageRole": "species",
+          "srcCard": "catalogue/_opt/Bustard/_MG_6152.webp",
+          "srcLarge": "catalogue/_opt/Bustard/_MG_6152-lg.webp"
         },
         {
           "src": "catalogue/Bustard/_MG_6165.JPG",
           "alt": "Kori Bustard",
           "verifiedPhoto": true,
           "primary": false,
-          "imageRole": "species"
+          "imageRole": "species",
+          "srcCard": "catalogue/_opt/Bustard/_MG_6165.webp",
+          "srcLarge": "catalogue/_opt/Bustard/_MG_6165-lg.webp"
         },
         {
           "src": "catalogue/Bustard/_MG_6702.JPG",
           "alt": "Kori Bustard",
           "verifiedPhoto": true,
           "primary": false,
-          "imageRole": "species"
+          "imageRole": "species",
+          "srcCard": "catalogue/_opt/Bustard/_MG_6702.webp",
+          "srcLarge": "catalogue/_opt/Bustard/_MG_6702-lg.webp"
         }
       ]
     },
@@ -122,14 +150,18 @@
           "alt": "Dendropicos Fuscens",
           "verifiedPhoto": true,
           "primary": true,
-          "imageRole": "species"
+          "imageRole": "species",
+          "srcCard": "catalogue/_opt/cardinal woodpecker/_MG_6509.webp",
+          "srcLarge": "catalogue/_opt/cardinal woodpecker/_MG_6509-lg.webp"
         },
         {
           "src": "catalogue/cardinal woodpecker/_MG_6512.JPG",
           "alt": "Dendropicos Fuscens",
           "verifiedPhoto": true,
           "primary": false,
-          "imageRole": "species"
+          "imageRole": "species",
+          "srcCard": "catalogue/_opt/cardinal woodpecker/_MG_6512.webp",
+          "srcLarge": "catalogue/_opt/cardinal woodpecker/_MG_6512-lg.webp"
         }
       ]
     },
@@ -140,14 +172,18 @@
           "alt": "Three-banded Plover",
           "verifiedPhoto": true,
           "primary": true,
-          "imageRole": "species"
+          "imageRole": "species",
+          "srcCard": "catalogue/_opt/chested banded plover/_MG_6047.webp",
+          "srcLarge": "catalogue/_opt/chested banded plover/_MG_6047-lg.webp"
         },
         {
           "src": "catalogue/chested banded plover/_MG_6050.JPG",
           "alt": "Three-banded Plover",
           "verifiedPhoto": true,
           "primary": false,
-          "imageRole": "species"
+          "imageRole": "species",
+          "srcCard": "catalogue/_opt/chested banded plover/_MG_6050.webp",
+          "srcLarge": "catalogue/_opt/chested banded plover/_MG_6050-lg.webp"
         }
       ]
     },
@@ -158,14 +194,18 @@
           "alt": "Melierax Gabar",
           "verifiedPhoto": true,
           "primary": true,
-          "imageRole": "species"
+          "imageRole": "species",
+          "srcCard": "catalogue/_opt/chunting goshawk/_MG_6305.webp",
+          "srcLarge": "catalogue/_opt/chunting goshawk/_MG_6305-lg.webp"
         },
         {
           "src": "catalogue/chunting goshawk/_MG_6308.JPG",
           "alt": "Melierax Gabar",
           "verifiedPhoto": true,
           "primary": false,
-          "imageRole": "species"
+          "imageRole": "species",
+          "srcCard": "catalogue/_opt/chunting goshawk/_MG_6308.webp",
+          "srcLarge": "catalogue/_opt/chunting goshawk/_MG_6308-lg.webp"
         }
       ]
     },
@@ -176,14 +216,18 @@
           "alt": "Coqui Francolin",
           "verifiedPhoto": true,
           "primary": true,
-          "imageRole": "species"
+          "imageRole": "species",
+          "srcCard": "catalogue/_opt/coqui francoline/_MG_6122.webp",
+          "srcLarge": "catalogue/_opt/coqui francoline/_MG_6122-lg.webp"
         },
         {
           "src": "catalogue/coqui francoline/_MG_6123.JPG",
           "alt": "Coqui Francolin",
           "verifiedPhoto": true,
           "primary": false,
-          "imageRole": "species"
+          "imageRole": "species",
+          "srcCard": "catalogue/_opt/coqui francoline/_MG_6123.webp",
+          "srcLarge": "catalogue/_opt/coqui francoline/_MG_6123-lg.webp"
         }
       ]
     },
@@ -194,14 +238,18 @@
           "alt": "Phalacrocorax Carbo",
           "verifiedPhoto": true,
           "primary": true,
-          "imageRole": "species"
+          "imageRole": "species",
+          "srcCard": "catalogue/_opt/cormoant/_MG_9765.webp",
+          "srcLarge": "catalogue/_opt/cormoant/_MG_9765-lg.webp"
         },
         {
           "src": "catalogue/cormoant/_MG_9773.JPG",
           "alt": "Phalacrocorax Carbo",
           "verifiedPhoto": true,
           "primary": false,
-          "imageRole": "species"
+          "imageRole": "species",
+          "srcCard": "catalogue/_opt/cormoant/_MG_9773.webp",
+          "srcLarge": "catalogue/_opt/cormoant/_MG_9773-lg.webp"
         }
       ]
     },
@@ -212,21 +260,27 @@
           "alt": "Cursorius Rufus",
           "verifiedPhoto": true,
           "primary": true,
-          "imageRole": "species"
+          "imageRole": "species",
+          "srcCard": "catalogue/_opt/courser/_MG_7384.webp",
+          "srcLarge": "catalogue/_opt/courser/_MG_7384-lg.webp"
         },
         {
           "src": "catalogue/courser/IMG_7097.JPG",
           "alt": "Cursorius Rufus",
           "verifiedPhoto": true,
           "primary": false,
-          "imageRole": "species"
+          "imageRole": "species",
+          "srcCard": "catalogue/_opt/courser/IMG_7097.webp",
+          "srcLarge": "catalogue/_opt/courser/IMG_7097-lg.webp"
         },
         {
           "src": "catalogue/courser/IMG_7099.JPG",
           "alt": "Cursorius Rufus",
           "verifiedPhoto": true,
           "primary": false,
-          "imageRole": "species"
+          "imageRole": "species",
+          "srcCard": "catalogue/_opt/courser/IMG_7099.webp",
+          "srcLarge": "catalogue/_opt/courser/IMG_7099-lg.webp"
         }
       ]
     },
@@ -237,14 +291,18 @@
           "alt": "Calendulauda Alopex",
           "verifiedPhoto": true,
           "primary": true,
-          "imageRole": "species"
+          "imageRole": "species",
+          "srcCard": "catalogue/_opt/fawn-collared lark/_MG_6329.webp",
+          "srcLarge": "catalogue/_opt/fawn-collared lark/_MG_6329-lg.webp"
         },
         {
           "src": "catalogue/fawn-collared lark/_MG_6334.JPG",
           "alt": "Calendulauda Alopex",
           "verifiedPhoto": true,
           "primary": false,
-          "imageRole": "species"
+          "imageRole": "species",
+          "srcCard": "catalogue/_opt/fawn-collared lark/_MG_6334.webp",
+          "srcLarge": "catalogue/_opt/fawn-collared lark/_MG_6334-lg.webp"
         }
       ]
     },
@@ -255,21 +313,27 @@
           "alt": "Phoenicopterus Minor",
           "verifiedPhoto": true,
           "primary": true,
-          "imageRole": "species"
+          "imageRole": "species",
+          "srcCard": "catalogue/_opt/Flamingo/_MG_5535.webp",
+          "srcLarge": "catalogue/_opt/Flamingo/_MG_5535-lg.webp"
         },
         {
           "src": "catalogue/Flamingo/_MG_5538.JPG",
           "alt": "Phoenicopterus Minor",
           "verifiedPhoto": true,
           "primary": false,
-          "imageRole": "species"
+          "imageRole": "species",
+          "srcCard": "catalogue/_opt/Flamingo/_MG_5538.webp",
+          "srcLarge": "catalogue/_opt/Flamingo/_MG_5538-lg.webp"
         },
         {
           "src": "catalogue/Flamingo/_MG_6053.JPG",
           "alt": "Phoenicopterus Minor",
           "verifiedPhoto": true,
           "primary": false,
-          "imageRole": "species"
+          "imageRole": "species",
+          "srcCard": "catalogue/_opt/Flamingo/_MG_6053.webp",
+          "srcLarge": "catalogue/_opt/Flamingo/_MG_6053-lg.webp"
         }
       ]
     },
@@ -280,35 +344,45 @@
           "alt": "Slate-colored Boubou",
           "verifiedPhoto": true,
           "primary": true,
-          "imageRole": "species"
+          "imageRole": "species",
+          "srcCard": "catalogue/_opt/Gonolek/_MG_8480.webp",
+          "srcLarge": "catalogue/_opt/Gonolek/_MG_8480-lg.webp"
         },
         {
           "src": "catalogue/Gonolek/_MG_8488.JPG",
           "alt": "Slate-colored Boubou",
           "verifiedPhoto": true,
           "primary": false,
-          "imageRole": "species"
+          "imageRole": "species",
+          "srcCard": "catalogue/_opt/Gonolek/_MG_8488.webp",
+          "srcLarge": "catalogue/_opt/Gonolek/_MG_8488-lg.webp"
         },
         {
           "src": "catalogue/Gonolek/_MG_8501.JPG",
           "alt": "Slate-colored Boubou",
           "verifiedPhoto": true,
           "primary": false,
-          "imageRole": "species"
+          "imageRole": "species",
+          "srcCard": "catalogue/_opt/Gonolek/_MG_8501.webp",
+          "srcLarge": "catalogue/_opt/Gonolek/_MG_8501-lg.webp"
         },
         {
           "src": "catalogue/Gonolek/_MG_8516.JPG",
           "alt": "Slate-colored Boubou",
           "verifiedPhoto": true,
           "primary": false,
-          "imageRole": "species"
+          "imageRole": "species",
+          "srcCard": "catalogue/_opt/Gonolek/_MG_8516.webp",
+          "srcLarge": "catalogue/_opt/Gonolek/_MG_8516-lg.webp"
         },
         {
           "src": "catalogue/Gonolek/_MG_8541.JPG",
           "alt": "Slate-colored Boubou",
           "verifiedPhoto": true,
           "primary": false,
-          "imageRole": "species"
+          "imageRole": "species",
+          "srcCard": "catalogue/_opt/Gonolek/_MG_8541.webp",
+          "srcLarge": "catalogue/_opt/Gonolek/_MG_8541-lg.webp"
         }
       ]
     },
@@ -319,14 +393,18 @@
           "alt": "Greater Kestrel",
           "verifiedPhoto": true,
           "primary": true,
-          "imageRole": "species"
+          "imageRole": "species",
+          "srcCard": "catalogue/_opt/greater kestrel/_MG_8244.webp",
+          "srcLarge": "catalogue/_opt/greater kestrel/_MG_8244-lg.webp"
         },
         {
           "src": "catalogue/greater kestrel/_MG_8245.JPG",
           "alt": "Greater Kestrel",
           "verifiedPhoto": true,
           "primary": false,
-          "imageRole": "species"
+          "imageRole": "species",
+          "srcCard": "catalogue/_opt/greater kestrel/_MG_8245.webp",
+          "srcLarge": "catalogue/_opt/greater kestrel/_MG_8245-lg.webp"
         }
       ]
     },
@@ -337,14 +415,18 @@
           "alt": "Grey Crowned Crane",
           "verifiedPhoto": true,
           "primary": true,
-          "imageRole": "species"
+          "imageRole": "species",
+          "srcCard": "catalogue/_opt/grey-crowned crane/_MG_5437.webp",
+          "srcLarge": "catalogue/_opt/grey-crowned crane/_MG_5437-lg.webp"
         },
         {
           "src": "catalogue/grey-crowned crane/_MG_5445.JPG",
           "alt": "Grey Crowned Crane",
           "verifiedPhoto": true,
           "primary": false,
-          "imageRole": "species"
+          "imageRole": "species",
+          "srcCard": "catalogue/_opt/grey-crowned crane/_MG_5445.webp",
+          "srcLarge": "catalogue/_opt/grey-crowned crane/_MG_5445-lg.webp"
         }
       ]
     },
@@ -355,21 +437,27 @@
           "alt": "Grey-headed Kingfisher",
           "verifiedPhoto": true,
           "primary": true,
-          "imageRole": "species"
+          "imageRole": "species",
+          "srcCard": "catalogue/_opt/grey-headed kingfisher/_MG_5585.webp",
+          "srcLarge": "catalogue/_opt/grey-headed kingfisher/_MG_5585-lg.webp"
         },
         {
           "src": "catalogue/grey-headed kingfisher/_MG_5589.JPG",
           "alt": "Grey-headed Kingfisher",
           "verifiedPhoto": true,
           "primary": false,
-          "imageRole": "species"
+          "imageRole": "species",
+          "srcCard": "catalogue/_opt/grey-headed kingfisher/_MG_5589.webp",
+          "srcLarge": "catalogue/_opt/grey-headed kingfisher/_MG_5589-lg.webp"
         },
         {
           "src": "catalogue/grey-headed kingfisher/_MG_5593.JPG",
           "alt": "Grey-headed Kingfisher",
           "verifiedPhoto": true,
           "primary": false,
-          "imageRole": "species"
+          "imageRole": "species",
+          "srcCard": "catalogue/_opt/grey-headed kingfisher/_MG_5593.webp",
+          "srcLarge": "catalogue/_opt/grey-headed kingfisher/_MG_5593-lg.webp"
         }
       ]
     },
@@ -380,28 +468,36 @@
           "alt": "Tockus Alboterminatus",
           "verifiedPhoto": true,
           "primary": true,
-          "imageRole": "species"
+          "imageRole": "species",
+          "srcCard": "catalogue/_opt/hornbill/_MG_5294.webp",
+          "srcLarge": "catalogue/_opt/hornbill/_MG_5294-lg.webp"
         },
         {
           "src": "catalogue/hornbill/_MG_5295.JPG",
           "alt": "Tockus Alboterminatus",
           "verifiedPhoto": true,
           "primary": false,
-          "imageRole": "species"
+          "imageRole": "species",
+          "srcCard": "catalogue/_opt/hornbill/_MG_5295.webp",
+          "srcLarge": "catalogue/_opt/hornbill/_MG_5295-lg.webp"
         },
         {
           "src": "catalogue/hornbill/_MG_5303.JPG",
           "alt": "Tockus Alboterminatus",
           "verifiedPhoto": true,
           "primary": false,
-          "imageRole": "species"
+          "imageRole": "species",
+          "srcCard": "catalogue/_opt/hornbill/_MG_5303.webp",
+          "srcLarge": "catalogue/_opt/hornbill/_MG_5303-lg.webp"
         },
         {
           "src": "catalogue/hornbill/_MG_5306.JPG",
           "alt": "Tockus Alboterminatus",
           "verifiedPhoto": true,
           "primary": false,
-          "imageRole": "species"
+          "imageRole": "species",
+          "srcCard": "catalogue/_opt/hornbill/_MG_5306.webp",
+          "srcLarge": "catalogue/_opt/hornbill/_MG_5306-lg.webp"
         }
       ]
     },
@@ -412,34 +508,316 @@
           "alt": "Ruaha Chat",
           "verifiedPhoto": true,
           "primary": true,
-          "imageRole": "species"
+          "imageRole": "species",
+          "srcCard": "catalogue/_opt/ruaha chat/1b06bda3-40c7-4281-8e60-e83addacfba0.webp",
+          "srcLarge": "catalogue/_opt/ruaha chat/1b06bda3-40c7-4281-8e60-e83addacfba0-lg.webp"
         },
         {
           "src": "catalogue/ruaha chat/7d9d2ce9-e857-403a-ad6a-4e62a40171da.jpg",
           "alt": "Ruaha Chat",
           "verifiedPhoto": true,
           "primary": false,
-          "imageRole": "species"
+          "imageRole": "species",
+          "srcCard": "catalogue/_opt/ruaha chat/7d9d2ce9-e857-403a-ad6a-4e62a40171da.webp",
+          "srcLarge": "catalogue/_opt/ruaha chat/7d9d2ce9-e857-403a-ad6a-4e62a40171da-lg.webp"
         },
         {
           "src": "catalogue/ruaha chat/b72a3577-b174-464d-890e-38d0f4191e16.jpg",
           "alt": "Ruaha Chat",
           "verifiedPhoto": true,
           "primary": false,
-          "imageRole": "species"
+          "imageRole": "species",
+          "srcCard": "catalogue/_opt/ruaha chat/b72a3577-b174-464d-890e-38d0f4191e16.webp",
+          "srcLarge": "catalogue/_opt/ruaha chat/b72a3577-b174-464d-890e-38d0f4191e16-lg.webp"
         },
         {
           "src": "catalogue/ruaha chat/eeaf81ce-4a14-4114-85f9-0ec28cf4fde6.jpg",
           "alt": "Ruaha Chat",
           "verifiedPhoto": true,
           "primary": false,
+          "imageRole": "species",
+          "srcCard": "catalogue/_opt/ruaha chat/eeaf81ce-4a14-4114-85f9-0ec28cf4fde6.webp",
+          "srcLarge": "catalogue/_opt/ruaha chat/eeaf81ce-4a14-4114-85f9-0ec28cf4fde6-lg.webp"
+        }
+      ]
+    },
+    "phyllolais-pulchella": {
+      "images": [
+        {
+          "src": "catalogue/Buff-bellied warbler/IMG_6784.JPG",
+          "alt": "Buff-bellied Warbler",
+          "verifiedPhoto": true,
+          "primary": true,
+          "imageRole": "species",
+          "srcCard": "catalogue/_opt/Buff-bellied warbler/IMG_6784.webp",
+          "srcLarge": "catalogue/_opt/Buff-bellied warbler/IMG_6784-lg.webp"
+        },
+        {
+          "src": "catalogue/Buff-bellied warbler/IMG_6788.JPG",
+          "alt": "Buff-bellied Warbler",
+          "verifiedPhoto": true,
+          "primary": false,
+          "imageRole": "species",
+          "srcCard": "catalogue/_opt/Buff-bellied warbler/IMG_6788.webp",
+          "srcLarge": "catalogue/_opt/Buff-bellied warbler/IMG_6788-lg.webp"
+        },
+        {
+          "src": "catalogue/Buff-bellied warbler/IMG_6789.JPG",
+          "alt": "Buff-bellied Warbler",
+          "verifiedPhoto": true,
+          "primary": false,
+          "imageRole": "species",
+          "srcCard": "catalogue/_opt/Buff-bellied warbler/IMG_6789.webp",
+          "srcLarge": "catalogue/_opt/Buff-bellied warbler/IMG_6789-lg.webp"
+        },
+        {
+          "src": "catalogue/Buff-bellied warbler/IMG_6790.JPG",
+          "alt": "Buff-bellied Warbler",
+          "verifiedPhoto": true,
+          "primary": false,
+          "imageRole": "species",
+          "srcCard": "catalogue/_opt/Buff-bellied warbler/IMG_6790.webp",
+          "srcLarge": "catalogue/_opt/Buff-bellied warbler/IMG_6790-lg.webp"
+        },
+        {
+          "src": "catalogue/Buff-bellied warbler/IMG_6791.JPG",
+          "alt": "Buff-bellied Warbler",
+          "verifiedPhoto": true,
+          "primary": false,
+          "imageRole": "species",
+          "srcCard": "catalogue/_opt/Buff-bellied warbler/IMG_6791.webp",
+          "srcLarge": "catalogue/_opt/Buff-bellied warbler/IMG_6791-lg.webp"
+        },
+        {
+          "src": "catalogue/Buff-bellied warbler/IMG_6794.JPG",
+          "alt": "Buff-bellied Warbler",
+          "verifiedPhoto": true,
+          "primary": false,
+          "imageRole": "species",
+          "srcCard": "catalogue/_opt/Buff-bellied warbler/IMG_6794.webp",
+          "srcLarge": "catalogue/_opt/Buff-bellied warbler/IMG_6794-lg.webp"
+        }
+      ]
+    },
+    "myrmecocichla-arnotti": {
+      "images": [
+        {
+          "src": "destinations/mikumi-national-park/Arnots Chat.jpg",
+          "alt": "Arnot's Chat",
+          "verifiedPhoto": true,
+          "primary": true,
+          "imageRole": "species"
+        }
+      ]
+    },
+    "turdoides-jardineii": {
+      "images": [
+        {
+          "src": "destinations/mikumi-national-park/Arrow-marked Babbler (Turdoides jardineii).jpg",
+          "alt": "Arrow-marked Babbler",
+          "verifiedPhoto": true,
+          "primary": true,
+          "imageRole": "species"
+        }
+      ]
+    },
+    "coracias-spatulatus": {
+      "images": [
+        {
+          "src": "destinations/mikumi-national-park/Racket-tailed Roller.jpg",
+          "alt": "Racket-tailed Roller",
+          "verifiedPhoto": true,
+          "primary": true,
+          "imageRole": "species"
+        }
+      ]
+    },
+    "oriolus-larvatus": {
+      "images": [
+        {
+          "src": "destinations/minziro-forest-reserve/African Black-headed Oriole (Oriolus larvatus)..jpg",
+          "alt": "Black-headed Oriole",
+          "verifiedPhoto": true,
+          "primary": true,
+          "imageRole": "species"
+        }
+      ]
+    },
+    "apalis-jacksoni": {
+      "images": [
+        {
+          "src": "destinations/minziro-forest-reserve/Black-throated Apalis (Apalis jacksoni),.jpg",
+          "alt": "Black-throated Apalis",
+          "verifiedPhoto": true,
+          "primary": true,
+          "imageRole": "species"
+        }
+      ]
+    },
+    "crinifer-zonurus": {
+      "images": [
+        {
+          "src": "destinations/minziro-forest-reserve/Eastern Plantain-eater (Crinifer zonurus).jpg",
+          "alt": "Eastern Plantain-eater",
+          "verifiedPhoto": true,
+          "primary": true,
+          "imageRole": "species"
+        }
+      ]
+    },
+    "merops-boehmi": {
+      "images": [
+        {
+          "src": "destinations/rondo-plateau/Bohm's Beeeater5.jpg",
+          "alt": "Böhm's Bee-eater",
+          "verifiedPhoto": true,
+          "primary": true,
+          "imageRole": "species"
+        },
+        {
+          "src": "destinations/rondo-plateau/BohmsBeeeater5.jpg",
+          "alt": "Böhm's Bee-eater",
+          "verifiedPhoto": true,
+          "primary": false,
+          "imageRole": "species"
+        }
+      ]
+    },
+    "sheppardia-gunningi": {
+      "images": [
+        {
+          "src": "destinations/rondo-plateau/East Coast Akalat.jpg",
+          "alt": "East Coast Akalat",
+          "verifiedPhoto": true,
+          "primary": true,
+          "imageRole": "species"
+        }
+      ]
+    },
+    "scotopelia-peli": {
+      "images": [
+        {
+          "src": "destinations/rondo-plateau/Pel's Fishing Owl.jpg",
+          "alt": "Pel's Fishing Owl",
+          "verifiedPhoto": true,
+          "primary": true,
+          "imageRole": "species"
+        }
+      ]
+    },
+    "sheppardia-aurantiithorax": {
+      "images": [
+        {
+          "src": "destinations/rubeho-mountains/Rubeho Akalat.jpg",
+          "alt": "Rubeho Akalat",
+          "verifiedPhoto": true,
+          "primary": true,
+          "imageRole": "species"
+        }
+      ]
+    },
+    "scepomycter-rubehoensis": {
+      "images": [
+        {
+          "src": "destinations/rubeho-mountains/Rubeho Warbler.jpg",
+          "alt": "Rubeho Warbler",
+          "verifiedPhoto": true,
+          "primary": true,
+          "imageRole": "species"
+        }
+      ]
+    },
+    "hedydipna-collaris": {
+      "images": [
+        {
+          "src": "destinations/rubeho-mountains/SkyeDouble-collared Sunbird.jpg",
+          "alt": "Collared Sunbird",
+          "verifiedPhoto": true,
+          "primary": true,
+          "imageRole": "species"
+        }
+      ]
+    },
+    "apalis-thoracica": {
+      "images": [
+        {
+          "src": "destinations/south-pare-chome/Bar-throated Apalis.jpg.jpeg",
+          "alt": "Bar-throated Apalis",
+          "verifiedPhoto": true,
+          "primary": true,
+          "imageRole": "species"
+        }
+      ]
+    },
+    "zosterops-winifredae": {
+      "images": [
+        {
+          "src": "destinations/south-pare-chome/South Pare white-eye.jpg.jpeg",
+          "alt": "South Pare White-eye",
+          "verifiedPhoto": true,
+          "primary": true,
+          "imageRole": "species"
+        }
+      ]
+    },
+    "iringa-akalat": {
+      "images": [
+        {
+          "src": "destinations/udzungwa-mountains/171982295.Pj5TWKZ6.IringaAkalat4.jpg",
+          "alt": "Iringa Akalat",
+          "verifiedPhoto": true,
+          "primary": true,
+          "imageRole": "species"
+        }
+      ]
+    },
+    "swynnertonia-swynnertoni": {
+      "images": [
+        {
+          "src": "destinations/udzungwa-mountains/171986902.q2QBX7VU.SwynnertonsRobin3 (1).jpg",
+          "alt": "Swynnerton's Robin",
+          "verifiedPhoto": true,
+          "primary": true,
+          "imageRole": "species"
+        }
+      ]
+    },
+    "artisornis-metopias": {
+      "images": [
+        {
+          "src": "destinations/west-usambara-magamba/Red-capped Forest Warbler.jpg",
+          "alt": "Red-capped Forest Warbler",
+          "verifiedPhoto": true,
+          "primary": true,
+          "imageRole": "species"
+        }
+      ]
+    },
+    "usambara-akalat": {
+      "images": [
+        {
+          "src": "destinations/west-usambara-magamba/Usambara Akalat.jpg",
+          "alt": "Usambara Akalat",
+          "verifiedPhoto": true,
+          "primary": true,
+          "imageRole": "species"
+        }
+      ]
+    },
+    "ploceus-nicolli": {
+      "images": [
+        {
+          "src": "destinations/west-usambara-magamba/Usambara Weaver.jpg",
+          "alt": "Usambara Weaver",
+          "verifiedPhoto": true,
+          "primary": true,
           "imageRole": "species"
         }
       ]
     }
   },
   "scan": {
-    "foldersScanned": 18,
+    "foldersScanned": 38,
     "unlinkedFolders": [
       "catalogue/anterops",
       "catalogue/Bat eard fox",
@@ -449,7 +827,47 @@
       "catalogue/Chempanzi",
       "catalogue/crip springer(wildlife)",
       "catalogue/dawf mongoose",
-      "catalogue/Eland (wildlife)"
+      "catalogue/Eland (wildlife)",
+      "destinations/amani-nature-reserve/main image.jpg",
+      "destinations/kitulo-national-park/card-image.jpg",
+      "destinations/kitulo-national-park/large-section.jpg",
+      "destinations/minziro-forest-reserve/Black-bellied Turaco.jpg",
+      "destinations/minziro-forest-reserve/Black-faced Rufous Warbler.jpg",
+      "destinations/minziro-forest-reserve/Green Hylia (Hylia prasina).jpg",
+      "destinations/minziro-forest-reserve/Hairy-breasterd Barbet.jpg",
+      "destinations/minziro-forest-reserve/Jamesons's wattle-eye.jpg",
+      "destinations/minziro-forest-reserve/Masked Apalis (Apalis binotata).jpg",
+      "destinations/minziro-forest-reserve/White-chinned Prinia (Schistolais leucopogon)..jpg",
+      "destinations/minziro-forest-reserve/Yellow-crested Woodpecker (Dendropicos xantholophus).jpg",
+      "destinations/mufindi-forest/main image.jpg",
+      "destinations/nyerere-national-park(birding)/nyerere-wild.jpg",
+      "destinations/rondo-plateau/Reichenow's batis.jpg",
+      "destinations/ruaha-national-park/_DSC8274.JPG",
+      "destinations/ruaha-national-park/_DSC8290.JPG",
+      "destinations/ruaha-national-park/_DSC8295.JPG",
+      "destinations/ruaha-national-park/_DSC8304.JPG",
+      "destinations/ruaha-national-park/_DSC8311.JPG",
+      "destinations/ruaha-national-park/_DSC8313.JPG",
+      "destinations/rubeho-mountains/gallardy sunbird.jpg",
+      "destinations/serengeti-national-park/serengeti-wild.jpg",
+      "destinations/serengeti-national-park/serengeti-wild2.jpg",
+      "destinations/serengeti-national-park/serengetiwild-main.jpg",
+      "destinations/serengeti-national-park/serengetiwild10.jpg",
+      "destinations/serengeti-national-park/serengetiwild11.jpg",
+      "destinations/serengeti-national-park/serengetiwild12.jpg",
+      "destinations/serengeti-national-park/serengetiwild4.jpg",
+      "destinations/serengeti-national-park/serengetiwild5.jpg",
+      "destinations/serengeti-national-park/serengetiwild7.jpg",
+      "destinations/serengeti-national-park/serengetiwild8.jpg",
+      "destinations/serengeti-national-park/serengetiwild9.jpg",
+      "destinations/south-pare-chome/Usambara double-colared sunbird.jpg.jpeg",
+      "destinations/udzungwa-mountains/171965085.xYlmvlv2.RufouswingedSunbird4.jpg",
+      "destinations/udzungwa-mountains/171965100.pKbr21n1.RufouswingedSunbird5.jpg",
+      "destinations/udzungwa-mountains/171975226.4BA9ArNA.Spotthroat.jpg",
+      "destinations/udzungwa-mountains/172303123.V9IXW22h.UdzungwaRedColobus2.jpg",
+      "destinations/udzungwa-mountains/486251203_1232215955578565_1190110822328643579_n.jpg",
+      "destinations/west-usambara-magamba/Sharp's Akalat.jpg",
+      "destinations/west-usambara-magamba/Spot throat.jpg"
     ]
   }
 }

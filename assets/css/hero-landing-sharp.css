@@ -1,0 +1,42 @@
+/* Home landing hero – sharp photos, no grain overlay (specs demo approved) */
+
+body[data-nav="home"] .hero-push-noise,
+body[data-nav="home"] .hero-push-grade,
+body[data-nav="home"] .hero-push-slide-scrim {
+  display: none !important;
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+body[data-nav="home"] .hero-push-slide img,
+body[data-nav="home"] .hero-push-slide .hero-push-photo {
+  animation: none !important;
+  filter: brightness(1) saturate(1.08) contrast(1.05) !important;
+  transform: translateZ(0);
+}
+
+body[data-nav="home"] .hero-push-slide.is-active img,
+body[data-nav="home"] .hero-push-slide.is-active .hero-push-photo {
+  transform: translateZ(0);
+}
+
+body[data-nav="home"] .hero-push-slide {
+  transition:
+    transform 1.05s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 1.05s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+body[data-nav="home"] .hero-push-slide.is-leaving {
+  opacity: 1;
+  transform: translateX(calc(var(--push-dir, 1) * -20%));
+}
+
+body[data-nav="home"] .hero-push-inner,
+body[data-nav="home"] .hero-push-eyebrow,
+body[data-nav="home"] .hero-push-title,
+body[data-nav="home"] .hero-push-title-line,
+body[data-nav="home"] .hero-push-lead,
+body[data-nav="home"] .hero-push-counter {
+  text-shadow: none !important;
+}

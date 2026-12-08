@@ -1,27 +1,41 @@
-/* Site typography – Playfair headings, Futura PT body/details; Marck Script nav only */
+/* Site typography – Outfit display, Futura PT body; sans uppercase nav on desktop */
 
-/* Nav signature (not Playfair) */
-.site-header--rail .nav-rail-link,
-.site-header--rail .nav-dropdown-trigger.nav-rail-link,
-.site-header--rail .nav-rail-links > li > a,
+@media (min-width: 900px) {
+  .site-header--rail .nav-rail-link,
+  .site-header--rail .nav-dropdown-trigger.nav-rail-link,
+  .site-header--rail .nav-rail-links > li > a {
+    font-family: var(--font-body) !important;
+    text-transform: uppercase !important;
+    font-weight: 600 !important;
+    font-size: 0.7rem !important;
+    letter-spacing: 0.16em !important;
+  }
+
+  body.has-reveal-nav .site-header.is-nav-reveal-visible .nav-rail-link,
+  body.has-reveal-nav .site-header.is-nav-reveal-visible .nav-dropdown-trigger.nav-rail-link {
+    font-family: var(--font-display) !important;
+    font-weight: 800 !important;
+    font-size: 0.73rem !important;
+    letter-spacing: 0.14em !important;
+  }
+}
+
 .nav-drawer-accordion.nav-drawer-tile {
   font-family: "Marck Script", "Segoe Script", cursive !important;
   font-weight: 400 !important;
 }
 
-/* Hero – Playfair stack */
 .hero-push-title,
 .hero-push-title-line {
   font-family: var(--font-display);
-  font-weight: 400;
-  letter-spacing: -0.03em;
+  font-weight: 800;
+  letter-spacing: -0.035em;
 }
 
-/* Sticky inspiration quote */
 .inspire-band-quote {
   font-family: var(--font-display);
-  font-style: italic;
-  font-weight: 400;
+  font-style: normal;
+  font-weight: 700;
 }
 
 .inspire-band-cite {
@@ -29,7 +43,6 @@
   letter-spacing: 0.16em;
 }
 
-/* Footer readability */
 .site-footer .footer-tagline {
   font-size: 1.05rem;
 }
@@ -53,7 +66,6 @@
   font-size: 0.88rem;
 }
 
-/* WhatsApp FAB */
 .fab-whatsapp,
 .fab-whatsapp--enriched {
   min-width: 3.55rem;

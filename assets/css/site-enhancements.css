@@ -1191,6 +1191,88 @@ body.has-hero-nav.is-past-home-hero .fab-whatsapp--enriched {
   margin: 0;
 }
 
+.legal-travel-insurance-divider {
+  margin: 2.5rem 0 1.75rem;
+  border: 0;
+  border-top: 1px solid rgba(58, 52, 46, 0.14);
+}
+
+.legal-travel-insurance-mount {
+  margin-bottom: 1.5rem;
+}
+
+.legal-travel-insurance__title {
+  margin: 0.35rem 0 0.75rem;
+  font-size: clamp(1.35rem, 3vw, 1.75rem);
+}
+
+.legal-travel-insurance__kicker {
+  margin: 0;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-gold, #b8860b);
+}
+
+.legal-travel-insurance__meta {
+  margin: 0.25rem 0;
+  font-size: 0.92rem;
+  color: var(--color-text-soft, #5a6560);
+}
+
+.legal-travel-insurance__disclaimer {
+  margin: 1rem 0 1.5rem;
+  padding: 0.85rem 1rem;
+  border-radius: 0.45rem;
+  background: rgba(28, 74, 58, 0.08);
+  border: 1px solid rgba(28, 74, 58, 0.18);
+  font-size: 0.92rem;
+}
+
+.legal-travel-insurance__block {
+  margin-bottom: 1.75rem;
+}
+
+.legal-travel-insurance__block h2 {
+  margin: 0 0 0.65rem;
+  font-size: 1.1rem;
+}
+
+.legal-travel-insurance__sources ul {
+  margin: 0.5rem 0 0;
+  padding-left: 1.15rem;
+  font-size: 0.9rem;
+}
+
+.legal-travel-insurance__cta {
+  margin-top: 1.5rem;
+}
+
+.legal-table-wrap {
+  overflow-x: auto;
+  margin: 1rem 0;
+}
+
+.legal-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.legal-table th,
+.legal-table td {
+  padding: 0.55rem 0.65rem;
+  border: 1px solid rgba(58, 52, 46, 0.14);
+  text-align: left;
+  vertical-align: top;
+}
+
+.legal-table th {
+  background: rgba(28, 74, 58, 0.08);
+  font-weight: 600;
+}
+
 .legal-draft-banner {
   padding: 0.85rem 1rem;
   margin-bottom: 1.25rem;

@@ -210,11 +210,6 @@
       <section class="about-profile-block leon-profile-story" aria-labelledby="leon-story-heading">
         <h2 id="leon-story-heading" class="about-section-heading">His story</h2>
         <div class="leon-profile-story__body">${story}</div>
-        ${
-          page.speciesRecordNote
-            ? `<p class="about-sub-note leon-species-note" role="note">${escapeHtml(page.speciesRecordNote)}</p>`
-            : ""
-        }
       </section>
 
       <section class="leon-safari-value" aria-labelledby="leon-value-heading">

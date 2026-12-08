@@ -6,8 +6,15 @@ body.has-placehold-splash {
 }
 
 body.has-placehold-splash #site-header,
+body.has-placehold-splash [data-header],
 body.has-placehold-splash .fab-whatsapp {
   visibility: visible !important;
+  pointer-events: auto !important;
+}
+
+body.has-placehold-splash [data-header] .nav-rail,
+body.has-placehold-splash [data-header] .nav-rail a,
+body.has-placehold-splash [data-header] .nav-rail button {
   pointer-events: auto !important;
 }
 

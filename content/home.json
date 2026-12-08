@@ -2,11 +2,12 @@
   "heroSlides": [
     {
       "primary": true,
-      "image": "assets/images/home/hero/slide-birding-1.jpg",
-      "alt": "Forest birding in Tanzania",
-      "objectPosition": "58% 42%",
-      "objectPositionMobile": "62% 30%",
+      "image": "assets/images/home/hero/slide-hero-01.jpg",
+      "alt": "Birding safari landscape in Tanzania",
+      "objectPosition": "52% 38%",
+      "objectPositionMobile": "50% 35%",
       "durationMs": 14000,
+      "eyebrow": "Tanzania",
       "titleLines": [
         "Let's Go Birding,",
         "Tanzania"
@@ -17,50 +18,69 @@
       "ctaStyle": "outline"
     },
     {
-      "image": "assets/images/home/hero/slide-birding-2.jpg",
-      "alt": "Tanzania birding in the field",
-      "objectPosition": "55% 48%",
-      "objectPositionMobile": "50% 42%",
+      "image": "assets/images/home/hero/slide-hero-02.jpg",
+      "alt": "Eastern Arc forest birding in Tanzania",
+      "objectPosition": "55% 40%",
+      "objectPositionMobile": "52% 38%",
       "durationMs": 12000,
+      "eyebrow": "Eastern Arc",
       "titleLines": [
-        "Let's Go Birding,",
-        "Tanzania"
+        "Endemics &",
+        "specialties"
       ],
-      "lead": "Forests, miombo and savanna – unhurried field time, tailor-made routes and max six guests per vehicle.",
-      "ctaText": "Explore birding safaris",
-      "ctaHref": "birding/index.html",
-      "ctaStyle": "gold"
-    },
-    {
-      "image": "assets/images/home/hero/slide-birding-3.jpg",
-      "alt": "Endemic and specialist birds in Tanzania",
-      "objectPosition": "48% 38%",
-      "objectPositionMobile": "44% 46%",
-      "durationMs": 12000,
-      "titleLines": [
-        "Let's Go Birding,",
-        "Tanzania"
-      ],
-      "lead": "Eastern Arc forests to northern plains – routes built for habitats, not coach-tour tick lists.",
+      "lead": "Routes built around habitat and target list – not coach-tour tick chasing.",
       "ctaText": "Explore birding safaris",
       "ctaHref": "birding/index.html",
       "ctaStyle": "solid"
     },
     {
-      "image": "assets/images/home/hero/slide-wildlife-1.jpg",
-      "alt": "Wildlife safari in Tanzania",
-      "objectPosition": "52% 40%",
-      "objectPositionMobile": "48% 36%",
-      "durationMs": 13000,
+      "image": "assets/images/home/hero/slide-birding-2.jpg",
+      "alt": "Guides and guests birding in Tanzania",
+      "objectPosition": "55% 48%",
+      "objectPositionMobile": "50% 42%",
+      "durationMs": 12000,
+      "eyebrow": "In the field",
       "titleLines": [
-        "Wildlife & birding,",
-        "Tanzania"
+        "Forests &",
+        "miombo"
       ],
-      "lead": "The same private circuits host classic wildlife safaris – Serengeti migration, crater country, chimps and southern bush – led by specialist guides from Iringa.",
+      "lead": "Unhurried field time on tailor-made routes – max six guests per vehicle with indigenous specialist guides.",
+      "ctaText": "Explore birding safaris",
+      "ctaHref": "birding/index.html",
+      "ctaStyle": "gold"
+    },
+    {
+      "image": "assets/images/home/hero/slide-wildlife-hero.jpg",
+      "alt": "Impala on the savanna – wildlife safari in Tanzania",
+      "objectPosition": "52% 58%",
+      "objectPositionMobile": "50% 55%",
+      "durationMs": 13000,
+      "eyebrow": "Wildlife",
+      "titleLines": [
+        "Birding &",
+        "wildlife"
+      ],
+      "lead": "Northern plains to southern wilderness – one team, one coherent journey from Iringa.",
       "ctaText": "Explore wildlife safaris",
       "ctaHref": "wildlife/index.html",
       "variant": "wildlife",
       "ctaStyle": "wildlife"
+    },
+    {
+      "image": "assets/images/home/hero/slide-hero-04.jpg",
+      "alt": "Planning a tailor-made birding safari in Tanzania",
+      "objectPosition": "50% 40%",
+      "objectPositionMobile": "50% 38%",
+      "durationMs": 12000,
+      "eyebrow": "Plan with us",
+      "titleLines": [
+        "Your dates,",
+        "your targets"
+      ],
+      "lead": "Tell us your dates and target species – we shape the route around the birds you need.",
+      "ctaText": "Plan your trip",
+      "ctaHref": "plan-your-trip/index.html",
+      "ctaStyle": "outline"
     }
   ],
   "momentScrollPanels": [
@@ -227,15 +247,42 @@
     }
   ],
   "partners": [
-    { "name": "IUCN", "logo": "assets/images/certifications/IUCN_logo.svg.webp" },
-    { "name": "TATO", "logo": "assets/images/certifications/tato.png" },
-    { "name": "Tanzania Tourist Board", "logo": "assets/images/certifications/ttb.png" },
-    { "name": "TANAPA", "logo": "assets/images/certifications/tanapa-logo.png" },
-    { "name": "UNESCO", "logo": "assets/images/certifications/unesco-logo.png" },
-    { "name": "NCAA", "logo": "assets/images/certifications/ncaa-logo.png" },
-    { "name": "UNWTO", "logo": "assets/images/certifications/unwto-mark.svg" },
-    { "name": "Zanzibar Commission for Tourism", "logo": "assets/images/certifications/zct-logo.jpg" },
-    { "name": "African Tourism Board", "logo": "assets/images/certifications/african-tourism-board.jpg" }
+    {
+      "name": "IUCN",
+      "logo": "assets/images/certifications/IUCN_logo.svg.webp"
+    },
+    {
+      "name": "TATO",
+      "logo": "assets/images/certifications/tato.png"
+    },
+    {
+      "name": "Tanzania Tourist Board",
+      "logo": "assets/images/certifications/ttb.png"
+    },
+    {
+      "name": "TANAPA",
+      "logo": "assets/images/certifications/tanapa-logo.png"
+    },
+    {
+      "name": "UNESCO",
+      "logo": "assets/images/certifications/unesco-logo.png"
+    },
+    {
+      "name": "NCAA",
+      "logo": "assets/images/certifications/ncaa-logo.png"
+    },
+    {
+      "name": "UNWTO",
+      "logo": "assets/images/certifications/unwto-mark.svg"
+    },
+    {
+      "name": "Zanzibar Commission for Tourism",
+      "logo": "assets/images/certifications/zct-logo.jpg"
+    },
+    {
+      "name": "African Tourism Board",
+      "logo": "assets/images/certifications/african-tourism-board.jpg"
+    }
   ],
   "whySplit": {
     "eyebrowScript": "Why choose us",
@@ -301,6 +348,66 @@
   ],
   "reviews": [
     {
+      "name": "Philip Johnson",
+      "country": "United States",
+      "countryCode": "US",
+      "source": "Google",
+      "tour": "One-month birding trip for Tanzania’s key species",
+      "date": "Google review",
+      "rating": 5,
+      "text": "Two companions and I just spent a month with Leons looking for and finding Tanzania’s key species of birds. I’ve been birding worldwide for almost 40 years and have used many guides. Leons ranks among the very best. He knows all the locations, and can spot birds near and far by both sight and sound. He is congenial and completely dependable in all facets of such a trip, from wrestling a Land Rover up the roughest roads to arranging porters to carry your gear up to high forest camps. He has my highest recommendation."
+    },
+    {
+      "name": "Trevor Jones",
+      "country": "United Kingdom",
+      "countryCode": "GB",
+      "source": "Google",
+      "tour": "Birding in Tanzania",
+      "date": "Google review",
+      "rating": 5,
+      "text": "You will not find a better birder, and more charming guide, anywhere in Tanzania. Leons was taught by and keeps alive the legacy of Liz B, our much missed matriarch."
+    },
+    {
+      "name": "Yuval Dax",
+      "country": "Israel",
+      "countryCode": "IL",
+      "source": "Google",
+      "tour": "7-day birding safari: Ngorongoro, Serengeti and Manyara",
+      "date": "Google review",
+      "rating": 5,
+      "text": "Our birding safari trip with Leons was the best ever by far - it’s a life-changing experience. If you are looking for knowledge, expertise and hard to find wildlife he is the best choice."
+    },
+    {
+      "name": "Bush “Rab” Bode",
+      "country": "United States",
+      "countryCode": "US",
+      "source": "Google",
+      "tour": "5-day birding trip to the Udzungwa Mountains",
+      "date": "Google review",
+      "rating": 5,
+      "text": "Leons is a fantastic birder and guide. He arranged an amazing 5 day birding trip to the Udzungwa Mountains - one that I will never forget. I hope to be able to go birding with him again one day. Highly recommended!"
+    },
+    {
+      "name": "Andrea Weinzierl",
+      "country": "Germany",
+      "countryCode": "DE",
+      "source": "Google",
+      "tour": "Two-week southern circuit safari, including Lake Malawi",
+      "date": "Google review",
+      "rating": 5,
+      "text": "We had an amazing two week safari in the southern circuit visiting parks, historical monuments, hiking and beach at Lake Malawi. Leons was a competent and dependable organizer, driver and guide. He is a really nice guy and we always enjoyed his company."
+    },
+    {
+      "name": "Nao Ota",
+      "country": "Japan",
+      "countryCode": "JP",
+      "source": "Google",
+      "tour": "Ornithological fieldwork",
+      "date": "Google review",
+      "rating": 5,
+      "text": "I hired Leons for my ornithological fieldwork. Thanks to him, my fieldwork was a great success. He is very nice and polite person. He is also good at speaking English and has a wide variety of knowledge about birds (of course other animals and Tanzania cultures too). His guide is so clear, informative and interesting. I highly recommend his company for your safari. I’m sure that you will have amazing experiences with his tour!"
+    },
+    {
       "name": "Elena M.",
       "country": "Germany",
       "countryCode": "DE",
@@ -312,17 +419,6 @@
       "text": "Our birding guide knew every call on the Uluguru trails – unhurried, professional, and worth every mile from Dar."
     },
     {
-      "name": "James & Priya",
-      "country": "United Kingdom",
-      "countryCode": "GB",
-      "flag": "🇬🇧",
-      "source": "Google",
-      "tour": "Northern birding circuit",
-      "date": "Aug 2024",
-      "rating": 5,
-      "text": "Serengeti mornings for raptors, crater afternoon for forest edge species – perfectly paced for photographers."
-    },
-    {
       "name": "Henrik L.",
       "country": "Sweden",
       "countryCode": "SE",
@@ -332,72 +428,6 @@
       "date": "Jun 2025",
       "rating": 5,
       "text": "Mahale and Katavi felt truly remote. Small group, two guides when we needed them – exactly as promised on the website."
-    },
-    {
-      "name": "Sarah K.",
-      "country": "United States",
-      "countryCode": "US",
-      "flag": "🇺🇸",
-      "source": "Booking.com",
-      "tour": "Tarangire & Serengeti combo",
-      "date": "Jan 2025",
-      "rating": 5,
-      "text": "Endemic Birds adapted our route when rains shifted – still hit Ashy Starling and lovebirds in Tarangire."
-    },
-    {
-      "name": "Marie-Claire D.",
-      "country": "France",
-      "countryCode": "FR",
-      "flag": "🇫🇷",
-      "source": "TripAdvisor",
-      "tour": "Eastern Arc endemics",
-      "date": "Oct 2024",
-      "rating": 5,
-      "text": "Udzungwa trails were tough but rewarding – the team paced us perfectly and knew every forest call."
-    },
-    {
-      "name": "Tom & Anja",
-      "country": "Netherlands",
-      "countryCode": "NL",
-      "flag": "🇳🇱",
-      "source": "Facebook",
-      "tour": "Combined birding & wildlife",
-      "date": "Jul 2025",
-      "rating": 5,
-      "text": "Crater rim one morning, Serengeti plains the next – seamless logistics and superb guiding."
-    },
-    {
-      "name": "David R.",
-      "country": "Australia",
-      "countryCode": "AU",
-      "flag": "🇦🇺",
-      "source": "TripAdvisor",
-      "tour": "22-day endemic route",
-      "date": "Feb 2025",
-      "rating": 5,
-      "text": "List-focused without feeling rushed – miombo, coast and mountains all delivered quality field time."
-    },
-    {
-      "name": "Yuki T.",
-      "country": "Japan",
-      "countryCode": "JP",
-      "flag": "🇯🇵",
-      "source": "Booking.com",
-      "tour": "Northern birding",
-      "date": "Nov 2024",
-      "rating": 5,
-      "text": "Photography-friendly stops and patient guides – exactly the specialist birding safari we wanted."
-    },
-    {
-      "name": "Ingrid H.",
-      "country": "Norway",
-      "countryCode": "NO",
-      "flag": "🇳🇴",
-      "source": "TripAdvisor",
-      "tour": "Ruaha & southern wildlife",
-      "date": "Sep 2025",
-      "rating": 5,
-      "text": "Remote, quiet camps and sharp-eyed guides – wildlife and birds without the northern crowds."
     }
   ]
 }

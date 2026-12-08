@@ -12,7 +12,7 @@ function escapeHtml(str) {
     .replace(/"/g, "&quot;");
 }
 
-function legalShell({ title, description, depth, bodyHtml, robots }) {
+function legalShell({ title, description, depth, bodyHtml, robots, extraScripts = [] }) {
   const prefix = "../".repeat(depth);
   const robotsMeta = robots ? `    <meta name="robots" content="${robots}" />\n` : "";
   return `<!DOCTYPE html>
@@ -43,6 +43,7 @@ ${robotsMeta}    <link rel="preconnect" href="https://fonts.googleapis.com" />
     <script>window.__ASSET_PREFIX__ = "${prefix}";</script>
     <script src="${prefix}assets/js/layout.js" defer></script>
     <script src="${prefix}assets/js/motion.js" defer></script>
+${extraScripts.map((s) => `    <script src="${prefix}${s}" defer></script>`).join("\n")}
     <script src="${prefix}assets/js/main.js" defer></script>
   </body>
 </html>`;
@@ -114,6 +115,8 @@ const drafts = [
       <p>[Owner: lawyer-reviewed limitation for website content accuracy – especially calendar and species information.]</p>
       <h2>6. Governing law</h2>
       <p>[Owner: specify jurisdiction – not stated until legal review.]</p>
+      <hr class="legal-travel-insurance-divider" aria-hidden="true" />
+      <div data-travel-insurance-mount class="legal-travel-insurance-mount" aria-busy="true" aria-labelledby="travel-insurance-heading"></div>
       <p><a href="../../../about/policies/index.html">← Terms &amp; policies hub</a></p>`,
   },
 ];
@@ -127,6 +130,7 @@ for (const d of drafts) {
     depth: d.depth,
     bodyHtml: d.body,
     robots: "noindex, follow",
+    extraScripts: d.dir.includes("terms-of-service") ? ["assets/js/travel-insurance-section.js"] : [],
   });
   fs.writeFileSync(path.join(dir, "index.html"), html, "utf8");
 }

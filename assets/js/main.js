@@ -1,19 +1,4 @@
 (function () {
-  if ("scrollRestoration" in history) history.scrollRestoration = "manual";
-
-  function snapScrollTop() {
-    window.scrollTo({ top: 0, left: 0, behavior: "instant" in window ? "instant" : "auto" });
-  }
-
-  if (document.body?.dataset?.detail) snapScrollTop();
-  window.addEventListener(
-    "pageshow",
-    (e) => {
-      if (document.body?.dataset?.detail || e.persisted) snapScrollTop();
-    },
-    { passive: true }
-  );
-
   let headerBound = false;
 
   function bindHeader() {
@@ -36,6 +21,8 @@
       return Boolean(drawer?.classList.contains("is-open"));
     }
 
+    let wasNavRevealVisible = false;
+
     function setHeaderState() {
       if (!header) return;
       const hero = document.querySelector(".hero-push, .hero--landing, .hero, .page-hero");
@@ -53,7 +40,17 @@
         const showBar = y > revealThreshold;
         header.classList.remove("is-nav-reveal-hidden");
         header.classList.toggle("is-nav-reveal-visible", showBar);
+        if (showBar && !wasNavRevealVisible) {
+          header.classList.remove("nav-rail-enter");
+          void header.offsetWidth;
+          header.classList.add("nav-rail-enter");
+        }
+        if (!showBar) {
+          header.classList.remove("nav-rail-enter");
+        }
+        wasNavRevealVisible = showBar;
       } else {
+        wasNavRevealVisible = false;
         document.body.classList.remove("has-reveal-nav");
         header.classList.remove("is-nav-reveal-hidden", "is-nav-reveal-visible");
       }

@@ -195,3 +195,13 @@
     );
   }
 }
+
+/* Site search – never show the sitewide gold rectangular focus ring on the field */
+input[data-site-search-input],
+input[data-site-search-input]:focus,
+input[data-site-search-input]:focus-visible {
+  outline: none !important;
+  outline-width: 0 !important;
+  border: none !important;
+  box-shadow: none !important;
+}

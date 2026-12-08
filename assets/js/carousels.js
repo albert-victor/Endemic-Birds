@@ -97,7 +97,11 @@
     const counterEl = stage.querySelector("[data-reviews-counter]");
     const prevBtn = stage.querySelector("[data-reviews-prev]");
     const nextBtn = stage.querySelector("[data-reviews-next]");
-    if (slides.length < 1) return;
+    if (slides.length < 1) {
+      delete root.dataset.reviewsInit;
+      return;
+    }
+    if (root.dataset.reviewsInit === "true") return;
     root.dataset.reviewsInit = "true";
 
     function pageSize() {

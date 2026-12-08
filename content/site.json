@@ -6,10 +6,11 @@
     "brandLogo": "assets/images/from-live-site/brand/bird-logo.png",
     "brandLogoLight": "assets/images/from-live-site/brand/endemic-birds-logo-light.png",
     "homeHeroSlides": [
-      "assets/images/home/hero/slide-birding-1.jpg",
+      "assets/images/home/hero/slide-hero-01.jpg",
+      "assets/images/home/hero/slide-hero-02.jpg",
       "assets/images/home/hero/slide-birding-2.jpg",
-      "assets/images/home/hero/slide-birding-3.jpg",
-      "assets/images/home/hero/slide-wildlife-1.jpg"
+      "assets/images/home/hero/slide-wildlife-hero.jpg",
+      "assets/images/home/hero/slide-hero-04.jpg"
     ],
     "footerBackground": "assets/images/main images/_MG_6189.JPG",
     "aboutHero": "endemics/about-page.jpg",
@@ -23,7 +24,8 @@
     "whatsapp": "https://wa.me/255627013348",
     "emails": [
       "info@endemicbirds.co.tz"
-    ]
+    ],
+    "googleBusinessReviews": "https://maps.app.goo.gl/UouZPy2fvotTgfrJ8?g_st=awb"
   },
   "formSubmit": {
     "action": "https://formsubmit.co/info@endemicbirds.co.tz",

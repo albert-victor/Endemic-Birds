@@ -31,6 +31,36 @@
   max-width: min(100%, 34rem);
 }
 
+.birds-showcase-head__cta {
+  margin: clamp(0.85rem, 2vh, 1.15rem) 0 0;
+}
+
+.birds-showcase__catalog-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: clamp(0.92rem, 2vw, 1rem);
+  padding: 0.72rem 1.35rem;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.35) inset,
+    0 10px 28px rgba(28, 74, 58, 0.22);
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.birds-showcase__catalog-cta:hover {
+  transform: translateY(-1px);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.4) inset,
+    0 14px 32px rgba(28, 74, 58, 0.28);
+}
+
+.birds-showcase__catalog-cta i {
+  font-size: 0.85em;
+  opacity: 0.92;
+}
+
 .birds-showcase-section [data-bird-of-day] {
   flex: 1;
   min-height: 0;
@@ -85,6 +115,11 @@
     min-height: 0;
     overflow: visible;
   }
+
+  .birds-showcase__carousel {
+    min-height: clamp(19rem, 48vh, 26rem);
+    flex-shrink: 0;
+  }
 }
 
 @media (min-width: 900px) {
@@ -103,7 +138,7 @@
   .birds-showcase__carousel {
     grid-column: 2;
     grid-row: 1;
-    min-height: 100%;
+    min-height: min(62vh, 28rem);
   }
 }
 
@@ -161,13 +196,12 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center;
+  object-position: center 42%;
   transform: scale(1);
-  transition: transform 8s ease;
 }
 
 .birds-showcase__slide.is-active .birds-showcase__slide-bg img {
-  transform: scale(1.015);
+  transform: scale(1);
 }
 
 .birds-showcase__slide-scrim {
@@ -175,13 +209,13 @@
   inset: 0;
   z-index: 1;
   background:
-    linear-gradient(0deg, rgba(15, 38, 30, 0.92) 0%, rgba(15, 38, 30, 0.45) 38%, rgba(15, 38, 30, 0.35) 100%),
-    linear-gradient(90deg, rgba(15, 38, 30, 0.75) 0%, rgba(15, 38, 30, 0.15) 62%);
+    linear-gradient(0deg, rgba(15, 38, 30, 0.72) 0%, rgba(15, 38, 30, 0.28) 42%, rgba(15, 38, 30, 0.14) 100%),
+    linear-gradient(90deg, rgba(15, 38, 30, 0.48) 0%, rgba(15, 38, 30, 0.06) 58%);
   pointer-events: none;
 }
 
 .birds-showcase__slide.is-fallback-img .birds-showcase__slide-scrim {
-  background: linear-gradient(0deg, rgba(15, 38, 30, 0.94) 0%, rgba(15, 38, 30, 0.72) 50%, rgba(15, 38, 30, 0.55) 100%);
+  background: linear-gradient(0deg, rgba(15, 38, 30, 0.8) 0%, rgba(15, 38, 30, 0.5) 50%, rgba(15, 38, 30, 0.38) 100%);
 }
 
 .birds-showcase__slide-caption {
@@ -617,6 +651,12 @@
   line-height: 1.12;
   padding-right: 1.75rem;
   color: var(--color-forest-deep, var(--showcase-deep));
+}
+
+.birds-showcase__detail-card--compact h3:focus,
+.birds-showcase__detail-card--compact h3:focus-visible {
+  outline: none !important;
+  box-shadow: none !important;
 }
 
 .birds-showcase__detail-card--compact .birds-showcase__detail-sci {

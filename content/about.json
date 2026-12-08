@@ -60,6 +60,11 @@
           "title": "Trip reports",
           "desc": "Honest notes from recent routes – species context, habitat and logistics, not hype.",
           "href": "about/trip-reports/index.html"
+        },
+        {
+          "title": "Photographers",
+          "desc": "Thanks to contributors who let us showcase their field images.",
+          "href": "about/photographers/index.html"
         }
       ]
     },
@@ -235,7 +240,6 @@
         "That work was practical, not ceremonial: waterbird counts, elephant and vulture transects, biodiversity and environmental impact assessment fieldwork, and stints as field assistant on university-led bird projects. He later led trekking teams and served in a guide-association leadership role – experience that shows up in how groups move through long field days.",
         "Today he designs specialist birding safaris for private guests and provides local guiding and ground support when overseas operators bring leaders to Tanzania. Historical organisations in the chronology are documented past work, not implied current endorsements."
       ],
-      "speciesRecordNote": "Owner-published biography reports observing more than 1,000 bird species through training and fieldwork. That is a career observation record – not a promise that every guest will see 1,000 species, nor a claim about Tanzanian endemics alone.",
       "safariValue": {
         "title": "What his experience brings to your safari",
         "themes": [

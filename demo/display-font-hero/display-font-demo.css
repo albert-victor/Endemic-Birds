@@ -1,0 +1,585 @@
+/* Type + hero layout preview – scoped to this page only */
+
+:root {
+  --font-display-demo: "Outfit", "Futura PT", system-ui, sans-serif;
+  --font-body: "Futura PT", system-ui, -apple-system, sans-serif;
+  --font-display: var(--font-display-demo);
+  --demo-accent: #e86a2c;
+  --demo-accent-deep: #d45a22;
+}
+
+/* Discreet link back to production home */
+.preview-return {
+  position: fixed;
+  z-index: 90;
+  left: var(--gutter);
+  bottom: 1rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.45rem 0.75rem;
+  border-radius: var(--radius-pill);
+  background: rgba(20, 18, 16, 0.72);
+  color: rgba(255, 255, 255, 0.92);
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.preview-return:hover {
+  background: rgba(20, 18, 16, 0.88);
+  color: #fff;
+}
+
+/* Display headings – body / details unchanged */
+.font-demo .hero-push-title,
+.font-demo .hero-push-title-line,
+.font-demo .page-hero-title,
+.font-demo .section-title,
+.font-demo .inspire-band-quote,
+.font-demo .preview-about-title,
+.font-demo .demo-compare-panel .sample-h1,
+.font-demo .demo-compare-panel .sample-h2 {
+  font-family: var(--font-display-demo) !important;
+  font-weight: 800 !important;
+  font-style: normal !important;
+  letter-spacing: -0.035em !important;
+}
+
+.font-demo .hero-push-lead,
+.font-demo .section-lead,
+.font-demo .page-hero-lead,
+.font-demo .eyebrow,
+.font-demo .demo-compare-panel .sample-lead,
+.font-demo .preview-inspire-cite {
+  font-family: var(--font-body);
+}
+
+.font-demo .hero-push-title,
+.font-demo .hero-push-title-line {
+  font-weight: 800 !important;
+}
+
+/* Nav alignment + style like reference (real links & FA from layout.js) */
+@media (min-width: 900px) {
+  .font-preview-ref-nav .site-header--rail .nav-rail {
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  }
+
+  .font-preview-ref-nav .site-header--rail .nav-panel {
+    justify-self: center;
+  }
+
+  .font-preview-ref-nav .site-header--rail .nav-rail-actions {
+    justify-self: end;
+  }
+
+  .font-preview-ref-nav .site-header--rail .nav-rail-link,
+  .font-preview-ref-nav .site-header--rail .nav-dropdown-trigger.nav-rail-link,
+  .font-preview-ref-nav .site-header--rail .nav-rail-links > li > a {
+    text-transform: uppercase !important;
+  }
+
+  /* Landing – light (kama mwanzo) */
+  body.has-reveal-nav.font-preview-ref-nav .site-header:not(.is-nav-reveal-visible) .nav-rail-link,
+  body.has-reveal-nav.font-preview-ref-nav .site-header:not(.is-nav-reveal-visible) .nav-dropdown-trigger.nav-rail-link {
+    font-family: var(--font-body) !important;
+    font-size: 0.7rem !important;
+    font-weight: 500 !important;
+    letter-spacing: 0.16em !important;
+    text-shadow: none !important;
+  }
+
+  .font-preview-ref-nav .site-header--rail .nav-dropdown-trigger .nav-chevron {
+    font-size: 0.55rem;
+    opacity: 0.85;
+  }
+}
+
+.font-preview-ref-nav .site-header.is-nav-on-dark .nav-rail-links .nav-link-animated::after,
+.font-preview-ref-nav .site-header.is-nav-on-dark .nav-rail-links > li.is-active > a.nav-link-animated::after {
+  background: var(--demo-accent);
+}
+
+body.has-reveal-nav.font-preview-ref-nav .site-header:not(.is-nav-reveal-visible) .nav-rail {
+  width: 100% !important;
+  margin: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+/* Hero landing – icons only, no circular / pill containers */
+body.has-reveal-nav.font-preview-ref-nav .site-header:not(.is-nav-reveal-visible) .nav-search {
+  width: auto !important;
+  height: auto !important;
+  min-width: 0;
+  padding: 0.35rem !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  color: #fff !important;
+}
+
+body.has-reveal-nav.font-preview-ref-nav .site-header:not(.is-nav-reveal-visible) .nav-search:hover {
+  background: transparent !important;
+  transform: scale(1.08);
+  opacity: 0.92;
+}
+
+body.has-reveal-nav.font-preview-ref-nav .site-header:not(.is-nav-reveal-visible) .nav-book--safari {
+  padding: 0.35rem 0.5rem !important;
+  background: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  filter: none !important;
+  color: #fff !important;
+}
+
+body.has-reveal-nav.font-preview-ref-nav .site-header:not(.is-nav-reveal-visible) .nav-book--safari .nav-book-icon,
+body.has-reveal-nav.font-preview-ref-nav .site-header:not(.is-nav-reveal-visible) .nav-book--safari .nav-book-label {
+  color: #fff !important;
+}
+
+body.has-reveal-nav.font-preview-ref-nav .site-header:not(.is-nav-reveal-visible) .nav-book--safari .nav-book-label {
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-size: 0.62rem;
+  font-weight: 600;
+}
+
+body.has-reveal-nav.font-preview-ref-nav .site-header:not(.is-nav-reveal-visible) .nav-book--safari:hover {
+  background: transparent !important;
+  border: none !important;
+  opacity: 0.9;
+}
+
+/* After scroll – wide glass pill (demo) */
+body.has-reveal-nav.font-preview-ref-nav .site-header.is-nav-reveal-visible {
+  padding-top: 0.55rem;
+  padding-inline: clamp(0.65rem, 1.8vw, 1.15rem);
+}
+
+body.has-reveal-nav.font-preview-ref-nav .site-header.is-nav-reveal-visible .nav-rail {
+  width: min(1360px, calc(100% - clamp(0.5rem, 1.5vw, 1rem))) !important;
+  max-width: none !important;
+  margin: 0 auto !important;
+  border-radius: 999px !important;
+  border: 1px solid rgba(255, 255, 255, 0.55) !important;
+  border-bottom: 1px solid rgba(58, 52, 46, 0.07) !important;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 253, 250, 0.58) 0%,
+    rgba(255, 252, 247, 0.72) 48%,
+    rgba(253, 250, 245, 0.65) 100%
+  ) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(1.35);
+  backdrop-filter: blur(22px) saturate(1.35);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.72) inset,
+    0 12px 40px rgba(42, 32, 22, 0.08),
+    0 2px 8px rgba(58, 52, 46, 0.04) !important;
+  min-height: 3.85rem;
+  padding-inline: clamp(1.35rem, 3.2vw, 2.85rem) !important;
+  gap: clamp(1rem, 2.5vw, 1.75rem) !important;
+}
+
+body.has-reveal-nav.font-preview-ref-nav .site-header.is-nav-reveal-visible.preview-nav-enter .nav-rail {
+  animation: preview-nav-rail-in 0.72s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes preview-nav-rail-in {
+  0% {
+    transform: translateY(calc(-100% - 0.5rem)) scale(0.96);
+    opacity: 0.2;
+    box-shadow: 0 0 0 transparent;
+  }
+  55% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+    box-shadow:
+      0 1px 0 rgba(255, 255, 255, 0.72) inset,
+      0 12px 40px rgba(42, 32, 22, 0.08),
+      0 2px 8px rgba(58, 52, 46, 0.04);
+  }
+}
+
+.font-preview-ref-nav .site-header.is-nav-reveal-visible .nav-rail-links {
+  gap: clamp(1.25rem, 2.8vw, 2.35rem) !important;
+}
+
+/* Scrolled – nzito kidogo (si 800) */
+.font-preview-ref-nav .site-header.is-nav-reveal-visible .nav-rail-link,
+.font-preview-ref-nav .site-header.is-nav-reveal-visible .nav-dropdown-trigger.nav-rail-link {
+  font-family: var(--font-display-demo) !important;
+  color: #2a2218 !important;
+  font-weight: 700 !important;
+  font-size: 0.72rem !important;
+  letter-spacing: 0.14em !important;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+.font-preview-ref-nav .site-header.is-nav-reveal-visible .nav-chevron {
+  opacity: 0.8;
+  stroke-width: 2;
+}
+
+.font-preview-ref-nav .site-header.is-nav-reveal-visible .nav-rail-links > li.is-active > a.nav-link-animated::after,
+.font-preview-ref-nav .site-header.is-nav-reveal-visible .nav-item.is-open .nav-rail-link::after {
+  background: linear-gradient(90deg, var(--demo-accent), rgba(232, 106, 44, 0.25)) !important;
+}
+
+.font-preview-ref-nav .site-header.is-nav-reveal-visible .nav-search {
+  background: rgba(255, 255, 255, 0.35) !important;
+  border: 1px solid rgba(58, 52, 46, 0.14) !important;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.5) inset !important;
+  color: var(--color-forest-deep) !important;
+  backdrop-filter: blur(8px);
+}
+
+.font-preview-ref-nav .site-header.is-nav-reveal-visible .nav-book--safari {
+  background: var(--color-forest) !important;
+  border: 1px solid var(--color-forest) !important;
+  border-radius: var(--radius-pill) !important;
+  color: #fff !important;
+}
+
+.font-preview-ref-nav .site-header.is-nav-reveal-visible .nav-book--safari:hover {
+  background: var(--color-forest-deep) !important;
+  border-color: var(--color-forest-deep) !important;
+  color: #fff !important;
+}
+
+/* Destinations hub + mega – cleaner popup */
+.font-preview-ref-nav .nav-item.nav-dest-hub .nav-dropdown--hub,
+.font-preview-ref-nav .nav-item.has-mega .nav-dropdown.nav-mega,
+.font-preview-ref-nav .nav-item.nav-about .nav-dropdown.nav-mega {
+  padding: 0.55rem !important;
+  border-radius: 1.1rem !important;
+  border: 1px solid rgba(58, 52, 46, 0.1) !important;
+  background: rgba(255, 253, 250, 0.98) !important;
+  box-shadow: 0 18px 48px rgba(42, 32, 22, 0.11) !important;
+  backdrop-filter: blur(20px) !important;
+  transform: translateY(8px) scale(0.985);
+  transition:
+    opacity 0.28s ease,
+    transform 0.48s cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0.28s,
+    box-shadow 0.35s ease !important;
+}
+
+.font-preview-ref-nav .nav-item.nav-dest-hub.is-open .nav-dropdown--hub,
+.font-preview-ref-nav .nav-item.nav-dest-hub.is-hover .nav-dropdown--hub,
+.font-preview-ref-nav .nav-item.nav-dest-hub:focus-within .nav-dropdown--hub,
+.font-preview-ref-nav .nav-item.has-mega.is-open .nav-dropdown.nav-mega,
+.font-preview-ref-nav .nav-item.has-mega.is-hover .nav-dropdown.nav-mega,
+.font-preview-ref-nav .nav-item.has-mega:focus-within .nav-dropdown.nav-mega {
+  transform: translateY(0) scale(1) !important;
+  box-shadow: 0 22px 56px rgba(42, 32, 22, 0.14) !important;
+}
+
+.font-preview-ref-nav .nav-item.nav-dest-hub .nav-dropdown--hub ul {
+  gap: 0.5rem !important;
+}
+
+.font-preview-ref-nav .nav-item.nav-dest-hub .nav-hub-link {
+  grid-template-columns: 4.75rem 1fr auto !important;
+  gap: 0.75rem !important;
+  padding: 0.65rem 0.75rem !important;
+  border-radius: 0.85rem !important;
+  border: 1px solid transparent;
+  background: transparent !important;
+}
+
+.font-preview-ref-nav .nav-item.nav-dest-hub .nav-hub-link:hover,
+.font-preview-ref-nav .nav-item.nav-dest-hub .nav-hub-link:focus-visible {
+  background: var(--color-forest-deep) !important;
+  border-color: var(--color-forest-deep) !important;
+}
+
+.font-preview-ref-nav .nav-item.nav-dest-hub .nav-hub-thumb,
+.font-preview-ref-nav .nav-item.nav-dest-hub .nav-hub-thumb--preview {
+  width: 4.75rem;
+  height: 5.5rem;
+  border-radius: 0.7rem;
+  overflow: hidden;
+  background: transparent !important;
+  box-shadow: none !important;
+  border: none !important;
+}
+
+.font-preview-ref-nav .nav-item.nav-dest-hub .nav-hub-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.02);
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.font-preview-ref-nav .nav-item.nav-dest-hub .nav-hub-link:hover img,
+.font-preview-ref-nav .nav-item.nav-dest-hub .nav-hub-link:focus-visible img {
+  transform: scale(1.06);
+}
+
+.font-preview-ref-nav .nav-item.nav-dest-hub .nav-hub-link-title {
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.font-preview-ref-nav .nav-item.nav-dest-hub .nav-hub-arrow {
+  font-size: 0.75rem;
+  opacity: 0.5;
+}
+
+.font-preview-ref-nav .nav-item.nav-dest-hub .nav-hub-arrow--fa {
+  display: grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border: none;
+  background: transparent !important;
+}
+
+.font-preview-ref-nav .nav-item.nav-dest-hub .nav-hub-link--birding:hover .nav-hub-arrow,
+.font-preview-ref-nav .nav-item.nav-dest-hub .nav-hub-link--wildlife:hover .nav-hub-arrow {
+  opacity: 1;
+}
+
+.font-preview-ref-nav .nav-item.has-mega .nav-mega-col ul a {
+  border-radius: 0.55rem !important;
+  font-weight: 500;
+}
+
+/* About mega – Leons + Tour calendar: forest (si orange), hover kidogo darker */
+.font-preview-ref-nav .nav-item .nav-dropdown .nav-about-secondary a.nav-about-link {
+  background: var(--color-forest-deep) !important;
+  border: 1px solid var(--color-forest-deep) !important;
+  border-radius: 0.65rem !important;
+  box-shadow: none !important;
+}
+
+.font-preview-ref-nav .nav-item .nav-dropdown .nav-about-secondary a.nav-about-link .nav-about-link-title {
+  color: #fff;
+  font-weight: 700;
+}
+
+.font-preview-ref-nav .nav-item .nav-dropdown .nav-about-secondary a.nav-about-link .nav-about-link-desc {
+  color: rgba(255, 255, 255, 0.88);
+  opacity: 1;
+}
+
+.font-preview-ref-nav .nav-item .nav-dropdown .nav-about-secondary a.nav-about-link:hover,
+.font-preview-ref-nav .nav-item .nav-dropdown .nav-about-secondary a.nav-about-link:focus-visible {
+  background: #1f1a15 !important;
+  border-color: #1f1a15 !important;
+  color: #fff !important;
+}
+
+.font-preview-ref-nav .nav-item .nav-dropdown .nav-about-secondary a.nav-about-link:hover .nav-about-link-title,
+.font-preview-ref-nav .nav-item .nav-dropdown .nav-about-secondary a.nav-about-link:hover .nav-about-link-desc,
+.font-preview-ref-nav .nav-item .nav-dropdown .nav-about-secondary a.nav-about-link:focus-visible .nav-about-link-title,
+.font-preview-ref-nav .nav-item .nav-dropdown .nav-about-secondary a.nav-about-link:focus-visible .nav-about-link-desc {
+  color: #fff !important;
+  opacity: 1;
+}
+
+/* Safari dock – lighter on preview landing (less “boxed” strip) */
+.font-demo .hero-safari-strip {
+  background: linear-gradient(180deg, rgba(253, 251, 247, 0.92) 0%, rgba(253, 251, 247, 0.75) 100%);
+  border-top: 1px solid rgba(58, 52, 46, 0.08);
+  box-shadow: none;
+}
+
+/* Hero – reference gradient, eyebrow, CTA */
+.font-demo .hero-push-grade {
+  background: linear-gradient(
+    105deg,
+    rgba(10, 14, 12, 0.78) 0%,
+    rgba(10, 14, 12, 0.42) 38%,
+    rgba(10, 14, 12, 0.08) 62%,
+    rgba(10, 14, 12, 0.35) 100%
+  ) !important;
+}
+
+.font-demo .hero-push-eyebrow {
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.font-demo .hero-push-eyebrow::before {
+  background: var(--demo-accent);
+  height: 2px;
+}
+
+.font-demo .hero-push .btn-rect--hero-outline,
+.font-demo .hero-push .btn-rect--hero-gold,
+.font-demo .hero-push .btn-rect--hero-solid,
+.font-demo .hero-push .btn-rect--hero-wildlife {
+  color: #fff;
+  border-color: transparent;
+  background: var(--demo-accent);
+  border-radius: 4px;
+  padding: 0.82rem 1.35rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-size: 0.62rem;
+}
+
+.font-demo .hero-push .btn-rect::before {
+  background: transparent !important;
+}
+
+.font-demo .hero-push .btn-rect:hover {
+  background: var(--demo-accent-deep) !important;
+  border-color: transparent !important;
+  color: #fff !important;
+}
+
+.font-demo .hero-push .btn-rect span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.font-demo .hero-push .btn-rect span::after {
+  content: "\f061";
+  font-family: "Font Awesome 6 Free";
+  font-weight: 900;
+  font-size: 0.82em;
+  margin-left: 0.1em;
+}
+
+/* Full-bleed landing blocks – no demo frames */
+.preview-landing-hero {
+  padding: 0;
+}
+
+.preview-landing-hero .hero--landing,
+.preview-landing-hero .page-hero {
+  min-height: clamp(26rem, 72vh, 40rem);
+}
+
+.preview-landing-hero .page-hero::before {
+  background-position: center 40%;
+}
+
+/* Type comparison – reads like a normal home section */
+.preview-type-compare {
+  background: var(--color-bg-muted);
+}
+
+.demo-compare-grid {
+  display: grid;
+  gap: 1rem;
+  margin-top: 0.5rem;
+}
+
+@media (min-width: 760px) {
+  .demo-compare-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 1.25rem;
+  }
+}
+
+.demo-compare-panel {
+  padding: 1.35rem 1.25rem 1.5rem;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-border);
+  background: var(--color-paper);
+}
+
+.demo-compare-panel h3 {
+  margin: 0 0 1rem;
+  font-family: var(--font-body);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-text-soft);
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.demo-compare-panel--after {
+  border-color: rgba(232, 106, 44, 0.45);
+  background: linear-gradient(180deg, #fff 0%, rgba(232, 106, 44, 0.1) 100%);
+}
+
+/* Orange accent buttons (preview – not live gold/forest defaults) */
+.font-demo .preview-btn-accent.btn-solid,
+.font-demo .page-hero .preview-btn-accent.btn-solid,
+.font-demo .hero-actions .preview-btn-accent.btn-solid {
+  background: var(--demo-accent) !important;
+  border-color: var(--demo-accent-deep) !important;
+  color: #fff !important;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-size: 0.72rem;
+}
+
+.font-demo .preview-btn-accent.btn-solid:hover,
+.font-demo .page-hero .preview-btn-accent.btn-solid:hover,
+.font-demo .hero-actions .preview-btn-accent.btn-solid:hover {
+  background: var(--demo-accent-deep) !important;
+  border-color: var(--demo-accent-deep) !important;
+  color: #fff !important;
+}
+
+.demo-compare-panel .sample-h1 {
+  margin: 0 0 0.75rem;
+  font-size: clamp(1.75rem, 3.6vw, 2.2rem);
+  line-height: 1.06;
+  color: var(--color-forest);
+}
+
+.demo-compare-panel .sample-h2 {
+  margin: 0 0 0.45rem;
+  font-size: 1.45rem;
+  line-height: 1.12;
+  color: var(--color-forest);
+}
+
+.demo-compare-panel .sample-h2--sm {
+  font-size: 1.2rem;
+  margin-bottom: 0.65rem;
+}
+
+.demo-compare-panel--before .sample-h1,
+.demo-compare-panel--before .sample-h2 {
+  font-family: "Playfair Display", Georgia, serif !important;
+  font-weight: 400 !important;
+  letter-spacing: -0.02em !important;
+}
+
+.demo-compare-panel .sample-lead {
+  margin: 0;
+  font-size: 0.94rem;
+  line-height: 1.55;
+  color: var(--color-text-soft);
+}
+
+.preview-about-title {
+  font-size: clamp(2rem, 4vw, 2.65rem);
+  color: var(--color-forest);
+  margin: 0 0 0.65rem;
+}
+
+.preview-inspire-quote {
+  margin: 0 auto;
+  max-width: 28rem;
+  text-align: center;
+  font-size: clamp(1.2rem, 2.5vw, 1.45rem);
+  color: var(--color-forest);
+  border: none;
+  padding: 0;
+}

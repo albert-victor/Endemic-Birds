@@ -5,6 +5,7 @@ import fs from "fs";
 import path from "path";
 import { fileURLToPath } from "url";
 import { execSync } from "child_process";
+import sharp from "sharp";
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const srcRoot = path.join(root, "assets", "images", "main images");
@@ -14,7 +15,8 @@ const MAP = {
   "assets/images/home/hero/slide-birding-1.jpg": "slideshowed.JPG",
   "assets/images/home/hero/slide-birding-2.jpg": "slideshowed2.jpg",
   "assets/images/home/hero/slide-birding-3.jpg": "slideshow2.JPG",
-  "assets/images/home/hero/slide-wildlife-1.jpg": "_MG_5429.JPG",
+  "assets/images/home/hero/slide-wildlife-1.jpg": "impala(baby).JPG",
+  "assets/images/home/hero/slide-wildlife-hero.jpg": "impala(baby).JPG",
   "assets/images/home/diamond/upper-section-diamond.jpg": "upper-section-diamond.JPG",
   "assets/images/home/diamond/moments-01.jpg": "moments-01.JPG",
   "assets/images/home/diamond/moments-side.jpg": "moments3.jpg",
@@ -44,9 +46,19 @@ function hasMagick() {
   }
 }
 
-function resize(src, dest, maxW) {
-  const magick = hasMagick();
+async function resize(src, dest, maxW) {
   fs.mkdirSync(path.dirname(dest), { recursive: true });
+  try {
+    await sharp(src)
+      .rotate()
+      .resize({ width: maxW, withoutEnlargement: true })
+      .jpeg({ quality: 82, mozjpeg: true })
+      .toFile(dest);
+    return;
+  } catch {
+    /* fall through */
+  }
+  const magick = hasMagick();
   if (magick) {
     const cmd = `magick "${src}" -auto-orient -resize ${maxW}x${Math.round(maxW * 0.7)}\\> -strip -quality 82 "${dest}"`;
     try {
@@ -68,8 +80,10 @@ for (const [rel, file] of Object.entries(MAP)) {
     continue;
   }
   const maxW = rel.includes("/hero/") ? 1920 : rel.includes("/gallery/") ? 960 : 1200;
-  resize(src, dest, maxW);
-  report.push({ rel, bytes: fs.statSync(dest).size, source: file });
+  const beforeBytes = fs.statSync(src).size;
+  await resize(src, dest, maxW);
+  const afterBytes = fs.statSync(dest).size;
+  report.push({ rel, bytes: afterBytes, beforeBytes, source: file });
 }
 
 const manifest = {

@@ -225,8 +225,76 @@
     </article>`;
   }
 
+  function renderPhotographers(page, contributors) {
+    const introParas = (page.intro || [])
+      .filter((p) => p && p !== page.lead)
+      .map((p) => `<p class="about-sub-intro">${escapeHtml(p)}</p>`)
+      .join("");
+    const signOff = page.signOff;
+    const signOffBlock =
+      signOff?.quote || signOff?.name
+        ? `<footer class="photographers-signoff">
+            ${signOff.quote ? `<p class="photographers-signoff__quote">${escapeHtml(signOff.quote)}</p>` : ""}
+            ${signOff.name ? `<p class="photographers-signoff__name">${escapeHtml(signOff.name)}</p>` : ""}
+            ${signOff.role ? `<p class="photographers-signoff__role">${escapeHtml(signOff.role)}</p>` : ""}
+          </footer>`
+        : "";
+
+    const list = (contributors || [])
+      .map((c, idx) => {
+        const web = c.website
+          ? `<a class="photographers-card__link" href="${escapeHtml(c.website)}" rel="noopener noreferrer">Visit portfolio</a>`
+          : "";
+        const media = c.image
+          ? `<div class="photographers-card__media"><img src="${asset(c.image)}" alt="" width="120" height="120" loading="lazy" decoding="async" /></div>`
+          : "";
+        return `<article class="photographers-card photographers-card--name">
+          <span class="photographers-card__num" aria-hidden="true">${idx + 1}</span>
+          ${media}
+          <div>
+            <h2 class="photographers-card__name">${escapeHtml(c.name)}</h2>
+            ${c.bio ? `<p class="photographers-card__bio">${escapeHtml(c.bio)}</p>` : ""}
+            ${web}
+          </div>
+        </article>`;
+      })
+      .join("");
+    const empty = `<p class="about-sub-note" role="status">Photographer credits will appear here once imported from assets/pages.</p>`;
+  return `<header class="about-sub-head">
+        <p class="eyebrow">${escapeHtml(page.eyebrow)}</p>
+        <h1 class="about-sub-title">${escapeHtml(page.title)}</h1>
+        ${page.lead ? `<p class="about-sub-lead">${escapeHtml(page.lead)}</p>` : ""}
+        ${introParas}
+        ${signOffBlock}
+      </header>
+      <h2 class="about-section-heading" id="photographers-list-heading">Our photographers</h2>
+      <div class="photographers-grid" aria-labelledby="photographers-list-heading">${list || empty}</div>
+      ${renderRelated(page.related)}
+      <p class="about-sub-actions">
+        <a class="btn btn-solid" href="${asset("about/gallery/index.html")}">Field gallery</a>
+        <a class="text-link" href="${asset("about/index.html")}">← About overview</a>
+      </p>`;
+  }
+
   const mount = document.querySelector("[data-about-sub-mount]");
   if (!mount) return;
+
+  if (slug === "photographers") {
+    mount.closest(".about-sub-container")?.classList.add("about-sub-container--wide");
+    fetch(asset("content/photographers.json"))
+      .then((r) => r.json())
+      .then((data) => {
+        const page = data.page || {};
+        if (page.seo?.title) document.title = page.seo.title;
+        const meta = document.querySelector('meta[name="description"]');
+        if (meta && page.seo?.description) meta.setAttribute("content", page.seo.description);
+        mount.innerHTML = renderPhotographers(page, data.contributors);
+        mount.removeAttribute("aria-busy");
+        document.dispatchEvent(new CustomEvent("site:content-rendered"));
+      })
+      .catch(console.error);
+    return;
+  }
 
   const credibilitySlugs = ["trip-reports", "tour-training", "partners"];
   if (credibilitySlugs.includes(slug) && window.AboutCredibility) {
@@ -279,20 +347,26 @@
               .map((sec) => {
                 const cells = (sec.images || [])
                   .map(
-                    (img, idx) => `<figure class="about-gallery__cell${idx === 0 ? " about-gallery__cell--lead" : ""}" role="listitem">
-                  <div class="about-gallery__cell-media">
-                    <img src="${assetEncoded(img.src)}" alt="${escapeHtml(img.alt || "Tanzania birding and safari photography")}" loading="lazy" decoding="async" />
-                  </div>
-                </figure>`
+                    (img, idx) => {
+                  const alt = escapeHtml(img.alt || "Tanzania birding and safari photography");
+                  const jpeg = assetEncoded(img.src);
+                  const lead = idx === 0 ? " about-gallery__cell--lead" : "";
+                  const media = img.srcWebp
+                    ? `<picture><source srcset="${assetEncoded(img.srcWebp)}" type="image/webp" /><img src="${jpeg}" alt="${alt}" loading="lazy" decoding="async" width="960" height="720" /></picture>`
+                    : `<img src="${jpeg}" alt="${alt}" loading="lazy" decoding="async" width="960" height="720" />`;
+                  return `<figure class="about-gallery__cell${lead}" role="listitem">
+                  <div class="about-gallery__cell-media">${media}</div>
+                </figure>`;
+                }
                   )
                   .join("");
                 if (!cells) return "";
-                return `<section class="about-gallery-section reveal-fade-up" data-reveal aria-labelledby="gallery-sec-${escapeHtml(sec.id)}">
+                return `<section class="about-gallery-section" aria-labelledby="gallery-sec-${escapeHtml(sec.id)}">
                 <header class="about-gallery-section__head">
-                  <p class="eyebrow">${escapeHtml(sec.eyebrow || "")}</p>
-                  <h2 class="about-section-heading" id="gallery-sec-${escapeHtml(sec.id)}">${escapeHtml(sec.title || "")}</h2>
+                  <p class="about-gallery-section__eyebrow">${escapeHtml(sec.eyebrow || "")}</p>
+                  <h2 class="about-gallery-section__title" id="gallery-sec-${escapeHtml(sec.id)}">${escapeHtml(sec.title || "")}</h2>
                 </header>
-                <div class="about-gallery__grid about-gallery__grid--section" role="list">${cells}</div>
+                <div class="about-gallery__grid about-gallery__grid--section reveal-stagger" data-reveal-stagger data-reveal-stagger-cap="6" role="list">${cells}</div>
               </section>`;
               })
               .join("");
@@ -302,8 +376,8 @@
           <p class="about-sub-lead">${escapeHtml(pageMeta.lead || page.lead)}</p>
         </header>
         <div class="about-gallery-full">${sectionsHtml || `<p class="about-sub-note">Gallery archive is being prepared.</p>`}</div>
-        ${renderRelated(page.related)}
-        <p class="about-sub-actions">
+        <div class="reveal-fade-up" data-reveal>${renderRelated(page.related)}</div>
+        <p class="about-sub-actions reveal-fade-up" data-reveal>
           <a class="btn btn-solid" href="${asset("plan-your-trip/index.html")}">Enquire</a>
           <a class="text-link" href="${asset("about/index.html")}">← About overview</a>
         </p>`;

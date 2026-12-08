@@ -16,18 +16,17 @@
     }
     if (reduceMotion) {
       afterUpdate?.();
-      panel.classList.remove("is-hero-copy-out", "is-hero-copy-anim");
-      panel.classList.add("is-hero-copy-anim");
+      panel.classList.remove("is-hero-copy-out", "is-hero-copy-in");
       return;
     }
-    panel.classList.remove("is-hero-copy-anim");
+    panel.classList.remove("is-hero-copy-in");
     panel.classList.add("is-hero-copy-out");
     window.setTimeout(() => {
       afterUpdate?.();
       panel.classList.remove("is-hero-copy-out");
       void panel.offsetWidth;
-      panel.classList.add("is-hero-copy-anim");
-    }, 220);
+      panel.classList.add("is-hero-copy-in");
+    }, 520);
   }
 
   function updateHeroCopy(index) {
@@ -76,6 +75,7 @@
         }
       }
       if (lead) lead.textContent = s.lead || "";
+      if (eyebrow && s.eyebrow) eyebrow.textContent = s.eyebrow;
       if (cta && s.ctaHref) {
         const prefix = window.__ASSET_PREFIX__ || "";
         cta.href = s.ctaHref.startsWith("http") ? s.ctaHref : prefix + s.ctaHref.replace(/^\//, "");

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Specs hero slideshow – demo | Endemic Birds</title>
+    <meta name="robots" content="noindex,nofollow" />
+    <meta
+      name="description"
+      content="Preview specs/ hero images – sharp fullscreen slideshow, typography motion, no image overlay."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../../preview-luxury/fonts.css" />
+    <link rel="stylesheet" href="../../preview-luxury/fonts/futura-pt.css" />
+    <link rel="stylesheet" href="../../assets/css/typography-site.css" />
+    <link rel="stylesheet" href="../../assets/css/styles.css" />
+    <link rel="stylesheet" href="../../assets/css/site-enhancements.css" />
+    <link rel="stylesheet" href="../../assets/css/clean-depth.css" />
+    <link rel="stylesheet" href="../../assets/css/home-v2.css" />
+    <link rel="stylesheet" href="../../assets/css/brand-display-v3.css" />
+    <link rel="stylesheet" href="specs-hero-demo.css" />
+    <script>
+      window.__ASSET_PREFIX__ = "../../";
+    </script>
+  </head>
+  <body class="specs-hero-demo has-hero-nav">
+    <p class="specs-demo-banner" role="status">
+      <strong>Demo only</strong> – slideshow slides 1–4 + <code>slide-1.jpg</code> (slide 5, 7, 8 zimeondolewa). Hakuna overlay
+      kwenye picha; typography ina animate kama home. Linganisha na <a href="../../index.html">home live</a>.
+      URL: <a href="/demo/specs-hero/"><strong>/demo/specs-hero/</strong></a>
+    </p>
+
+    <main id="main">
+      <section class="hero-push" id="top" aria-label="Specs hero preview" data-hero-push>
+        <div class="specs-hero-meta" aria-live="polite" data-specs-meta>
+          <span data-specs-file>…</span>
+          <span data-specs-dims></span>
+        </div>
+
+        <div class="hero-push-media" aria-hidden="true" data-hero-push-media></div>
+        <div class="hero-push-grade" aria-hidden="true" hidden></div>
+        <button type="button" class="hero-push-arrow hero-push-arrow--prev" data-hero-prev aria-label="Previous slide">
+          <span aria-hidden="true">‹</span>
+        </button>
+        <button type="button" class="hero-push-arrow hero-push-arrow--next" data-hero-next aria-label="Next slide">
+          <span aria-hidden="true">›</span>
+        </button>
+        <div class="hero-push-ui">
+          <div class="hero-push-bars" data-hero-push-dots aria-label="Hero slideshow"></div>
+          <p class="hero-push-counter" data-hero-counter aria-live="polite"></p>
+        </div>
+        <div class="hero-push-inner" data-hero-copy>
+          <div class="hero-push-copy" data-hero-copy-panel>
+            <p class="hero-push-eyebrow" data-hero-eyebrow>Tanzania</p>
+            <h1 class="hero-push-title hero-push-title--stack" data-hero-title>
+              <span class="hero-push-title-line">Let's Go Birding,</span>
+              <span class="hero-push-title-line hero-push-title-line--last">Tanzania</span>
+            </h1>
+            <p class="hero-push-lead" data-hero-lead>
+              Specialist-led birding and wildlife safaris from Iringa – preview hero photos from specs/ at full quality.
+            </p>
+            <a class="btn-rect btn-rect--hero-outline" data-hero-cta href="../../birding/index.html"
+              ><span data-hero-cta-text>Explore birding safaris</span></a
+            >
+          </div>
+        </div>
+      </section>
+
+      <section class="specs-review" aria-labelledby="specs-review-heading">
+        <h2 id="specs-review-heading">Remaining specs picks</h2>
+        <p class="specs-review-lead">
+          Slides tano zilizobaki. Bofya thumbnail kuruka slideshow; crop katika <code>slides.json</code> (`objectPosition`).
+        </p>
+        <div class="specs-review-grid" data-specs-review-grid></div>
+      </section>
+    </main>
+
+    <script src="../../assets/js/hero-push.js" defer></script>
+    <script src="specs-hero-demo.js" defer></script>
+  </body>
+</html>

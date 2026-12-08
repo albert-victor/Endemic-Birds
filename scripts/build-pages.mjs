@@ -44,8 +44,15 @@ function detailShell({ title, description, bodyAttrs, mainExtra = "", depth = 2 
     <link rel="stylesheet" href="${assetPrefix}assets/css/styles.css" />
     <link rel="stylesheet" href="${assetPrefix}assets/css/package-detail.css" />
     <link rel="stylesheet" href="${assetPrefix}assets/css/species-birds.css" />
+    <link rel="stylesheet" href="${assetPrefix}assets/css/site-loader-dots.css" />
   </head>
   <body class="has-grain" ${bodyAttrs}>
+    <script src="${assetPrefix}assets/js/site-loader-boot.js"></script>
+    <div class="site-loader" data-site-loader data-loader-scope="auto" aria-hidden="true">
+      <div class="site-loader-inner"></div>
+    </div>
+    <script src="${assetPrefix}assets/js/loader-dots.js"></script>
+    <script src="${assetPrefix}assets/js/site-loader.js"></script>
     <a class="skip-link" href="#main">Skip to main content</a>
     <div id="site-header"></div>
     <main id="main">${mainExtra}</main>
@@ -191,6 +198,7 @@ const sitemapUrls = [
   "/about/trip-reports/index.html",
   "/about/tour-training/index.html",
   "/about/partners/index.html",
+  "/about/photographers/index.html",
   "/about/policies/index.html",
   "/about/tour-calendar/index.html",
   "/plan-your-trip/index.html",

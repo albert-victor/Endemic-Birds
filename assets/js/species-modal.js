@@ -3,6 +3,7 @@
   let resolveLookup = null;
   let dialogEl = null;
   let lastFocus = null;
+  let galleryKeyHandler = null;
 
   const prefix = window.__ASSET_PREFIX__ || "/";
   const asset = (p) => prefix + String(p).replace(/^\//, "");
@@ -77,14 +78,101 @@
     return { ...merged, _minimal: !meta.inSpecialCatalog };
   }
 
-  function speciesPhotoBlock(sp) {
+  function speciesDisplaySrc(im, prefer = "large") {
+    if (prefer === "card" && im.srcCard) return im.srcCard;
+    if (im.srcLarge) return im.srcLarge;
+    return im.src;
+  }
+
+  function speciesGalleryImages(sp) {
     const images = (sp.images || []).filter((im) => im.imageRole !== "habitat");
+    if (!images.length) return [];
+    const primary = images.findIndex((im) => im.primary);
+    if (primary > 0) {
+      const ordered = [...images];
+      const [first] = ordered.splice(primary, 1);
+      ordered.unshift(first);
+      return ordered;
+    }
+    return images;
+  }
+
+  function speciesGalleryBlock(sp) {
+    const images = speciesGalleryImages(sp);
     if (!images.length) return "";
-    const hero = images.find((im) => im.primary) || images[0];
-    return `<figure class="species-modal__hero">
-      <img src="${asset(hero.src)}" alt="${escapeHtml(hero.alt || sp.commonName)}" loading="lazy" decoding="async" />
-      ${hero.credit ? `<figcaption>${escapeHtml(hero.credit)}</figcaption>` : ""}
+    const hero = images[0];
+    const multi = images.length > 1;
+    const dots = multi
+      ? images
+          .map(
+            (im, i) =>
+              `<button type="button" class="species-gallery__dot${i === 0 ? " is-active" : ""}" data-gallery-dot="${i}" role="tab" aria-selected="${i === 0 ? "true" : "false"}" aria-label="Photo ${i + 1} of ${images.length}"></button>`
+          )
+          .join("")
+      : "";
+    return `<figure class="species-modal__gallery species-gallery" data-species-gallery data-slide-count="${images.length}">
+      <div class="species-gallery__stage">
+        <img data-gallery-img src="${asset(speciesDisplaySrc(hero))}" alt="${escapeHtml(hero.alt || sp.commonName)}" loading="eager" decoding="async" />
+      </div>
+      ${
+        multi
+          ? `<div class="species-gallery__controls">
+        <button type="button" class="species-gallery__nav" data-gallery-prev aria-label="Previous photo">‹</button>
+        <span class="species-gallery__counter" data-gallery-counter>1 / ${images.length}</span>
+        <button type="button" class="species-gallery__nav" data-gallery-next aria-label="Next photo">›</button>
+      </div>
+      <div class="species-gallery__dots" role="tablist" aria-label="Photo slideshow">${dots}</div>`
+          : ""
+      }
+      <figcaption class="species-gallery__credit" data-gallery-credit>${hero.credit ? escapeHtml(hero.credit) : ""}</figcaption>
     </figure>`;
+  }
+
+  function wireSpeciesGallery(host, sp) {
+    const images = speciesGalleryImages(sp);
+    const root = host.querySelector("[data-species-gallery]");
+    if (!root || !images.length) return;
+
+    const img = root.querySelector("[data-gallery-img]");
+    const creditEl = root.querySelector("[data-gallery-credit]");
+    let idx = 0;
+
+    function show(i) {
+      idx = (i + images.length) % images.length;
+      const im = images[idx];
+      if (img) {
+        img.src = asset(speciesDisplaySrc(im));
+        img.alt = im.alt || sp.commonName;
+      }
+      if (creditEl) creditEl.textContent = im.credit || "";
+      const counter = root.querySelector("[data-gallery-counter]");
+      if (counter) counter.textContent = `${idx + 1} / ${images.length}`;
+      root.querySelectorAll("[data-gallery-dot]").forEach((btn, j) => {
+        btn.classList.toggle("is-active", j === idx);
+        btn.setAttribute("aria-selected", j === idx ? "true" : "false");
+      });
+    }
+
+    if (images.length <= 1) return;
+
+    root.querySelector("[data-gallery-prev]")?.addEventListener("click", () => show(idx - 1));
+    root.querySelector("[data-gallery-next]")?.addEventListener("click", () => show(idx + 1));
+    root.querySelectorAll("[data-gallery-dot]").forEach((btn) => {
+      btn.addEventListener("click", () => show(Number(btn.dataset.galleryDot)));
+    });
+
+    if (galleryKeyHandler) document.removeEventListener("keydown", galleryKeyHandler);
+    galleryKeyHandler = (e) => {
+      if (!dialogEl?.open) return;
+      if (e.key === "ArrowLeft") {
+        e.preventDefault();
+        show(idx - 1);
+      } else if (e.key === "ArrowRight") {
+        e.preventDefault();
+        show(idx + 1);
+      }
+    };
+    document.addEventListener("keydown", galleryKeyHandler);
   }
 
   function ensureDialog() {
@@ -99,6 +187,10 @@
       if (e.target === dialogEl) closeSpeciesModal();
     });
     dialogEl.addEventListener("close", () => {
+      if (galleryKeyHandler) {
+        document.removeEventListener("keydown", galleryKeyHandler);
+        galleryKeyHandler = null;
+      }
       if (lastFocus && typeof lastFocus.focus === "function") lastFocus.focus();
       const url = new URL(location.href);
       url.searchParams.delete("species");
@@ -161,11 +253,11 @@
       <article class="species-modal__card">
         <header class="species-modal__head">
           <p class="species-modal__category">${escapeHtml(categoryLabel(sp.category, labels))}</p>
-          <h2 id="species-modal-title" tabindex="-1">${escapeHtml(sp.commonName)}</h2>
+          <h2 id="species-modal-title">${escapeHtml(sp.commonName)}</h2>
           ${sp.scientificName ? `<p class="species-modal__sci"><em>${escapeHtml(sp.scientificName)}</em></p>` : ""}
           <button type="button" class="species-modal__close" data-species-close aria-label="Close">×</button>
         </header>
-        ${speciesPhotoBlock(sp)}
+        ${speciesGalleryBlock(sp)}
         ${sp.whyItMatters ? `<p class="species-modal__lead">${escapeHtml(sp.whyItMatters)}</p>` : ""}
         <dl class="species-modal__facts">${facts}</dl>
         ${linksBlock}
@@ -174,13 +266,14 @@
         </footer>
       </article>`;
 
-    host.querySelector("[data-species-close]")?.addEventListener("click", closeSpeciesModal);
+    const closeBtn = host.querySelector("[data-species-close]");
+    closeBtn?.addEventListener("click", closeSpeciesModal);
+    wireSpeciesGallery(host, sp);
 
     lastFocus = document.activeElement;
     if (dlg.showModal) dlg.showModal();
     else dlg.setAttribute("open", "");
-    const title = dlg.querySelector("#species-modal-title");
-    title?.focus();
+    closeBtn?.focus();
 
     const url = new URL(location.href);
     url.searchParams.set("species", slug);
@@ -211,6 +304,10 @@
       (data.species || []).map((s) => [s.slug, mergeMedia({ ...s, _labels: data.categoryLabels }, mediaBySlug)])
     );
 
+    const indexBySlug =
+      indexData?.lookup?.bySlug ||
+      Object.fromEntries((indexData?.species || []).map((s) => [s.slug, s]));
+
     if (indexData?.species) {
       resolveLookup = indexData.lookup || null;
       for (const meta of indexData.species) {
@@ -227,6 +324,31 @@
           registry[meta.slug] = minimalFromIndex(meta, mediaBySlug);
         }
       }
+    }
+
+    for (const [slug, pack] of Object.entries(mediaBySlug)) {
+      if (registry[slug] || !pack?.images?.length) continue;
+      const meta = indexBySlug[slug];
+      if (meta) {
+        registry[slug] = minimalFromIndex(meta, mediaBySlug);
+        continue;
+      }
+      registry[slug] = mergeMedia(
+        {
+          slug,
+          commonName: titleFromSlug(slug),
+          scientificName: "",
+          category: "range-restricted",
+          overview:
+            "Photographed on our Tanzania birding routes – ask us about timing and sites for this species on your itinerary.",
+          whyItMatters: "",
+          destinationSlugs: [],
+          packageSlugs: [],
+          images: [],
+          _minimal: true,
+        },
+        mediaBySlug
+      );
     }
 
     speciesIndex = registry;

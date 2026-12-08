@@ -9,7 +9,6 @@
     return prefix + raw.split("/").map(encodeURIComponent).join("/");
   };
   const PAGE_SIZE = 48;
-  const SPECIALTY_LABEL = "Specialty";
 
   const EASTERN_ARC_SLUGS = new Set([
     "amani-nature-reserve",
@@ -25,7 +24,6 @@
   ]);
 
   let species = [];
-  let checklistsBySite = {};
   let destNameBySlug = new Map();
   let page = 1;
   let searchQuery = "";
@@ -45,38 +43,33 @@
       .replace(/\b\w/g, (c) => c.toUpperCase());
   }
 
-  function initials(name) {
-    return String(name || "?")
-      .split(/\s+/)
-      .slice(0, 2)
-      .map((w) => w[0])
-      .join("")
-      .toUpperCase();
+  const SPECIALTY_LABEL = "Specialty";
+
+  function galleryImagesForPack(pack) {
+    return (pack?.images || []).filter((im) => im.imageRole !== "habitat");
   }
 
-  function isSpecialtyGlobally(meta) {
-    return (meta.sourceLabels || []).includes(SPECIALTY_LABEL);
-  }
-
-  function speciesKey(meta) {
-    const sci = (meta.scientificName || "").trim().toLowerCase();
-    if (sci) return `sci:${sci}`;
-    return `com:${(meta.commonName || "").trim().toLowerCase()}`;
-  }
-
-  function isSpecialtyAtDestination(meta, destSlug) {
-    if (!destSlug) return true;
-    const rows = checklistsBySite[destSlug]?.species;
-    if (!rows?.length) return false;
-    const key = speciesKey(meta);
-    return rows.some((row) => {
-      if (row.sourceLabel !== SPECIALTY_LABEL) return false;
-      const rowKey = speciesKey({
-        commonName: row.commonName,
-        scientificName: row.scientificName,
+  function buildGallerySpecies(mediaBySlug, indexBySlug) {
+    return Object.entries(mediaBySlug || {})
+      .map(([slug, pack]) => {
+        const images = galleryImagesForPack(pack);
+        if (!images.length) return null;
+        const meta = indexBySlug[slug] || {};
+        const isSpecialty = (meta.sourceLabels || []).includes(SPECIALTY_LABEL);
+        return {
+          slug,
+          commonName: meta.commonName || titleFromSlug(slug),
+          scientificName: meta.scientificName || "",
+          destinationSlugs: meta.destinationSlugs || [],
+          isSpecialty,
+          _galleryImages: images,
+        };
+      })
+      .filter(Boolean)
+      .sort((a, b) => {
+        if (a.isSpecialty !== b.isSpecialty) return a.isSpecialty ? -1 : 1;
+        return a.commonName.localeCompare(b.commonName, undefined, { sensitivity: "base" });
       });
-      return rowKey === key;
-    });
   }
 
   function normalizeSearch(str) {
@@ -93,66 +86,91 @@
     return toks.every((t) => hay.includes(t));
   }
 
+  function matchesDestination(meta, destSlug) {
+    if (!destSlug) return true;
+    return (meta.destinationSlugs || []).includes(destSlug);
+  }
+
+  function speciesImages(meta) {
+    if (meta._galleryImages?.length) return meta._galleryImages;
+    const pack = window.__BIRD_SPECIES_MEDIA__?.[meta.slug];
+    return galleryImagesForPack(pack);
+  }
+
   function speciesPhoto(meta) {
-    const sp = window.EndemicSpecies?.get?.(meta.slug);
-    const images = (sp?.images || []).filter((im) => im.imageRole !== "habitat");
+    const images = speciesImages(meta);
     return images.find((im) => im.primary) || images[0] || null;
+  }
+
+  function displaySrc(im, prefer = "card") {
+    if (!im) return "";
+    if (prefer === "card" && im.srcCard) return im.srcCard;
+    if (im.srcLarge) return im.srcLarge;
+    return im.src;
   }
 
   function filteredList() {
     return species
-      .filter((s) => matchesSearch(s, searchQuery) && isSpecialtyAtDestination(s, activeDest))
+      .filter((s) => matchesSearch(s, searchQuery) && matchesDestination(s, activeDest))
       .sort((a, b) => a.commonName.localeCompare(b.commonName, undefined, { sensitivity: "base" }));
   }
 
-  /** Same stagger grid shell as EndemicUI birding destination catalog (`ui-cards.js`). */
   function renderSpeciesStaggerGrid(items) {
     if (!items.length) return "";
-    return `<div class="alt-card-grid alt-card-grid--dest-spot reveal-stagger" data-reveal-stagger>${items
+    return `<div class="alt-card-grid alt-card-grid--dest-spot reveal-stagger" data-reveal-stagger data-reveal-stagger-cap="6">${items
       .map((meta, i) => renderCard(meta, i))
       .join("")}</div>`;
   }
 
   function renderCard(meta, revealIndex) {
     const photo = speciesPhoto(meta);
-    const n = meta.destinationSlugs?.length || 0;
-    const metaLine = n ? `Recorded at ${n} birding site${n === 1 ? "" : "s"}` : "";
+    if (!photo) return "";
     const revealStyle = typeof revealIndex === "number" ? ` style="--reveal-i:${revealIndex}"` : "";
 
-    const media = photo
-      ? `<img src="${assetEncoded(photo.src)}" alt="${escapeHtml(photo.alt || meta.commonName)}" loading="lazy" decoding="async" width="400" height="300" />`
-      : `<span class="special-bird-card__placeholder" aria-hidden="true"><span class="special-bird-card__initials">${escapeHtml(initials(meta.commonName))}</span><span class="special-bird-card__placeholder-label">Image on the way</span></span>`;
-
+    const cardSrc = displaySrc(photo, "card");
     return `<article class="special-bird-card special-bird-card--catalog"${revealStyle}>
-      <button type="button" class="special-bird-card__media special-bird-card__media--btn${photo ? "" : " is-empty"}" data-species-open="${escapeHtml(meta.slug)}">
-        ${media}
+      <button type="button" class="special-bird-card__media special-bird-card__media--btn" data-species-open="${escapeHtml(meta.slug)}">
+        <img src="${assetEncoded(cardSrc)}" alt="${escapeHtml(photo.alt || meta.commonName)}" loading="lazy" decoding="async" width="400" height="300" />
       </button>
       <div class="special-bird-card__caption">
         <h2 class="special-bird-card__title">${escapeHtml(meta.commonName)}</h2>
         ${
           meta.scientificName
             ? `<p class="special-bird-card__sci"><em>${escapeHtml(meta.scientificName)}</em></p>`
-            : `<p class="special-bird-card__sci special-bird-card__sci--missing">Scientific name on checklist review</p>`
+            : ""
         }
-        ${metaLine ? `<p class="special-bird-card__meta">${escapeHtml(metaLine)}</p>` : ""}
+        <button type="button" class="btn btn-solid btn-sm special-bird-card__more" data-species-open="${escapeHtml(meta.slug)}">View more</button>
       </div>
     </article>`;
   }
 
-  function bindOpens(scope) {
-    scope.querySelectorAll("[data-species-open]").forEach((el) => {
-      el.addEventListener("click", () => {
-        const slug = el.getAttribute("data-species-open");
-        const open = () => window.EndemicSpecies?.open?.(slug);
-        if (window.EndemicSpecies?.get?.(slug)) open();
-        else window.EndemicSpecies?.load?.().then(open);
-      });
+  function openSpeciesDetail(slug) {
+    if (!slug) return;
+    const run = () => window.EndemicSpecies?.open?.(slug);
+    if (window.EndemicSpecies?.get?.(slug)) {
+      run();
+      return;
+    }
+    const done = window.EndemicSpecies?.load?.();
+    if (done?.then) done.then(run);
+    else run();
+  }
+
+  function bindSpeciesOpenDelegation() {
+    if (root.dataset.speciesOpenBound === "1") return;
+    root.dataset.speciesOpenBound = "1";
+    root.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-species-open]");
+      if (!btn || !root.contains(btn)) return;
+      e.preventDefault();
+      openSpeciesDetail(btn.getAttribute("data-species-open"));
     });
   }
 
   function afterCatalogRender(scope) {
     window.EndemicUI?.initCardMedia?.(scope || root);
     document.dispatchEvent(new CustomEvent("site:content-rendered"));
+    window.initPageMotion?.();
   }
 
   function scrollToCatalog() {
@@ -164,7 +182,7 @@
 
   function renderPagination(totalPages, totalFiltered) {
     if (totalPages <= 1) {
-      return `<div class="catalog-pagination catalog-pagination--compact"><span class="catalog-pagination__status">${totalFiltered} specialty species in this list</span></div>`;
+      return `<div class="catalog-pagination catalog-pagination--compact"><span class="catalog-pagination__status">${totalFiltered} species in this gallery</span></div>`;
     }
 
     const prevDisabled = page <= 1;
@@ -181,7 +199,7 @@
       );
     }
 
-    return `<nav class="catalog-pagination" aria-label="Catalogue pages">
+    return `<nav class="catalog-pagination" aria-label="Gallery pages">
       <button type="button" class="catalog-pagination__nav" data-page-prev ${prevDisabled ? "disabled" : ""}>Previous</button>
       <div class="catalog-pagination__pages">${pageButtons.join("")}</div>
       <span class="catalog-pagination__status">Page ${page} of ${totalPages}</span>
@@ -240,7 +258,10 @@
       gridHost.innerHTML = renderSpeciesStaggerGrid(pageItems);
       gridHost.className = "";
       const stagger = gridHost.querySelector("[data-reveal-stagger]");
-      if (stagger) bindOpens(stagger);
+      if (stagger) {
+        stagger.removeAttribute("data-reveal-scroll-bound");
+        delete stagger.dataset.revealScrollBound;
+      }
     }
     if (emptyEl) emptyEl.hidden = pageItems.length > 0;
 
@@ -249,8 +270,8 @@
       const to = Math.min(start + PAGE_SIZE, totalFiltered);
       countEl.textContent =
         totalFiltered === 0
-          ? "No specialty species to show"
-          : `Showing ${from}–${to} of ${totalFiltered} specialty species`;
+          ? "No species match your search"
+          : `Showing ${from}–${to} of ${totalFiltered} species`;
     }
 
     const paginationHtml = renderPagination(totalPages, totalFiltered);
@@ -279,10 +300,9 @@
   }
 
   function destinationOptions() {
-    const slugs = Object.keys(checklistsBySite).filter((siteSlug) =>
-      checklistsBySite[siteSlug]?.species?.some((row) => row.sourceLabel === SPECIALTY_LABEL)
-    );
-    return slugs
+    const slugSet = new Set();
+    species.forEach((sp) => (sp.destinationSlugs || []).forEach((s) => slugSet.add(s)));
+    return [...slugSet]
       .sort((a, b) =>
         (destNameBySlug.get(a) || a).localeCompare(destNameBySlug.get(b) || b, undefined, {
           sensitivity: "base",
@@ -304,29 +324,29 @@
 
   Promise.all([
     fetch(asset("content/bird-species-index.json")).then((r) => r.json()),
-    fetch(asset("content/destination-checklists.json")).then((r) => r.json()),
+    fetch(asset("content/bird-species-media.json")).then((r) => (r.ok ? r.json() : { bySlug: {} })),
     whenSpeciesReady(),
     loadDestNames(),
   ])
-    .then(([indexData, checklists]) => {
-      checklistsBySite = checklists.bySiteSlug || {};
-      species = (indexData.species || []).filter(isSpecialtyGlobally);
+    .then(([indexData, mediaData]) => {
+      const indexBySlug =
+        indexData.lookup?.bySlug || Object.fromEntries((indexData.species || []).map((s) => [s.slug, s]));
+      const mediaBySlug = mediaData.bySlug || {};
+      species = buildGallerySpecies(mediaBySlug, indexBySlug);
 
       const params = new URLSearchParams(location.search);
       if (params.get("region") === "eastern-arc") {
-        species = species.filter((s) =>
-          (s.destinationSlugs || []).some((slug) => EASTERN_ARC_SLUGS.has(slug))
-        );
+        species = species.filter((s) => (s.destinationSlugs || []).some((slug) => EASTERN_ARC_SLUGS.has(slug)));
       }
 
       const total = species.length;
 
       root.innerHTML = `
         <div data-catalog-anchor>
-          <form class="filters-bar filters-bar--species" data-special-filters>
+          <form class="filters-bar filters-bar--species reveal" data-special-filters data-reveal>
             <label class="filters-bar__grow">
               Species
-              <input type="search" name="q" placeholder="e.g. Usambara eagle-owl" autocomplete="off" />
+              <input type="search" name="q" placeholder="e.g. grey-crowned crane" autocomplete="off" />
             </label>
             <label>
               Birding site
@@ -337,13 +357,13 @@
             </label>
             <button type="button" class="btn btn-outline btn-sm" data-clear-filters>Clear</button>
           </form>
-          <p class="catalog-meta"><span data-catalog-count aria-live="polite">${total} specialty species on our checklists</span></p>
+          <p class="catalog-meta"><span data-catalog-count aria-live="polite">${total} species in this gallery</span></p>
           <div data-pagination-top></div>
           <div data-catalog-grid></div>
-          <p class="catalog-empty" data-empty hidden>No specialty birds match this site and name – try another birding site or clear your filters.</p>
+          <p class="catalog-empty" data-empty hidden>No species match this name or site – try clearing your filters.</p>
           <div data-pagination-bottom></div>
         </div>
-        <noscript><p>${total} specialty species on our Tanzania checklists. Open this page in a full browser to search and filter the list.</p></noscript>`;
+        <noscript><p>${total} species with field photos. Open this page in a full browser to search the gallery.</p></noscript>`;
 
       const searchInput = root.querySelector('input[name="q"]');
       const destSelect = root.querySelector("[data-dest-filter]");
@@ -374,11 +394,12 @@
         renderGrid();
       });
 
+      bindSpeciesOpenDelegation();
       renderGrid();
 
       const open = params.get("species");
       if (open) {
-        const tryOpen = () => window.EndemicSpecies?.open?.(open);
+        const tryOpen = () => openSpeciesDetail(open);
         if (window.EndemicSpecies?.get?.(open)) tryOpen();
         else document.addEventListener("endemic:species-ready", tryOpen, { once: true });
       }

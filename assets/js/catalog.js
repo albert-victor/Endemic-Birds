@@ -11,10 +11,19 @@
     return res.json();
   }
 
+  const BIRDING_DEST_CATALOG_TAIL = new Set([
+    "arusha-national-park-birding",
+    "gombe-stream-national-park",
+    "mahale-mountains-national-park",
+  ]);
+
   function sortBirdingSitesByHighlights(sites, highlightSlugs) {
     const order = highlightSlugs || [];
     const rank = new Map(order.map((slug, i) => [slug, i]));
     return [...(sites || [])].sort((a, b) => {
+      const tailA = BIRDING_DEST_CATALOG_TAIL.has(a.slug);
+      const tailB = BIRDING_DEST_CATALOG_TAIL.has(b.slug);
+      if (tailA !== tailB) return tailA ? 1 : -1;
       const ra = rank.has(a.slug) ? rank.get(a.slug) : 1000;
       const rb = rank.has(b.slug) ? rank.get(b.slug) : 1000;
       if (ra !== rb) return ra - rb;
@@ -37,6 +46,7 @@
     ];
     const seen = new Set();
     const unique = sites.filter((s) => {
+      if (s.excludeFromBirdingCatalog) return false;
       if (seen.has(s.slug)) return false;
       seen.add(s.slug);
       return true;
@@ -117,7 +127,9 @@
         : 0;
       const show = teaserLimit > 0 ? sorted.slice(0, teaserLimit) : sorted;
       if (bentoHost && window.EndemicUI?.renderPackageBento && !teaserLimit) {
-        bentoHost.innerHTML = window.EndemicUI.renderPackageBento(sorted, asset);
+        const featuredOnly = sorted.filter((p) => p.featured);
+        const bentoPool = featuredOnly.length >= 3 ? featuredOnly : sorted;
+        bentoHost.innerHTML = window.EndemicUI.renderPackageBento(bentoPool, asset);
       } else if (bentoHost) {
         bentoHost.innerHTML = "";
       }

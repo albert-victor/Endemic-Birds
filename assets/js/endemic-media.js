@@ -9,6 +9,7 @@
 
   let pool = [];
   let footerPath = "assets/images/main images/_MG_6189.JPG";
+  const mainOptBySrc = new Map();
   let ready = null;
 
   /** Paths that are real photography – never replace with pool fallbacks. */
@@ -80,9 +81,18 @@
     return u ? `url('${u}')` : "none";
   }
 
+  function applyMainImageOpt(rel) {
+    if (!rel || !String(rel).includes("main images/")) return rel;
+    const mapped = mainOptBySrc.get(rel);
+    if (mapped) return mapped;
+    return String(rel)
+      .replace("assets/images/main images/", "assets/images/main-images-opt/")
+      .replace(/\.(jpe?g|png|webp)$/i, ".jpg");
+  }
+
   function mediaUrl(path) {
     if (!path) return "";
-    return cssUrl(resolveHero("", path));
+    return cssUrl(resolveHero("", applyMainImageOpt(path)));
   }
 
   function shouldReplaceHeroSlideStyle(style) {
@@ -155,11 +165,16 @@
 
   function loadCatalog() {
     if (ready) return ready;
-    ready = fetch(asset("content/endemic-images.json"))
-      .then((r) => (r.ok ? r.json() : null))
-      .then((data) => {
-        if (data?.pool?.length) pool = data.pool;
-        if (data?.footer) footerPath = data.footer;
+    ready = Promise.all([
+      fetch(asset("content/endemic-images.json")).then((r) => (r.ok ? r.json() : null)),
+      fetch(asset("content/main-images-opt-manifest.json")).then((r) => (r.ok ? r.json() : null)),
+    ])
+      .then(([data, optManifest]) => {
+        if (data?.pool?.length) pool = data.pool.map(applyMainImageOpt);
+        if (data?.footer) footerPath = applyMainImageOpt(data.footer);
+        for (const f of optManifest?.files || []) {
+          if (f?.src && f?.jpeg) mainOptBySrc.set(f.src, f.jpeg);
+        }
       })
       .catch(() => {
         pool = [];

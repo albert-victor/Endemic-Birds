@@ -10,6 +10,13 @@
     return prefix + raw.split("/").map(encodeURIComponent).join("/");
   };
 
+  function speciesDisplaySrc(im, prefer = "large") {
+    if (!im) return "";
+    if (prefer === "card" && im.srcCard) return im.srcCard;
+    if (im.srcLarge) return im.srcLarge;
+    return im.src;
+  }
+
   function pickSpeciesPhoto(slug, sp, mediaBySlug) {
     const pack = mediaBySlug?.[slug];
     const fromMedia =
@@ -141,8 +148,7 @@
       const slidesHtml = carouselSpecies
         .map((sp, i) => {
           const im = sp._photo || pickSpeciesPhoto(sp.slug, sp, mediaBySlug);
-          const imgSrc = im ? assetEncoded(im.src) : "";
-          const cat = labels[sp.category] || sp.category;
+          const imgSrc = im ? assetEncoded(speciesDisplaySrc(im, "large")) : "";
           const isDailySlide = sp.slug === dailySlug;
           return `<article class="birds-showcase__slide${i === 0 ? " is-active" : ""}${isDailySlide ? " birds-showcase__slide--matches-daily" : ""}" data-slide-index="${i}" data-species-slug="${escapeHtml(sp.slug)}" aria-hidden="${i === 0 ? "false" : "true"}">
             <div class="birds-showcase__slide-bg">
@@ -150,10 +156,8 @@
             </div>
             <div class="birds-showcase__slide-scrim" aria-hidden="true"></div>
             <div class="birds-showcase__slide-caption">
-              <p class="birds-showcase__slide-cat">${escapeHtml(cat)}</p>
               <h3 class="birds-showcase__slide-title">${escapeHtml(sp.commonName)}</h3>
               <p class="birds-showcase__slide-sci"><em>${escapeHtml(sp.scientificName)}</em></p>
-              <p class="birds-showcase__slide-tease">${escapeHtml(sp.whyItMatters || "")}</p>
               <button type="button" class="birds-showcase__info" data-showcase-info="${escapeHtml(sp.slug)}" aria-label="Details for ${escapeHtml(sp.commonName)}">
                 <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
               </button>
@@ -166,11 +170,10 @@
 
       const dailyPack = mediaBySlug[dailySp.slug]?.images?.filter((im) => im.imageRole !== "habitat") || [];
       const dailyImgs = dailyPack.length ? dailyPack : (dailySp.images || []).filter((im) => im.imageRole !== "habitat");
-      const dailyCat = labels[dailySp.category] || dailySp.category;
       const dailyMediaSlides = dailyImgs
         .map(
           (im, i) =>
-            `<img class="birds-showcase__daily-slide${i === 0 ? " is-active" : ""}" src="${assetEncoded(im.src)}" alt="${escapeHtml(im.alt || dailySp.commonName)}" loading="${i === 0 ? "eager" : "lazy"}" decoding="async" data-showcase-daily-img data-daily-slide="${i}" />`
+            `<img class="birds-showcase__daily-slide${i === 0 ? " is-active" : ""}" src="${assetEncoded(speciesDisplaySrc(im, "large"))}" alt="${escapeHtml(im.alt || dailySp.commonName)}" loading="${i === 0 ? "eager" : "lazy"}" decoding="async" data-showcase-daily-img data-daily-slide="${i}" />`
         )
         .join("");
       const dailyMediaDots =
@@ -189,19 +192,11 @@
         const lead = head.querySelector(".section-lead");
         if (eyebrow && botd.sectionTitle) eyebrow.textContent = botd.sectionTitle;
         const leadText =
-          botd.sectionLead ||
-          `${carouselSpecies.length} species with verified field photos from our catalogue – swipe the slideshow or pick a name below.`;
+          botd.sectionLead || "Verified photos from our species catalogue – swipe the slideshow or use the arrows.";
         if (lead) {
-          lead.innerHTML = `${escapeHtml(leadText)} <a class="section-lead-link" href="${asset("birding/special-birds/index.html")}">Full catalogue (${carouselSpecies.length}+ specialties)</a>.`;
+          lead.textContent = leadText;
         }
       }
-
-      const listHtml = `<nav class="birds-showcase__species-list" aria-label="Species in this slideshow">${carouselSpecies
-        .map(
-          (sp, i) =>
-            `<button type="button" class="birds-showcase__species-chip${i === 0 ? " is-active" : ""}" data-goto-slide="${i}">${escapeHtml(sp.commonName)}</button>`
-        )
-        .join("")}</nav>`;
 
       mount.innerHTML = `<div class="birds-showcase is-visible" data-birds-showcase>
         <div class="birds-showcase__viewport">
@@ -214,7 +209,6 @@
                 <button type="button" class="birds-showcase__arrow" data-showcase-next aria-label="Next bird"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>
               </div>
             </div>
-            ${listHtml}
 
             <aside class="birds-showcase__daily" data-showcase-daily aria-label="Bird of the day">
               <div class="birds-showcase__daily-glow" aria-hidden="true"></div>
@@ -228,10 +222,8 @@
                   : ""
               }
               <div class="birds-showcase__daily-body">
-                <p class="birds-showcase__daily-cat">${escapeHtml(dailyCat)}</p>
                 <p class="birds-showcase__daily-name">${escapeHtml(dailySp.commonName)}</p>
                 <p class="birds-showcase__daily-sci"><em>${escapeHtml(dailySp.scientificName)}</em></p>
-                ${dailySp.whyItMatters ? `<p class="birds-showcase__daily-tease">${escapeHtml(dailySp.whyItMatters)}</p>` : ""}
               </div>
               <button type="button" class="birds-showcase__info birds-showcase__info--daily" data-showcase-info="${escapeHtml(dailySp.slug)}" data-daily="1" aria-label="Bird of the day details for ${escapeHtml(dailySp.commonName)}">
                 <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
@@ -270,9 +262,6 @@
         root.querySelectorAll(".birds-showcase__dot").forEach((d, j) => {
           d.classList.toggle("is-active", j === index);
           d.setAttribute("aria-selected", j === index ? "true" : "false");
-        });
-        root.querySelectorAll(".birds-showcase__species-chip").forEach((d, j) => {
-          d.classList.toggle("is-active", j === index);
         });
         const activeSlug = slides[index]?.dataset.speciesSlug;
         root.querySelector(".birds-showcase__daily")?.classList.toggle("birds-showcase__daily--synced", activeSlug === dailySlug);
@@ -331,7 +320,7 @@
       }
 
       function resumeAutoplay() {
-        if (reduceMotion || root.classList.contains("birds-showcase--detail-open")) return;
+        if (reduceMotion || document.hidden || root.classList.contains("birds-showcase--detail-open")) return;
         timer = setInterval(() => goTo(index + 1), 7000);
       }
 
@@ -372,8 +361,8 @@
 
       slides.forEach((slide) => {
         const slug = slide.dataset.speciesSlug;
-        const sp = bySlug[slug];
-        const imgs = sp?.images || [];
+        const sp = speciesBySlug[slug];
+        const imgs = (mediaBySlug[slug]?.images || []).filter((im) => im.imageRole !== "habitat");
         if (imgs.length <= 1) return;
         const imgEl = slide.querySelector("img");
         let sub = 0;
@@ -384,8 +373,8 @@
             sub = (sub + 1) % imgs.length;
             const im = imgs[sub];
             if (imgEl && im) {
-              imgEl.src = asset(im.src);
-              imgEl.alt = im.alt || sp.commonName;
+              imgEl.src = assetEncoded(speciesDisplaySrc(im, "large"));
+              imgEl.alt = im.alt || sp?.commonName || "";
             }
           }, 4500)
         );
@@ -394,6 +383,10 @@
       goTo(carouselSpecies.findIndex((s) => s.slug === dailySlug) >= 0 ? carouselSpecies.findIndex((s) => s.slug === dailySlug) : 0);
       resumeAutoplay();
       startDailyPhotoSlideshow();
+      document.addEventListener("visibilitychange", () => {
+        if (document.hidden) pauseAutoplay();
+        else resumeAutoplay();
+      });
       document.dispatchEvent(new CustomEvent("site:content-rendered"));
     })
     .catch(console.error);

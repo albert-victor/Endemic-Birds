@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-07T08:48:16.928Z",
-  "source": "assets/images/main images",
-  "totalImages": 104,
+  "generatedAt": "2026-12-08T10:01:33.659Z",
+  "source": "assets/images/main-images-opt",
+  "totalImages": 118,
   "page": {
     "eyebrow": "Gallery",
     "title": "Safari & field photography",
@@ -14,52 +14,64 @@
       "title": "In the field",
       "images": [
         {
-          "src": "assets/images/main images/in-field1.jpg",
-          "alt": "Tanzania birding and safari – Endemic Birds Tanzania"
+          "src": "assets/images/main-images-opt/in-field1.jpg",
+          "alt": "Tanzania birding and safari – Endemic Birds Tanzania",
+          "srcWebp": "assets/images/main-images-opt/in-field1.webp"
         },
         {
-          "src": "assets/images/main images/in-field2.jpg",
-          "alt": "Tanzania birding and safari – Endemic Birds Tanzania"
+          "src": "assets/images/main-images-opt/in-field2.jpg",
+          "alt": "Tanzania birding and safari – Endemic Birds Tanzania",
+          "srcWebp": "assets/images/main-images-opt/in-field2.webp"
         },
         {
-          "src": "assets/images/main images/in-filed3.jpg",
-          "alt": "Tanzania birding and safari – Endemic Birds Tanzania"
+          "src": "assets/images/main-images-opt/in-filed3.jpg",
+          "alt": "Tanzania birding and safari – Endemic Birds Tanzania",
+          "srcWebp": "assets/images/main-images-opt/in-filed3.webp"
         },
         {
-          "src": "assets/images/main images/in-filed4.jpg",
-          "alt": "Tanzania birding and safari – Endemic Birds Tanzania"
+          "src": "assets/images/main-images-opt/in-filed4.jpg",
+          "alt": "Tanzania birding and safari – Endemic Birds Tanzania",
+          "srcWebp": "assets/images/main-images-opt/in-filed4.webp"
         },
         {
-          "src": "assets/images/main images/in-filed5.jpg",
-          "alt": "Tanzania birding and safari – Endemic Birds Tanzania"
+          "src": "assets/images/main-images-opt/in-filed5.jpg",
+          "alt": "Tanzania birding and safari – Endemic Birds Tanzania",
+          "srcWebp": "assets/images/main-images-opt/in-filed5.webp"
         },
         {
-          "src": "assets/images/main images/in-filed6.jpg",
-          "alt": "Tanzania birding and safari – Endemic Birds Tanzania"
+          "src": "assets/images/main-images-opt/in-filed6.jpg",
+          "alt": "Tanzania birding and safari – Endemic Birds Tanzania",
+          "srcWebp": "assets/images/main-images-opt/in-filed6.webp"
         },
         {
-          "src": "assets/images/main images/in-filed7.jpg",
-          "alt": "Tanzania birding and safari – Endemic Birds Tanzania"
+          "src": "assets/images/main-images-opt/in-filed7.jpg",
+          "alt": "Tanzania birding and safari – Endemic Birds Tanzania",
+          "srcWebp": "assets/images/main-images-opt/in-filed7.webp"
         },
         {
-          "src": "assets/images/main images/in-filed8.jpg",
-          "alt": "Tanzania birding and safari – Endemic Birds Tanzania"
+          "src": "assets/images/main-images-opt/in-filed8.jpg",
+          "alt": "Tanzania birding and safari – Endemic Birds Tanzania",
+          "srcWebp": "assets/images/main-images-opt/in-filed8.webp"
         },
         {
-          "src": "assets/images/main images/in-filed9.jpg",
-          "alt": "Tanzania birding and safari – Endemic Birds Tanzania"
+          "src": "assets/images/main-images-opt/in-filed9.jpg",
+          "alt": "Tanzania birding and safari – Endemic Birds Tanzania",
+          "srcWebp": "assets/images/main-images-opt/in-filed9.webp"
         },
         {
-          "src": "assets/images/main images/in-filed10.jpg",
-          "alt": "Tanzania birding and safari – Endemic Birds Tanzania"
+          "src": "assets/images/main-images-opt/in-filed10.jpg",
+          "alt": "Tanzania birding and safari – Endemic Birds Tanzania",
+          "srcWebp": "assets/images/main-images-opt/in-filed10.webp"
         },
         {
-          "src": "assets/images/main images/in-filed11.jpg",
-          "alt": "Tanzania birding and safari – Endemic Birds Tanzania"
+          "src": "assets/images/main-images-opt/in-filed11.jpg",
+          "alt": "Tanzania birding and safari – Endemic Birds Tanzania",
+          "srcWebp": "assets/images/main-images-opt/in-filed11.webp"
         },
         {
-          "src": "assets/images/main images/in-filed12.jpg",
-          "alt": "Tanzania birding and safari – Endemic Birds Tanzania"
+          "src": "assets/images/main-images-opt/in-filed12.jpg",
+          "alt": "Tanzania birding and safari – Endemic Birds Tanzania",
+          "srcWebp": "assets/images/main-images-opt/in-filed12.webp"
         }
       ]
     },
@@ -69,16 +81,96 @@
       "title": "Moments on route",
       "images": [
         {
-          "src": "assets/images/main images/moments-01.JPG",
-          "alt": "Tanzania birding and safari – Endemic Birds Tanzania"
+          "src": "assets/images/main-images-opt/moments-01.jpg",
+          "alt": "Tanzania birding and safari – Endemic Birds Tanzania",
+          "srcWebp": "assets/images/main-images-opt/moments-01.webp"
         },
         {
-          "src": "assets/images/main images/moments02.JPG",
-          "alt": "Tanzania birding and safari – Endemic Birds Tanzania"
+          "src": "assets/images/main-images-opt/moments02.jpg",
+          "alt": "Tanzania birding and safari – Endemic Birds Tanzania",
+          "srcWebp": "assets/images/main-images-opt/moments02.webp"
         },
         {
-          "src": "assets/images/main images/moments3.jpg",
-          "alt": "Tanzania birding and safari – Endemic Birds Tanzania"
+          "src": "assets/images/main-images-opt/moments3.jpg",
+          "alt": "Tanzania birding and safari – Endemic Birds Tanzania",
+          "srcWebp": "assets/images/main-images-opt/moments3.webp"
+        }
+      ]
+    },
+    {
+      "id": "serengeti",
+      "eyebrow": "Serengeti",
+      "title": "Serengeti plains",
+      "images": [
+        {
+          "src": "assets/images/main-images-opt/serenget8.jpg",
+          "alt": "Tanzania birding and safari – Endemic Birds Tanzania",
+          "srcWebp": "assets/images/main-images-opt/serenget8.webp"
+        },
+        {
+          "src": "assets/images/main-images-opt/serenget10.jpg",
+          "alt": "Tanzania birding and safari – Endemic Birds Tanzania",
+          "srcWebp": "assets/images/main-images-opt/serenget10.webp"
+        },
+        {
+          "src": "assets/images/main-images-opt/serenget11.jpg",
+          "alt": "Tanzania birding and safari – Endemic Birds Tanzania",
+          "srcWebp": "assets/images/main-images-opt/serenget11.webp"
+        },
+        {
+          "src": "assets/images/main-images-opt/serenget14.jpg",
+          "alt": "Tanzania birding and safari – Endemic Birds Tanzania",
+          "srcWebp": "assets/images/main-images-opt/serenget14.webp"
+        },
+        {
+          "src": "assets/images/main-images-opt/serengeti-1.jpg",
+          "alt": "Tanzania birding and safari – Endemic Birds Tanzania",
+          "srcWebp": "assets/images/main-images-opt/serengeti-1.webp"
+        },
+        {
+          "src": "assets/images/main-images-opt/serengeti-2.jpg",
+          "alt": "Tanzania birding and safari – Endemic Birds Tanzania",
+          "srcWebp": "assets/images/main-images-opt/serengeti-2.webp"
+        },
+        {
+          "src": "assets/images/main-images-opt/serengeti-3.jpg",
+          "alt": "Tanzania birding and safari – Endemic Birds Tanzania",
+          "srcWebp": "assets/images/main-images-opt/serengeti-3.webp"
+        },
+        {
+          "src": "assets/images/main-images-opt/serengeti5.jpg",
+          "alt": "Tanzania birding and safari – Endemic Birds Tanzania",
+          "srcWebp": "assets/images/main-images-opt/serengeti5.webp"
+        },
+        {
+          "src": "assets/images/main-images-opt/serengeti6.jpg",
+          "alt": "Tanzania birding and safari – Endemic Birds Tanzania",
+          "srcWebp": "assets/images/main-images-opt/serengeti6.webp"
+        },
+        {
+          "src": "assets/images/main-images-opt/serengeti7.jpg",
+          "alt": "Tanzania birding and safari – Endemic Birds Tanzania",
+          "srcWebp": "assets/images/main-images-opt/serengeti7.webp"
+        },
+        {
+          "src": "assets/images/main-images-opt/serengeti8.jpg",
+          "alt": "Tanzania birding and safari – Endemic Birds Tanzania",
+          "srcWebp": "assets/images/main-images-opt/serengeti8.webp"
+        },
+        {
+          "src": "assets/images/main-images-opt/serengeti12.jpg",
+          "alt": "Tanzania birding and safari – Endemic Birds Tanzania",
+          "srcWebp": "assets/images/main-images-opt/serengeti12.webp"
+        },
+        {
+          "src": "assets/images/main-images-opt/serengeti13.jpg",
+          "alt": "Tanzania birding and safari – Endemic Birds Tanzania",
+          "srcWebp": "assets/images/main-images-opt/serengeti13.webp"
+        },
+        {
+          "src": "assets/images/main-images-opt/serengeti15.jpg",
+          "alt": "Tanzania birding and safari – Endemic Birds Tanzania",
+          "srcWebp": "assets/images/main-images-opt/serengeti15.webp"
         }
       ]
     },
@@ -88,20 +180,24 @@
       "title": "Highlights from the bush",
       "images": [
         {
-          "src": "assets/images/main images/slideshow2.JPG",
-          "alt": "Tanzania birding and safari – Endemic Birds Tanzania"
+          "src": "assets/images/main-images-opt/slideshow2.jpg",
+          "alt": "Tanzania birding and safari – Endemic Birds Tanzania",
+          "srcWebp": "assets/images/main-images-opt/slideshow2.webp"
         },
         {
-          "src": "assets/images/main images/slideshow3.JPG",
-          "alt": "Tanzania birding and safari – Endemic Birds Tanzania"
+          "src": "assets/images/main-images-opt/slideshow3.jpg",
+          "alt": "Tanzania birding and safari – Endemic Birds Tanzania",
+          "srcWebp": "assets/images/main-images-opt/slideshow3.webp"
         },
         {
-          "src": "assets/images/main images/slideshowed.JPG",
-          "alt": "Tanzania birding and safari – Endemic Birds Tanzania"
+          "src": "assets/images/main-images-opt/slideshowed.jpg",
+          "alt": "Tanzania birding and safari – Endemic Birds Tanzania",
+          "srcWebp": "assets/images/main-images-opt/slideshowed.webp"
         },
         {
-          "src": "assets/images/main images/slideshowed2.jpg",
-          "alt": "Tanzania birding and safari – Endemic Birds Tanzania"
+          "src": "assets/images/main-images-opt/slideshowed2.jpg",
+          "alt": "Tanzania birding and safari – Endemic Birds Tanzania",
+          "srcWebp": "assets/images/main-images-opt/slideshowed2.webp"
         }
       ]
     },
@@ -111,332 +207,414 @@
       "title": "Scenes from the bush",
       "images": [
         {
-          "src": "assets/images/main images/_DSC8281.JPG",
-          "alt": "Tanzania birding and safari – Endemic Birds Tanzania"
+          "src": "assets/images/main-images-opt/_DSC8281.jpg",
+          "alt": "Tanzania birding and safari – Endemic Birds Tanzania",
+          "srcWebp": "assets/images/main-images-opt/_DSC8281.webp"
         },
         {
-          "src": "assets/images/main images/_DSC8308.JPG",
-          "alt": "Tanzania birding and safari – Endemic Birds Tanzania"
+          "src": "assets/images/main-images-opt/_DSC8308.jpg",
+          "alt": "Tanzania birding and safari – Endemic Birds Tanzania",
+          "srcWebp": "assets/images/main-images-opt/_DSC8308.webp"
         },
         {
-          "src": "assets/images/main images/_DSC8309.JPG",
-          "alt": "Tanzania birding and safari – Endemic Birds Tanzania"
+          "src": "assets/images/main-images-opt/_DSC8309.jpg",
+          "alt": "Tanzania birding and safari – Endemic Birds Tanzania",
+          "srcWebp": "assets/images/main-images-opt/_DSC8309.webp"
         },
         {
-          "src": "assets/images/main images/_DSC8336.JPG",
-          "alt": "Tanzania birding and safari – Endemic Birds Tanzania"
+          "src": "assets/images/main-images-opt/_DSC8336.jpg",
+          "alt": "Tanzania birding and safari – Endemic Birds Tanzania",
+          "srcWebp": "assets/images/main-images-opt/_DSC8336.webp"
         },
         {
-          "src": "assets/images/main images/_DSC8337.JPG",
-          "alt": "Tanzania birding and safari – Endemic Birds Tanzania"
+          "src": "assets/images/main-images-opt/_DSC8337.jpg",
+          "alt": "Tanzania birding and safari – Endemic Birds Tanzania",
+          "srcWebp": "assets/images/main-images-opt/_DSC8337.webp"
         },
         {
-          "src": "assets/images/main images/_DSC8399.JPG",
-          "alt": "Tanzania birding and safari – Endemic Birds Tanzania"
+          "src": "assets/images/main-images-opt/_DSC8399.jpg",
+          "alt": "Tanzania birding and safari – Endemic Birds Tanzania",
+          "srcWebp": "assets/images/main-images-opt/_DSC8399.webp"
         },
         {
-          "src": "assets/images/main images/_DSC8413.JPG",
-          "alt": "Tanzania birding and safari – Endemic Birds Tanzania"
+          "src": "assets/images/main-images-opt/_DSC8413.jpg",
+          "alt": "Tanzania birding and safari – Endemic Birds Tanzania",
+          "srcWebp": "assets/images/main-images-opt/_DSC8413.webp"
         },
         {
-          "src": "assets/images/main images/_MG_5315.JPG",
-          "alt": "Tanzania birding and safari – Endemic Birds Tanzania"
+          "src": "assets/images/main-images-opt/_MG_5315.jpg",
+          "alt": "Tanzania birding and safari – Endemic Birds Tanzania",
+          "srcWebp": "assets/images/main-images-opt/_MG_5315.webp"
         },
         {
-          "src": "assets/images/main images/_MG_5351.JPG",
-          "alt": "Tanzania birding and safari – Endemic Birds Tanzania"
+          "src": "assets/images/main-images-opt/_MG_5351.jpg",
+          "alt": "Tanzania birding and safari – Endemic Birds Tanzania",
+          "srcWebp": "assets/images/main-images-opt/_MG_5351.webp"
         },
         {
-          "src": "assets/images/main images/_MG_5389.JPG",
-          "alt": "Tanzania birding and safari – Endemic Birds Tanzania"
+          "src": "assets/images/main-images-opt/_MG_5389.jpg",
+          "alt": "Tanzania birding and safari – Endemic Birds Tanzania",
+          "srcWebp": "assets/images/main-images-opt/_MG_5389.webp"
         },
         {
-          "src": "assets/images/main images/_MG_5429.JPG",
-          "alt": "Tanzania birding and safari – Endemic Birds Tanzania"
+          "src": "assets/images/main-images-opt/_MG_5429.jpg",
+          "alt": "Tanzania birding and safari – Endemic Birds Tanzania",
+          "srcWebp": "assets/images/main-images-opt/_MG_5429.webp"
         },
         {
-          "src": "assets/images/main images/_MG_5480.JPG",
-          "alt": "Tanzania birding and safari – Endemic Birds Tanzania"
+          "src": "assets/images/main-images-opt/_MG_5480.jpg",
+          "alt": "Tanzania birding and safari – Endemic Birds Tanzania",
+          "srcWebp": "assets/images/main-images-opt/_MG_5480.webp"
         },
         {
-          "src": "assets/images/main images/_MG_5483.JPG",
-          "alt": "Tanzania birding and safari – Endemic Birds Tanzania"
+          "src": "assets/images/main-images-opt/_MG_5483.jpg",
+          "alt": "Tanzania birding and safari – Endemic Birds Tanzania",
+          "srcWebp": "assets/images/main-images-opt/_MG_5483.webp"
         },
         {
-          "src": "assets/images/main images/_MG_6072.JPG",
-          "alt": "Tanzania birding and safari – Endemic Birds Tanzania"
+          "src": "assets/images/main-images-opt/_MG_6072.jpg",
+          "alt": "Tanzania birding and safari – Endemic Birds Tanzania",
+          "srcWebp": "assets/images/main-images-opt/_MG_6072.webp"
         },
         {
-          "src": "assets/images/main images/_MG_6099.JPG",
-          "alt": "Tanzania birding and safari – Endemic Birds Tanzania"
+          "src": "assets/images/main-images-opt/_MG_6099.jpg",
+          "alt": "Tanzania birding and safari – Endemic Birds Tanzania",
+          "srcWebp": "assets/images/main-images-opt/_MG_6099.webp"
         },
         {
-          "src": "assets/images/main images/_MG_6189.JPG",
-          "alt": "Tanzania birding and safari – Endemic Birds Tanzania"
+          "src": "assets/images/main-images-opt/_MG_6189.jpg",
+          "alt": "Tanzania birding and safari – Endemic Birds Tanzania",
+          "srcWebp": "assets/images/main-images-opt/_MG_6189.webp"
         },
         {
-          "src": "assets/images/main images/_MG_6240.JPG",
-          "alt": "Tanzania birding and safari – Endemic Birds Tanzania"
+          "src": "assets/images/main-images-opt/_MG_6240.jpg",
+          "alt": "Tanzania birding and safari – Endemic Birds Tanzania",
+          "srcWebp": "assets/images/main-images-opt/_MG_6240.webp"
         },
         {
-          "src": "assets/images/main images/_MG_6260.JPG",
-          "alt": "Tanzania birding and safari – Endemic Birds Tanzania"
+          "src": "assets/images/main-images-opt/_MG_6260.jpg",
+          "alt": "Tanzania birding and safari – Endemic Birds Tanzania",
+          "srcWebp": "assets/images/main-images-opt/_MG_6260.webp"
         },
         {
-          "src": "assets/images/main images/_MG_6427.JPG",
-          "alt": "Tanzania birding and safari – Endemic Birds Tanzania"
+          "src": "assets/images/main-images-opt/_MG_6427.jpg",
+          "alt": "Tanzania birding and safari – Endemic Birds Tanzania",
+          "srcWebp": "assets/images/main-images-opt/_MG_6427.webp"
         },
         {
-          "src": "assets/images/main images/_MG_6472.JPG",
-          "alt": "Tanzania birding and safari – Endemic Birds Tanzania"
+          "src": "assets/images/main-images-opt/_MG_6472.jpg",
+          "alt": "Tanzania birding and safari – Endemic Birds Tanzania",
+          "srcWebp": "assets/images/main-images-opt/_MG_6472.webp"
         },
         {
-          "src": "assets/images/main images/_MG_6477.JPG",
-          "alt": "Tanzania birding and safari – Endemic Birds Tanzania"
+          "src": "assets/images/main-images-opt/_MG_6477.jpg",
+          "alt": "Tanzania birding and safari – Endemic Birds Tanzania",
+          "srcWebp": "assets/images/main-images-opt/_MG_6477.webp"
         },
         {
-          "src": "assets/images/main images/_MG_6479.JPG",
-          "alt": "Tanzania birding and safari – Endemic Birds Tanzania"
+          "src": "assets/images/main-images-opt/_MG_6479.jpg",
+          "alt": "Tanzania birding and safari – Endemic Birds Tanzania",
+          "srcWebp": "assets/images/main-images-opt/_MG_6479.webp"
         },
         {
-          "src": "assets/images/main images/_MG_6554.JPG",
-          "alt": "Tanzania birding and safari – Endemic Birds Tanzania"
+          "src": "assets/images/main-images-opt/_MG_6554.jpg",
+          "alt": "Tanzania birding and safari – Endemic Birds Tanzania",
+          "srcWebp": "assets/images/main-images-opt/_MG_6554.webp"
         },
         {
-          "src": "assets/images/main images/_MG_6587.JPG",
-          "alt": "Tanzania birding and safari – Endemic Birds Tanzania"
+          "src": "assets/images/main-images-opt/_MG_6587.jpg",
+          "alt": "Tanzania birding and safari – Endemic Birds Tanzania",
+          "srcWebp": "assets/images/main-images-opt/_MG_6587.webp"
         },
         {
-          "src": "assets/images/main images/_MG_6594.JPG",
-          "alt": "Tanzania birding and safari – Endemic Birds Tanzania"
+          "src": "assets/images/main-images-opt/_MG_6594.jpg",
+          "alt": "Tanzania birding and safari – Endemic Birds Tanzania",
+          "srcWebp": "assets/images/main-images-opt/_MG_6594.webp"
         },
         {
-          "src": "assets/images/main images/_MG_6619.JPG",
-          "alt": "Tanzania birding and safari – Endemic Birds Tanzania"
+          "src": "assets/images/main-images-opt/_MG_6619.jpg",
+          "alt": "Tanzania birding and safari – Endemic Birds Tanzania",
+          "srcWebp": "assets/images/main-images-opt/_MG_6619.webp"
         },
         {
-          "src": "assets/images/main images/_MG_7361.JPG",
-          "alt": "Tanzania birding and safari – Endemic Birds Tanzania"
+          "src": "assets/images/main-images-opt/_MG_7361.jpg",
+          "alt": "Tanzania birding and safari – Endemic Birds Tanzania",
+          "srcWebp": "assets/images/main-images-opt/_MG_7361.webp"
         },
         {
-          "src": "assets/images/main images/_MG_7376.JPG",
-          "alt": "Tanzania birding and safari – Endemic Birds Tanzania"
+          "src": "assets/images/main-images-opt/_MG_7376.jpg",
+          "alt": "Tanzania birding and safari – Endemic Birds Tanzania",
+          "srcWebp": "assets/images/main-images-opt/_MG_7376.webp"
         },
         {
-          "src": "assets/images/main images/_MG_7899.JPG",
-          "alt": "Tanzania birding and safari – Endemic Birds Tanzania"
+          "src": "assets/images/main-images-opt/_MG_7899.jpg",
+          "alt": "Tanzania birding and safari – Endemic Birds Tanzania",
+          "srcWebp": "assets/images/main-images-opt/_MG_7899.webp"
         },
         {
-          "src": "assets/images/main images/_MG_8258.JPG",
-          "alt": "Tanzania birding and safari – Endemic Birds Tanzania"
+          "src": "assets/images/main-images-opt/_MG_8258.jpg",
+          "alt": "Tanzania birding and safari – Endemic Birds Tanzania",
+          "srcWebp": "assets/images/main-images-opt/_MG_8258.webp"
         },
         {
-          "src": "assets/images/main images/_MG_8263.JPG",
-          "alt": "Tanzania birding and safari – Endemic Birds Tanzania"
+          "src": "assets/images/main-images-opt/_MG_8263.jpg",
+          "alt": "Tanzania birding and safari – Endemic Birds Tanzania",
+          "srcWebp": "assets/images/main-images-opt/_MG_8263.webp"
         },
         {
-          "src": "assets/images/main images/_MG_8408.JPG",
-          "alt": "Tanzania birding and safari – Endemic Birds Tanzania"
+          "src": "assets/images/main-images-opt/_MG_8408.jpg",
+          "alt": "Tanzania birding and safari – Endemic Birds Tanzania",
+          "srcWebp": "assets/images/main-images-opt/_MG_8408.webp"
         },
         {
-          "src": "assets/images/main images/_MG_8427.JPG",
-          "alt": "Tanzania birding and safari – Endemic Birds Tanzania"
+          "src": "assets/images/main-images-opt/_MG_8427.jpg",
+          "alt": "Tanzania birding and safari – Endemic Birds Tanzania",
+          "srcWebp": "assets/images/main-images-opt/_MG_8427.webp"
         },
         {
-          "src": "assets/images/main images/_MG_8534.JPG",
-          "alt": "Tanzania birding and safari – Endemic Birds Tanzania"
+          "src": "assets/images/main-images-opt/_MG_8534.jpg",
+          "alt": "Tanzania birding and safari – Endemic Birds Tanzania",
+          "srcWebp": "assets/images/main-images-opt/_MG_8534.webp"
         },
         {
-          "src": "assets/images/main images/_MG_8564.JPG",
-          "alt": "Tanzania birding and safari – Endemic Birds Tanzania"
+          "src": "assets/images/main-images-opt/_MG_8564.jpg",
+          "alt": "Tanzania birding and safari – Endemic Birds Tanzania",
+          "srcWebp": "assets/images/main-images-opt/_MG_8564.webp"
         },
         {
-          "src": "assets/images/main images/_MG_8904.JPG",
-          "alt": "Tanzania birding and safari – Endemic Birds Tanzania"
+          "src": "assets/images/main-images-opt/_MG_8904.jpg",
+          "alt": "Tanzania birding and safari – Endemic Birds Tanzania",
+          "srcWebp": "assets/images/main-images-opt/_MG_8904.webp"
         },
         {
-          "src": "assets/images/main images/_MG_9033.JPG",
-          "alt": "Tanzania birding and safari – Endemic Birds Tanzania"
+          "src": "assets/images/main-images-opt/_MG_9033.jpg",
+          "alt": "Tanzania birding and safari – Endemic Birds Tanzania",
+          "srcWebp": "assets/images/main-images-opt/_MG_9033.webp"
         },
         {
-          "src": "assets/images/main images/_MG_9042.JPG",
-          "alt": "Tanzania birding and safari – Endemic Birds Tanzania"
+          "src": "assets/images/main-images-opt/_MG_9042.jpg",
+          "alt": "Tanzania birding and safari – Endemic Birds Tanzania",
+          "srcWebp": "assets/images/main-images-opt/_MG_9042.webp"
         },
         {
-          "src": "assets/images/main images/_MG_9095.JPG",
-          "alt": "Tanzania birding and safari – Endemic Birds Tanzania"
+          "src": "assets/images/main-images-opt/_MG_9095.jpg",
+          "alt": "Tanzania birding and safari – Endemic Birds Tanzania",
+          "srcWebp": "assets/images/main-images-opt/_MG_9095.webp"
         },
         {
-          "src": "assets/images/main images/_MG_9218.JPG",
-          "alt": "Tanzania birding and safari – Endemic Birds Tanzania"
+          "src": "assets/images/main-images-opt/_MG_9218.jpg",
+          "alt": "Tanzania birding and safari – Endemic Birds Tanzania",
+          "srcWebp": "assets/images/main-images-opt/_MG_9218.webp"
         },
         {
-          "src": "assets/images/main images/_MG_9234.JPG",
-          "alt": "Tanzania birding and safari – Endemic Birds Tanzania"
+          "src": "assets/images/main-images-opt/_MG_9234.jpg",
+          "alt": "Tanzania birding and safari – Endemic Birds Tanzania",
+          "srcWebp": "assets/images/main-images-opt/_MG_9234.webp"
         },
         {
-          "src": "assets/images/main images/_MG_9244.JPG",
-          "alt": "Tanzania birding and safari – Endemic Birds Tanzania"
+          "src": "assets/images/main-images-opt/_MG_9244.jpg",
+          "alt": "Tanzania birding and safari – Endemic Birds Tanzania",
+          "srcWebp": "assets/images/main-images-opt/_MG_9244.webp"
         },
         {
-          "src": "assets/images/main images/_MG_9251.JPG",
-          "alt": "Tanzania birding and safari – Endemic Birds Tanzania"
+          "src": "assets/images/main-images-opt/_MG_9251.jpg",
+          "alt": "Tanzania birding and safari – Endemic Birds Tanzania",
+          "srcWebp": "assets/images/main-images-opt/_MG_9251.webp"
         },
         {
-          "src": "assets/images/main images/_MG_9255.JPG",
-          "alt": "Tanzania birding and safari – Endemic Birds Tanzania"
+          "src": "assets/images/main-images-opt/_MG_9255.jpg",
+          "alt": "Tanzania birding and safari – Endemic Birds Tanzania",
+          "srcWebp": "assets/images/main-images-opt/_MG_9255.webp"
         },
         {
-          "src": "assets/images/main images/_MG_9320.JPG",
-          "alt": "Tanzania birding and safari – Endemic Birds Tanzania"
+          "src": "assets/images/main-images-opt/_MG_9320.jpg",
+          "alt": "Tanzania birding and safari – Endemic Birds Tanzania",
+          "srcWebp": "assets/images/main-images-opt/_MG_9320.webp"
         },
         {
-          "src": "assets/images/main images/_MG_9653.JPG",
-          "alt": "Tanzania birding and safari – Endemic Birds Tanzania"
+          "src": "assets/images/main-images-opt/_MG_9653.jpg",
+          "alt": "Tanzania birding and safari – Endemic Birds Tanzania",
+          "srcWebp": "assets/images/main-images-opt/_MG_9653.webp"
         },
         {
-          "src": "assets/images/main images/_MG_9781.JPG",
-          "alt": "Tanzania birding and safari – Endemic Birds Tanzania"
+          "src": "assets/images/main-images-opt/_MG_9781.jpg",
+          "alt": "Tanzania birding and safari – Endemic Birds Tanzania",
+          "srcWebp": "assets/images/main-images-opt/_MG_9781.webp"
         },
         {
-          "src": "assets/images/main images/_MG_9822.JPG",
-          "alt": "Tanzania birding and safari – Endemic Birds Tanzania"
+          "src": "assets/images/main-images-opt/_MG_9822.jpg",
+          "alt": "Tanzania birding and safari – Endemic Birds Tanzania",
+          "srcWebp": "assets/images/main-images-opt/_MG_9822.webp"
         },
         {
-          "src": "assets/images/main images/_MG_9829.JPG",
-          "alt": "Tanzania birding and safari – Endemic Birds Tanzania"
+          "src": "assets/images/main-images-opt/_MG_9829.jpg",
+          "alt": "Tanzania birding and safari – Endemic Birds Tanzania",
+          "srcWebp": "assets/images/main-images-opt/_MG_9829.webp"
         },
         {
-          "src": "assets/images/main images/_MG_9864.JPG",
-          "alt": "Tanzania birding and safari – Endemic Birds Tanzania"
+          "src": "assets/images/main-images-opt/_MG_9864.jpg",
+          "alt": "Tanzania birding and safari – Endemic Birds Tanzania",
+          "srcWebp": "assets/images/main-images-opt/_MG_9864.webp"
         },
         {
-          "src": "assets/images/main images/_MG_9871.JPG",
-          "alt": "Tanzania birding and safari – Endemic Birds Tanzania"
+          "src": "assets/images/main-images-opt/_MG_9871.jpg",
+          "alt": "Tanzania birding and safari – Endemic Birds Tanzania",
+          "srcWebp": "assets/images/main-images-opt/_MG_9871.webp"
         },
         {
-          "src": "assets/images/main images/_MG_9875.JPG",
-          "alt": "Tanzania birding and safari – Endemic Birds Tanzania"
+          "src": "assets/images/main-images-opt/_MG_9875.jpg",
+          "alt": "Tanzania birding and safari – Endemic Birds Tanzania",
+          "srcWebp": "assets/images/main-images-opt/_MG_9875.webp"
         },
         {
-          "src": "assets/images/main images/_MG_9881.JPG",
-          "alt": "Tanzania birding and safari – Endemic Birds Tanzania"
+          "src": "assets/images/main-images-opt/_MG_9881.jpg",
+          "alt": "Tanzania birding and safari – Endemic Birds Tanzania",
+          "srcWebp": "assets/images/main-images-opt/_MG_9881.webp"
         },
         {
-          "src": "assets/images/main images/_MG_9946.JPG",
-          "alt": "Tanzania birding and safari – Endemic Birds Tanzania"
+          "src": "assets/images/main-images-opt/_MG_9946.jpg",
+          "alt": "Tanzania birding and safari – Endemic Birds Tanzania",
+          "srcWebp": "assets/images/main-images-opt/_MG_9946.webp"
         },
         {
-          "src": "assets/images/main images/_MG_9951.JPG",
-          "alt": "Tanzania birding and safari – Endemic Birds Tanzania"
+          "src": "assets/images/main-images-opt/_MG_9951.jpg",
+          "alt": "Tanzania birding and safari – Endemic Birds Tanzania",
+          "srcWebp": "assets/images/main-images-opt/_MG_9951.webp"
         },
         {
-          "src": "assets/images/main images/_MG_9990.JPG",
-          "alt": "Tanzania birding and safari – Endemic Birds Tanzania"
+          "src": "assets/images/main-images-opt/_MG_9990.jpg",
+          "alt": "Tanzania birding and safari – Endemic Birds Tanzania",
+          "srcWebp": "assets/images/main-images-opt/_MG_9990.webp"
         },
         {
-          "src": "assets/images/main images/20ec94d4-6d1f-4488-ba43-1a5538c4b0fe.jpg",
-          "alt": "Tanzania birding and safari – Endemic Birds Tanzania"
+          "src": "assets/images/main-images-opt/20ec94d4-6d1f-4488-ba43-1a5538c4b0fe.jpg",
+          "alt": "Tanzania birding and safari – Endemic Birds Tanzania",
+          "srcWebp": "assets/images/main-images-opt/20ec94d4-6d1f-4488-ba43-1a5538c4b0fe.webp"
         },
         {
-          "src": "assets/images/main images/164dd534-dc12-4afc-9c12-69caa3776341.jpg",
-          "alt": "Tanzania birding and safari – Endemic Birds Tanzania"
+          "src": "assets/images/main-images-opt/164dd534-dc12-4afc-9c12-69caa3776341.jpg",
+          "alt": "Tanzania birding and safari – Endemic Birds Tanzania",
+          "srcWebp": "assets/images/main-images-opt/164dd534-dc12-4afc-9c12-69caa3776341.webp"
         },
         {
-          "src": "assets/images/main images/9716d5bb-98f6-4587-a3e7-a309e291a50a.jpg",
-          "alt": "Tanzania birding and safari – Endemic Birds Tanzania"
+          "src": "assets/images/main-images-opt/9716d5bb-98f6-4587-a3e7-a309e291a50a.jpg",
+          "alt": "Tanzania birding and safari – Endemic Birds Tanzania",
+          "srcWebp": "assets/images/main-images-opt/9716d5bb-98f6-4587-a3e7-a309e291a50a.webp"
         },
         {
-          "src": "assets/images/main images/b3a913b5-4f42-4dee-aa8b-219a49fd6108.jpg",
-          "alt": "Tanzania birding and safari – Endemic Birds Tanzania"
+          "src": "assets/images/main-images-opt/b3a913b5-4f42-4dee-aa8b-219a49fd6108.jpg",
+          "alt": "Tanzania birding and safari – Endemic Birds Tanzania",
+          "srcWebp": "assets/images/main-images-opt/b3a913b5-4f42-4dee-aa8b-219a49fd6108.webp"
         },
         {
-          "src": "assets/images/main images/e5199114-a65b-421e-b025-593bd66cc9e0.jpg",
-          "alt": "Tanzania birding and safari – Endemic Birds Tanzania"
+          "src": "assets/images/main-images-opt/e5199114-a65b-421e-b025-593bd66cc9e0.jpg",
+          "alt": "Tanzania birding and safari – Endemic Birds Tanzania",
+          "srcWebp": "assets/images/main-images-opt/e5199114-a65b-421e-b025-593bd66cc9e0.webp"
         },
         {
-          "src": "assets/images/main images/eb30d121-9b30-4ec1-a4bc-aaa526bfde38.jpg",
-          "alt": "Tanzania birding and safari – Endemic Birds Tanzania"
+          "src": "assets/images/main-images-opt/eb30d121-9b30-4ec1-a4bc-aaa526bfde38.jpg",
+          "alt": "Tanzania birding and safari – Endemic Birds Tanzania",
+          "srcWebp": "assets/images/main-images-opt/eb30d121-9b30-4ec1-a4bc-aaa526bfde38.webp"
         },
         {
-          "src": "assets/images/main images/IMG_5262.JPG",
-          "alt": "Tanzania birding and safari – Endemic Birds Tanzania"
+          "src": "assets/images/main-images-opt/IMG_5262.jpg",
+          "alt": "Tanzania birding and safari – Endemic Birds Tanzania",
+          "srcWebp": "assets/images/main-images-opt/IMG_5262.webp"
         },
         {
-          "src": "assets/images/main images/IMG_5335.JPG",
-          "alt": "Tanzania birding and safari – Endemic Birds Tanzania"
+          "src": "assets/images/main-images-opt/IMG_5335.jpg",
+          "alt": "Tanzania birding and safari – Endemic Birds Tanzania",
+          "srcWebp": "assets/images/main-images-opt/IMG_5335.webp"
         },
         {
-          "src": "assets/images/main images/IMG_6767.JPG",
-          "alt": "Tanzania birding and safari – Endemic Birds Tanzania"
+          "src": "assets/images/main-images-opt/IMG_6767.jpg",
+          "alt": "Tanzania birding and safari – Endemic Birds Tanzania",
+          "srcWebp": "assets/images/main-images-opt/IMG_6767.webp"
         },
         {
-          "src": "assets/images/main images/IMG_6772.JPG",
-          "alt": "Tanzania birding and safari – Endemic Birds Tanzania"
+          "src": "assets/images/main-images-opt/IMG_6772.jpg",
+          "alt": "Tanzania birding and safari – Endemic Birds Tanzania",
+          "srcWebp": "assets/images/main-images-opt/IMG_6772.webp"
         },
         {
-          "src": "assets/images/main images/IMG_6779.JPG",
-          "alt": "Tanzania birding and safari – Endemic Birds Tanzania"
+          "src": "assets/images/main-images-opt/IMG_6779.jpg",
+          "alt": "Tanzania birding and safari – Endemic Birds Tanzania",
+          "srcWebp": "assets/images/main-images-opt/IMG_6779.webp"
         },
         {
-          "src": "assets/images/main images/IMG_6843.JPG",
-          "alt": "Tanzania birding and safari – Endemic Birds Tanzania"
+          "src": "assets/images/main-images-opt/IMG_6843.jpg",
+          "alt": "Tanzania birding and safari – Endemic Birds Tanzania",
+          "srcWebp": "assets/images/main-images-opt/IMG_6843.webp"
         },
         {
-          "src": "assets/images/main images/IMG_6855.JPG",
-          "alt": "Tanzania birding and safari – Endemic Birds Tanzania"
+          "src": "assets/images/main-images-opt/IMG_6855.jpg",
+          "alt": "Tanzania birding and safari – Endemic Birds Tanzania",
+          "srcWebp": "assets/images/main-images-opt/IMG_6855.webp"
         },
         {
-          "src": "assets/images/main images/IMG_6862.JPG",
-          "alt": "Tanzania birding and safari – Endemic Birds Tanzania"
+          "src": "assets/images/main-images-opt/IMG_6862.jpg",
+          "alt": "Tanzania birding and safari – Endemic Birds Tanzania",
+          "srcWebp": "assets/images/main-images-opt/IMG_6862.webp"
         },
         {
-          "src": "assets/images/main images/IMG_6924.JPG",
-          "alt": "Tanzania birding and safari – Endemic Birds Tanzania"
+          "src": "assets/images/main-images-opt/IMG_6924.jpg",
+          "alt": "Tanzania birding and safari – Endemic Birds Tanzania",
+          "srcWebp": "assets/images/main-images-opt/IMG_6924.webp"
         },
         {
-          "src": "assets/images/main images/IMG_6927.JPG",
-          "alt": "Tanzania birding and safari – Endemic Birds Tanzania"
+          "src": "assets/images/main-images-opt/IMG_6927.jpg",
+          "alt": "Tanzania birding and safari – Endemic Birds Tanzania",
+          "srcWebp": "assets/images/main-images-opt/IMG_6927.webp"
         },
         {
-          "src": "assets/images/main images/IMG_6995.JPG",
-          "alt": "Tanzania birding and safari – Endemic Birds Tanzania"
+          "src": "assets/images/main-images-opt/IMG_6995.jpg",
+          "alt": "Tanzania birding and safari – Endemic Birds Tanzania",
+          "srcWebp": "assets/images/main-images-opt/IMG_6995.webp"
         },
         {
-          "src": "assets/images/main images/IMG_7058.JPG",
-          "alt": "Tanzania birding and safari – Endemic Birds Tanzania"
+          "src": "assets/images/main-images-opt/IMG_7058.jpg",
+          "alt": "Tanzania birding and safari – Endemic Birds Tanzania",
+          "srcWebp": "assets/images/main-images-opt/IMG_7058.webp"
         },
         {
-          "src": "assets/images/main images/IMG_7145.JPG",
-          "alt": "Tanzania birding and safari – Endemic Birds Tanzania"
+          "src": "assets/images/main-images-opt/IMG_7145.jpg",
+          "alt": "Tanzania birding and safari – Endemic Birds Tanzania",
+          "srcWebp": "assets/images/main-images-opt/IMG_7145.webp"
         },
         {
-          "src": "assets/images/main images/IMG_8605.JPG",
-          "alt": "Tanzania birding and safari – Endemic Birds Tanzania"
+          "src": "assets/images/main-images-opt/IMG_8605.jpg",
+          "alt": "Tanzania birding and safari – Endemic Birds Tanzania",
+          "srcWebp": "assets/images/main-images-opt/IMG_8605.webp"
         },
         {
-          "src": "assets/images/main images/IMG_8615.JPG",
-          "alt": "Tanzania birding and safari – Endemic Birds Tanzania"
+          "src": "assets/images/main-images-opt/IMG_8615.jpg",
+          "alt": "Tanzania birding and safari – Endemic Birds Tanzania",
+          "srcWebp": "assets/images/main-images-opt/IMG_8615.webp"
         },
         {
-          "src": "assets/images/main images/IMG_8636.JPG",
-          "alt": "Tanzania birding and safari – Endemic Birds Tanzania"
+          "src": "assets/images/main-images-opt/IMG_8636.jpg",
+          "alt": "Tanzania birding and safari – Endemic Birds Tanzania",
+          "srcWebp": "assets/images/main-images-opt/IMG_8636.webp"
         },
         {
-          "src": "assets/images/main images/IMG_8716.JPG",
-          "alt": "Tanzania birding and safari – Endemic Birds Tanzania"
+          "src": "assets/images/main-images-opt/IMG_8716.jpg",
+          "alt": "Tanzania birding and safari – Endemic Birds Tanzania",
+          "srcWebp": "assets/images/main-images-opt/IMG_8716.webp"
         },
         {
-          "src": "assets/images/main images/IMG_8728.JPG",
-          "alt": "Tanzania birding and safari – Endemic Birds Tanzania"
+          "src": "assets/images/main-images-opt/IMG_8728.jpg",
+          "alt": "Tanzania birding and safari – Endemic Birds Tanzania",
+          "srcWebp": "assets/images/main-images-opt/IMG_8728.webp"
         },
         {
-          "src": "assets/images/main images/IMG_8740.JPG",
-          "alt": "Tanzania birding and safari – Endemic Birds Tanzania"
+          "src": "assets/images/main-images-opt/IMG_8740.jpg",
+          "alt": "Tanzania birding and safari – Endemic Birds Tanzania",
+          "srcWebp": "assets/images/main-images-opt/IMG_8740.webp"
         },
         {
-          "src": "assets/images/main images/IMG_8741.JPG",
-          "alt": "Tanzania birding and safari – Endemic Birds Tanzania"
+          "src": "assets/images/main-images-opt/IMG_8741.jpg",
+          "alt": "Tanzania birding and safari – Endemic Birds Tanzania",
+          "srcWebp": "assets/images/main-images-opt/IMG_8741.webp"
         }
       ]
     },
@@ -446,12 +624,14 @@
       "title": "Wildlife on safari",
       "images": [
         {
-          "src": "assets/images/main images/greater Kudu.JPG",
-          "alt": "Tanzania birding and safari – Endemic Birds Tanzania"
+          "src": "assets/images/main-images-opt/greater Kudu.jpg",
+          "alt": "Tanzania birding and safari – Endemic Birds Tanzania",
+          "srcWebp": "assets/images/main-images-opt/greater Kudu.webp"
         },
         {
-          "src": "assets/images/main images/impala(baby).JPG",
-          "alt": "Tanzania birding and safari – Endemic Birds Tanzania"
+          "src": "assets/images/main-images-opt/impala(baby).jpg",
+          "alt": "Tanzania birding and safari – Endemic Birds Tanzania",
+          "srcWebp": "assets/images/main-images-opt/impala(baby).webp"
         }
       ]
     },
@@ -461,8 +641,9 @@
       "title": "Featured frames",
       "images": [
         {
-          "src": "assets/images/main images/upper-section-diamond.JPG",
-          "alt": "Tanzania birding and safari – Endemic Birds Tanzania"
+          "src": "assets/images/main-images-opt/upper-section-diamond.jpg",
+          "alt": "Tanzania birding and safari – Endemic Birds Tanzania",
+          "srcWebp": "assets/images/main-images-opt/upper-section-diamond.webp"
         }
       ]
     }

@@ -28,14 +28,23 @@
       "heroImage": "destinations/amani-nature-reserve/main image.jpg",
       "imageStatus": "complete",
       "gallery": [
-        "destinations/amani-nature-reserve/main image.jpg",
+        "destinations/amani-nature-reserve/119994e8-5246-42e0-99f6-16774c62be02.jpg",
+        "destinations/amani-nature-reserve/221b5539-6d61-454b-a581-24e0c77d7b35.jpg",
         "destinations/amani-nature-reserve/3c00cbe0-cd38-4eb3-9792-ca6421af989a.jpg",
         "destinations/amani-nature-reserve/8e0f8cbb-51e3-4786-88d4-2fa5912ffa5d.jpg",
-        "destinations/amani-nature-reserve/221b5539-6d61-454b-a581-24e0c77d7b35.jpg",
-        "destinations/amani-nature-reserve/119994e8-5246-42e0-99f6-16774c62be02.jpg",
-        "destinations/amani-nature-reserve/d430380d-e824-4a5f-a7e9-7e74a5f48615.jpg"
+        "destinations/amani-nature-reserve/d430380d-e824-4a5f-a7e9-7e74a5f48615.jpg",
+        "destinations/amani-nature-reserve/main image.jpg"
       ],
-      "heroImagePosition": "center 40%"
+      "heroImagePosition": "center 40%",
+      "wildlifeHeroImage": "destinations/amani-nature-reserve/119994e8-5246-42e0-99f6-16774c62be02.jpg",
+      "wildlifeGallery": [
+        "destinations/amani-nature-reserve/119994e8-5246-42e0-99f6-16774c62be02.jpg",
+        "destinations/amani-nature-reserve/221b5539-6d61-454b-a581-24e0c77d7b35.jpg",
+        "destinations/amani-nature-reserve/3c00cbe0-cd38-4eb3-9792-ca6421af989a.jpg",
+        "destinations/amani-nature-reserve/8e0f8cbb-51e3-4786-88d4-2fa5912ffa5d.jpg",
+        "destinations/amani-nature-reserve/d430380d-e824-4a5f-a7e9-7e74a5f48615.jpg",
+        "destinations/amani-nature-reserve/main image.jpg"
+      ]
     },
     {
       "id": "magamba",
@@ -66,7 +75,18 @@
         "destinations/west-usambara-magamba/Usambara Akalat.jpg",
         "destinations/west-usambara-magamba/Usambara Weaver.jpg"
       ],
-      "heroImagePosition": "center 40%"
+      "heroImagePosition": "center 40%",
+      "wildlifeHeroImage": "destinations/west-usambara-magamba/27d98d7e-7485-41a2-b555-1faa907acd21.jpg",
+      "wildlifeGallery": [
+        "destinations/west-usambara-magamba/27d98d7e-7485-41a2-b555-1faa907acd21.jpg",
+        "destinations/west-usambara-magamba/ca0b7da4-b461-4671-90f9-abb03e4317c4.jpg",
+        "destinations/west-usambara-magamba/d4436930-24c6-4261-b32c-27d99e3c13c3.jpg",
+        "destinations/west-usambara-magamba/Red-capped Forest Warbler.jpg",
+        "destinations/west-usambara-magamba/Sharp's Akalat.jpg",
+        "destinations/west-usambara-magamba/Spot throat.jpg",
+        "destinations/west-usambara-magamba/Usambara Akalat.jpg",
+        "destinations/west-usambara-magamba/Usambara Weaver.jpg"
+      ]
     },
     {
       "id": "pemba",
@@ -87,8 +107,16 @@
         "20-day-endemic-birding-tanzania",
         "22-days-birding-itinerary-north-east-south-pemba"
       ],
-      "heroImage": "assets/images/from-live-site/destinations/eastern-destination.jpg",
-      "imageStatus": "placeholder"
+      "heroImage": "destinations/pemba-island-birding/a5445e5f-c112-4495-93c1-d98a6cfb84dc.jpg",
+      "imageStatus": "complete",
+      "gallery": [
+        "destinations/pemba-island-birding/a5445e5f-c112-4495-93c1-d98a6cfb84dc.jpg"
+      ],
+      "heroImagePosition": "center 40%",
+      "wildlifeHeroImage": "destinations/pemba-island-birding/a5445e5f-c112-4495-93c1-d98a6cfb84dc.jpg",
+      "wildlifeGallery": [
+        "destinations/pemba-island-birding/a5445e5f-c112-4495-93c1-d98a6cfb84dc.jpg"
+      ]
     },
     {
       "id": "chome",
@@ -103,9 +131,21 @@
         "Eastern Arc transition species"
       ],
       "packageSlugs": [],
-      "heroImage": "assets/images/from-live-site/destinations/eastern-destination.jpg",
-      "imageStatus": "placeholder",
-      "generalNotes": "Included when owner confirms active routes – enquire before assuming on a fixed departure."
+      "heroImage": "destinations/south-pare-chome/Bar-throated Apalis.jpg.jpeg",
+      "imageStatus": "complete",
+      "generalNotes": "Included when owner confirms active routes – enquire before assuming on a fixed departure.",
+      "gallery": [
+        "destinations/south-pare-chome/Bar-throated Apalis.jpg.jpeg",
+        "destinations/south-pare-chome/South Pare white-eye.jpg.jpeg",
+        "destinations/south-pare-chome/Usambara double-colared sunbird.jpg.jpeg"
+      ],
+      "heroImagePosition": "center 40%",
+      "wildlifeHeroImage": "destinations/south-pare-chome/Bar-throated Apalis.jpg.jpeg",
+      "wildlifeGallery": [
+        "destinations/south-pare-chome/Bar-throated Apalis.jpg.jpeg",
+        "destinations/south-pare-chome/South Pare white-eye.jpg.jpeg",
+        "destinations/south-pare-chome/Usambara double-colared sunbird.jpg.jpeg"
+      ]
     },
     {
       "id": "kitulo",
@@ -126,19 +166,33 @@
       "heroImage": "destinations/kitulo-national-park/card-image.jpg",
       "imageStatus": "complete",
       "gallery": [
-        "destinations/kitulo-national-park/card-image.jpg",
-        "destinations/kitulo-national-park/large-section.jpg",
-        "destinations/kitulo-national-park/4b615e98-5a0f-4b1d-a51d-5f2558c7b866.jpg",
-        "destinations/kitulo-national-park/48beb622-1361-4503-917f-450b728c596f.jpg",
-        "destinations/kitulo-national-park/590a1e14-6d64-4f28-9dca-1a0dda0da641.jpg",
         "destinations/kitulo-national-park/16983ece-47da-4ff0-ac67-80511559474e.jpg",
+        "destinations/kitulo-national-park/48beb622-1361-4503-917f-450b728c596f.jpg",
+        "destinations/kitulo-national-park/4b615e98-5a0f-4b1d-a51d-5f2558c7b866.jpg",
+        "destinations/kitulo-national-park/590a1e14-6d64-4f28-9dca-1a0dda0da641.jpg",
         "destinations/kitulo-national-park/afb15ffd-48ec-4420-bed7-70a89fe363c9.jpg",
         "destinations/kitulo-national-park/c1046476-b2f1-4c01-b90e-46b6aecc4a17.jpg",
+        "destinations/kitulo-national-park/card-image.jpg",
         "destinations/kitulo-national-park/d6df09af-9568-4309-9ac9-6327f5767c76.jpg",
         "destinations/kitulo-national-park/e345767b-42fb-4e07-8b78-a637d20542e2.jpg",
-        "destinations/kitulo-national-park/ef794245-98b7-4626-b6f4-e8c66b9e61bc.jpg"
+        "destinations/kitulo-national-park/ef794245-98b7-4626-b6f4-e8c66b9e61bc.jpg",
+        "destinations/kitulo-national-park/large-section.jpg"
       ],
-      "heroImagePosition": "center 40%"
+      "heroImagePosition": "center 40%",
+      "wildlifeHeroImage": "destinations/kitulo-national-park/16983ece-47da-4ff0-ac67-80511559474e.jpg",
+      "wildlifeGallery": [
+        "destinations/kitulo-national-park/16983ece-47da-4ff0-ac67-80511559474e.jpg",
+        "destinations/kitulo-national-park/48beb622-1361-4503-917f-450b728c596f.jpg",
+        "destinations/kitulo-national-park/4b615e98-5a0f-4b1d-a51d-5f2558c7b866.jpg",
+        "destinations/kitulo-national-park/590a1e14-6d64-4f28-9dca-1a0dda0da641.jpg",
+        "destinations/kitulo-national-park/afb15ffd-48ec-4420-bed7-70a89fe363c9.jpg",
+        "destinations/kitulo-national-park/c1046476-b2f1-4c01-b90e-46b6aecc4a17.jpg",
+        "destinations/kitulo-national-park/card-image.jpg",
+        "destinations/kitulo-national-park/d6df09af-9568-4309-9ac9-6327f5767c76.jpg",
+        "destinations/kitulo-national-park/e345767b-42fb-4e07-8b78-a637d20542e2.jpg",
+        "destinations/kitulo-national-park/ef794245-98b7-4626-b6f4-e8c66b9e61bc.jpg",
+        "destinations/kitulo-national-park/large-section.jpg"
+      ]
     },
     {
       "id": "rungwe",
@@ -176,15 +230,25 @@
       "heroImage": "destinations/mufindi-forest/main image.jpg",
       "imageStatus": "complete",
       "gallery": [
-        "destinations/mufindi-forest/main image.jpg",
-        "destinations/mufindi-forest/60e5864e-32f3-4f4d-92d2-b6f54fa86b06.jpg",
         "destinations/mufindi-forest/268ef9ba-b33f-4232-9abe-bec5477f2019.jpg",
+        "destinations/mufindi-forest/60e5864e-32f3-4f4d-92d2-b6f54fa86b06.jpg",
         "destinations/mufindi-forest/612bf612-d493-4711-befe-ba2db8b04e71.jpg",
-        "destinations/mufindi-forest/8100e24a-101b-4e9a-81a8-665c13cdc2a9.jpg",
         "destinations/mufindi-forest/62299c67-4516-4dad-9645-3c05b8d3cdb3.jpg",
-        "destinations/mufindi-forest/69474891-07ab-48fa-b920-cb5121b73614.jpg"
+        "destinations/mufindi-forest/69474891-07ab-48fa-b920-cb5121b73614.jpg",
+        "destinations/mufindi-forest/8100e24a-101b-4e9a-81a8-665c13cdc2a9.jpg",
+        "destinations/mufindi-forest/main image.jpg"
       ],
-      "heroImagePosition": "center 40%"
+      "heroImagePosition": "center 40%",
+      "wildlifeHeroImage": "destinations/mufindi-forest/268ef9ba-b33f-4232-9abe-bec5477f2019.jpg",
+      "wildlifeGallery": [
+        "destinations/mufindi-forest/268ef9ba-b33f-4232-9abe-bec5477f2019.jpg",
+        "destinations/mufindi-forest/60e5864e-32f3-4f4d-92d2-b6f54fa86b06.jpg",
+        "destinations/mufindi-forest/612bf612-d493-4711-befe-ba2db8b04e71.jpg",
+        "destinations/mufindi-forest/62299c67-4516-4dad-9645-3c05b8d3cdb3.jpg",
+        "destinations/mufindi-forest/69474891-07ab-48fa-b920-cb5121b73614.jpg",
+        "destinations/mufindi-forest/8100e24a-101b-4e9a-81a8-665c13cdc2a9.jpg",
+        "destinations/mufindi-forest/main image.jpg"
+      ]
     },
     {
       "id": "arusha-birding",
@@ -230,17 +294,29 @@
       "heroImage": "destinations/lake-manyara-birding/3b85ad0b-230e-4a62-ad47-80eabbf58d38.jpg",
       "imageStatus": "complete",
       "gallery": [
-        "destinations/lake-manyara-birding/3b85ad0b-230e-4a62-ad47-80eabbf58d38.jpg",
         "destinations/lake-manyara-birding/20bdcf52-4cd6-4b99-9404-611387e7256e.jpg",
         "destinations/lake-manyara-birding/36a62107-9ef0-4f69-ae56-62f3e14040d6.jpg",
+        "destinations/lake-manyara-birding/3b85ad0b-230e-4a62-ad47-80eabbf58d38.jpg",
+        "destinations/lake-manyara-birding/51685452-b864-4f57-9d39-2b3f99157432.jpg",
         "destinations/lake-manyara-birding/737b8cd2-4473-4ee7-a2e6-348c2cbaadb8.jpg",
         "destinations/lake-manyara-birding/9356fd88-0990-40a2-9685-3023eede68ab.jpg",
-        "destinations/lake-manyara-birding/51685452-b864-4f57-9d39-2b3f99157432.jpg",
         "destinations/lake-manyara-birding/93663484-bc27-4000-a000-d7e9ac34fe30.jpg",
         "destinations/lake-manyara-birding/a287ec0e-ddbd-4429-8c46-7471409ab781.jpg",
         "destinations/lake-manyara-birding/c50e27d8-6524-4611-85c5-7cf51daf4a6e.jpg"
       ],
-      "heroImagePosition": "center 40%"
+      "heroImagePosition": "center 40%",
+      "wildlifeHeroImage": "destinations/lake-manyara-birding/20bdcf52-4cd6-4b99-9404-611387e7256e.jpg",
+      "wildlifeGallery": [
+        "destinations/lake-manyara-birding/20bdcf52-4cd6-4b99-9404-611387e7256e.jpg",
+        "destinations/lake-manyara-birding/36a62107-9ef0-4f69-ae56-62f3e14040d6.jpg",
+        "destinations/lake-manyara-birding/3b85ad0b-230e-4a62-ad47-80eabbf58d38.jpg",
+        "destinations/lake-manyara-birding/51685452-b864-4f57-9d39-2b3f99157432.jpg",
+        "destinations/lake-manyara-birding/737b8cd2-4473-4ee7-a2e6-348c2cbaadb8.jpg",
+        "destinations/lake-manyara-birding/9356fd88-0990-40a2-9685-3023eede68ab.jpg",
+        "destinations/lake-manyara-birding/93663484-bc27-4000-a000-d7e9ac34fe30.jpg",
+        "destinations/lake-manyara-birding/a287ec0e-ddbd-4429-8c46-7471409ab781.jpg",
+        "destinations/lake-manyara-birding/c50e27d8-6524-4611-85c5-7cf51daf4a6e.jpg"
+      ]
     },
     {
       "id": "ngorongoro-birding",
@@ -260,14 +336,50 @@
         "4-days-ngorongoro-crater-escape",
         "8-days-northern-tarangire-manyara-ngorongoro-serengeti"
       ],
-      "heroImage": "destinations/ngorongoro-birding/0c8e9d88-2115-4b12-81f1-7e74369d2fc1.jpg",
+      "heroImage": "destinations/ngorongoro-birding/main.jpg",
       "imageStatus": "complete",
       "gallery": [
+        "destinations/ngorongoro-birding/043e6ed8-36b3-4179-8736-b42c8de003ab.jpg",
         "destinations/ngorongoro-birding/0c8e9d88-2115-4b12-81f1-7e74369d2fc1.jpg",
+        "destinations/ngorongoro-birding/1a824513-4917-4d62-8e23-d4becc8f37ed.jpg",
+        "destinations/ngorongoro-birding/1e9562a9-b095-47af-8000-05e61ebd3ee3.jpg",
+        "destinations/ngorongoro-birding/37757d39-8b6a-4f2d-820f-c02070fcbd25.jpg",
+        "destinations/ngorongoro-birding/53599a72-8634-4dd1-8f50-f22f3fd9e536.jpg",
+        "destinations/ngorongoro-birding/562f7887-3e5e-4f91-a0a9-bc715337579a.jpg",
+        "destinations/ngorongoro-birding/9727c62b-3be4-43a1-b8c9-bebce183da62.jpg",
+        "destinations/ngorongoro-birding/9abbb9a8-4030-4e83-860e-e4be4f3624ab.jpg",
+        "destinations/ngorongoro-birding/b1d30348-d2dd-4f1b-9d61-776b857296bc.jpg",
+        "destinations/ngorongoro-birding/b2266c3e-5738-4ab0-b213-fba70d1cf27c.jpg",
         "destinations/ngorongoro-birding/bae7abb8-560a-458e-97f5-0cd1fa0381b2.jpg",
-        "destinations/ngorongoro-birding/d894f7d3-9d5a-454e-addc-536d34824f4d.jpg"
+        "destinations/ngorongoro-birding/d24650ff-2b2a-4bb5-b14e-ca2eed09a0c9.jpg",
+        "destinations/ngorongoro-birding/d894f7d3-9d5a-454e-addc-536d34824f4d.jpg",
+        "destinations/ngorongoro-birding/e152ab7b-6964-4804-9643-1f188a1face1.jpg",
+        "destinations/ngorongoro-birding/fcc35973-b515-4642-8941-cdae23196c3f.jpg",
+        "destinations/ngorongoro-birding/main.jpg",
+        "destinations/ngorongoro-birding/main1.jpg"
       ],
-      "heroImagePosition": "center 40%"
+      "heroImagePosition": "center 40%",
+      "wildlifeHeroImage": "destinations/ngorongoro-birding/043e6ed8-36b3-4179-8736-b42c8de003ab.jpg",
+      "wildlifeGallery": [
+        "destinations/ngorongoro-birding/043e6ed8-36b3-4179-8736-b42c8de003ab.jpg",
+        "destinations/ngorongoro-birding/0c8e9d88-2115-4b12-81f1-7e74369d2fc1.jpg",
+        "destinations/ngorongoro-birding/1a824513-4917-4d62-8e23-d4becc8f37ed.jpg",
+        "destinations/ngorongoro-birding/1e9562a9-b095-47af-8000-05e61ebd3ee3.jpg",
+        "destinations/ngorongoro-birding/37757d39-8b6a-4f2d-820f-c02070fcbd25.jpg",
+        "destinations/ngorongoro-birding/53599a72-8634-4dd1-8f50-f22f3fd9e536.jpg",
+        "destinations/ngorongoro-birding/562f7887-3e5e-4f91-a0a9-bc715337579a.jpg",
+        "destinations/ngorongoro-birding/9727c62b-3be4-43a1-b8c9-bebce183da62.jpg",
+        "destinations/ngorongoro-birding/9abbb9a8-4030-4e83-860e-e4be4f3624ab.jpg",
+        "destinations/ngorongoro-birding/b1d30348-d2dd-4f1b-9d61-776b857296bc.jpg",
+        "destinations/ngorongoro-birding/b2266c3e-5738-4ab0-b213-fba70d1cf27c.jpg",
+        "destinations/ngorongoro-birding/bae7abb8-560a-458e-97f5-0cd1fa0381b2.jpg",
+        "destinations/ngorongoro-birding/d24650ff-2b2a-4bb5-b14e-ca2eed09a0c9.jpg",
+        "destinations/ngorongoro-birding/d894f7d3-9d5a-454e-addc-536d34824f4d.jpg",
+        "destinations/ngorongoro-birding/e152ab7b-6964-4804-9643-1f188a1face1.jpg",
+        "destinations/ngorongoro-birding/fcc35973-b515-4642-8941-cdae23196c3f.jpg",
+        "destinations/ngorongoro-birding/main.jpg",
+        "destinations/ngorongoro-birding/main1.jpg"
+      ]
     }
   ]
 }

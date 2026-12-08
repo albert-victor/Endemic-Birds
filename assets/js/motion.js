@@ -88,9 +88,12 @@
     bindStaggerScroll(parent);
     const freeze =
       parent.hasAttribute("data-reveal-once") || Boolean(parent.closest(".pkg-detail-flow, .pkg-detail-body"));
+    const capAttr = parent.getAttribute("data-reveal-stagger-cap");
+    const cap = capAttr ? parseInt(capAttr, 10) : NaN;
     const kids = [...parent.children];
     kids.forEach((child, i) => {
-      child.style.setProperty("--reveal-i", String(i));
+      const staggerIndex = Number.isFinite(cap) ? Math.min(i, cap) : i;
+      child.style.setProperty("--reveal-i", String(staggerIndex));
       child.classList.add("reveal-item");
       if (freeze) {
         child.setAttribute("data-reveal-once", "");

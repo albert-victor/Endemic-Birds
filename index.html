@@ -14,7 +14,10 @@
     <meta property="og:type" content="website" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Marck+Script&display=swap" rel="stylesheet" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Marck+Script&family=Outfit:wght@700;800&display=swap"
+      rel="stylesheet"
+    />
     <link rel="stylesheet" href="preview-luxury/fonts.css" />
     <link rel="stylesheet" href="preview-luxury/fonts/futura-pt.css" />
     <link rel="stylesheet" href="assets/css/typography-site.css" />
@@ -28,32 +31,13 @@
     <link rel="stylesheet" href="assets/css/pattern-accent.css" />
     <link rel="stylesheet" href="assets/css/site-loader-dots.css" />
     <link rel="stylesheet" href="assets/css/media-clarity.css" />
-    <script>
-      document.documentElement.classList.add("is-loading", "is-branded-entry");
-    </script>
+    <link rel="stylesheet" href="assets/css/brand-display-v3.css" />
+    <link rel="stylesheet" href="assets/css/hero-landing-sharp.css" />
   </head>
   <body class="has-grain has-hero-nav" data-nav="home">
-    <div class="site-loader" data-site-loader data-loader-scope="home" aria-hidden="true">
-      <div class="site-loader-inner">
-        <div class="eb-loader-stack is-ready">
-          <span class="eb-loader-logo-wrap">
-            <img
-              class="eb-loader-logo"
-              src="assets/images/from-live-site/brand/bird-logo.png"
-              alt=""
-              width="80"
-              height="80"
-              fetchpriority="high"
-              decoding="sync"
-            />
-          </span>
-          <div class="eb-loader-dots" role="status" aria-label="Please wait">
-            <span class="eb-loader-dots__dot eb-loader-dots__dot--orange" aria-hidden="true"></span>
-            <span class="eb-loader-dots__dot eb-loader-dots__dot--green" aria-hidden="true"></span>
-            <span class="eb-loader-dots__dot eb-loader-dots__dot--charcoal" aria-hidden="true"></span>
-          </div>
-        </div>
-      </div>
+    <script src="assets/js/site-loader-boot.js"></script>
+    <div class="site-loader" data-site-loader data-loader-scope="auto" aria-hidden="true">
+      <div class="site-loader-inner"></div>
     </div>
     <script>window.__ASSET_PREFIX__ = "";</script>
     <script src="assets/js/loader-dots.js"></script>
@@ -79,6 +63,7 @@
         </div>
         <div class="hero-push-inner" data-hero-copy>
           <div class="hero-push-copy" data-hero-copy-panel>
+            <p class="hero-push-eyebrow" data-hero-eyebrow>Tanzania</p>
             <h1 class="hero-push-title hero-push-title--stack" data-hero-title>
               <span class="hero-push-title-line">Let's Go Birding,</span>
               <span class="hero-push-title-line hero-push-title-line--last">Tanzania</span>
@@ -103,9 +88,14 @@
           <h2 class="section-title section-title--wide reveal is-visible" id="bird-of-day-heading" data-reveal>
             Rare &amp; endemic targets
           </h2>
-          <p class="section-lead reveal is-visible" data-reveal>
-            Verified photos from our species catalogue – swipe, pick a name in the list below, or open the
-            <a class="section-lead-link" href="birding/special-birds/index.html">full special-birds catalogue</a>.
+          <p class="section-lead reveal is-visible" data-reveal data-birds-showcase-lead>
+            Verified photos from our species catalogue – swipe the slideshow or use the arrows.
+          </p>
+          <p class="birds-showcase-head__cta reveal is-visible" data-reveal>
+            <a class="btn btn-solid birds-showcase__catalog-cta" href="birding/special-birds/index.html">
+              <span>View full catalogue</span>
+              <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+            </a>
           </p>
         </div>
         <div data-bird-of-day class="birds-showcase-mount"></div>

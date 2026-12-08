@@ -1,6 +1,6 @@
 {
   "meta": {
-    "builtAt": "2026-12-07T08:31:47.151Z",
+    "builtAt": "2026-12-08T15:11:32.857Z",
     "note": "Built from accommodations/{slug} and assets/images/accommodations/{slug}. Run: npm run build:accommodation-galleries"
   },
   "galleries": {

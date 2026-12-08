@@ -34,7 +34,17 @@
         "destinations/udzungwa-mountains/172303123.V9IXW22h.UdzungwaRedColobus2.jpg",
         "destinations/udzungwa-mountains/486251203_1232215955578565_1190110822328643579_n.jpg"
       ],
-      "imageStatus": "complete"
+      "imageStatus": "complete",
+      "wildlifeHeroImage": "destinations/udzungwa-mountains/171965085.xYlmvlv2.RufouswingedSunbird4.jpg",
+      "wildlifeGallery": [
+        "destinations/udzungwa-mountains/171965085.xYlmvlv2.RufouswingedSunbird4.jpg",
+        "destinations/udzungwa-mountains/171965100.pKbr21n1.RufouswingedSunbird5.jpg",
+        "destinations/udzungwa-mountains/171975226.4BA9ArNA.Spotthroat.jpg",
+        "destinations/udzungwa-mountains/171982295.Pj5TWKZ6.IringaAkalat4.jpg",
+        "destinations/udzungwa-mountains/171986902.q2QBX7VU.SwynnertonsRobin3 (1).jpg",
+        "destinations/udzungwa-mountains/172303123.V9IXW22h.UdzungwaRedColobus2.jpg",
+        "destinations/udzungwa-mountains/486251203_1232215955578565_1190110822328643579_n.jpg"
+      ]
     },
     {
       "id": "ukaguru",
@@ -55,11 +65,38 @@
         "Important Important Bird Area (IBA) connectivity between Uluguru, Rubeho and Udzungwa forests."
       ],
       "generalNotes": "Access and timing are route-specific; we plan Ukaguru as a focused forest extension on tailor-made southern endemic itineraries.",
-      "heroImage": "assets/images/southern-circuit/uluti/hero.jpg",
+      "heroImage": "destinations/ukaguru-mountains/main.jpg",
       "gallery": [
-        "assets/images/southern-circuit/uluti/hero.jpg"
+        "destinations/ukaguru-mountains/03364a4f-5d0c-45fa-a9c3-29adb9a976a8.jpg",
+        "destinations/ukaguru-mountains/0bec010f-8cf1-4be5-a4c0-8eba9565b4b5.jpg",
+        "destinations/ukaguru-mountains/18d52dff-315a-4fb7-bf3f-03e5be7565b1.jpg",
+        "destinations/ukaguru-mountains/2da94431-d68e-4243-81a0-181f41db8773.jpg",
+        "destinations/ukaguru-mountains/57d74a63-e90d-455e-b47a-8fc9a7050287.jpg",
+        "destinations/ukaguru-mountains/5ffee3fb-f9da-4c7b-a771-9889ef4c30eb.jpg",
+        "destinations/ukaguru-mountains/76930981-a8a0-4cdb-94bb-cec5da276d39.jpg",
+        "destinations/ukaguru-mountains/8c242ad9-7f4d-41e6-bf70-89f63a2bad4a.jpg",
+        "destinations/ukaguru-mountains/c7d46bec-d32e-4af1-ba9c-d4d40268d4be.jpg",
+        "destinations/ukaguru-mountains/d1378035-b36e-4ae7-8198-2dd87b8adcd8.jpg",
+        "destinations/ukaguru-mountains/da22acbe-d812-4c04-8275-7c36894de058.jpg",
+        "destinations/ukaguru-mountains/main.jpg"
       ],
-      "imageStatus": "complete"
+      "imageStatus": "complete",
+      "heroImagePosition": "center 40%",
+      "wildlifeHeroImage": "destinations/ukaguru-mountains/03364a4f-5d0c-45fa-a9c3-29adb9a976a8.jpg",
+      "wildlifeGallery": [
+        "destinations/ukaguru-mountains/03364a4f-5d0c-45fa-a9c3-29adb9a976a8.jpg",
+        "destinations/ukaguru-mountains/0bec010f-8cf1-4be5-a4c0-8eba9565b4b5.jpg",
+        "destinations/ukaguru-mountains/18d52dff-315a-4fb7-bf3f-03e5be7565b1.jpg",
+        "destinations/ukaguru-mountains/2da94431-d68e-4243-81a0-181f41db8773.jpg",
+        "destinations/ukaguru-mountains/57d74a63-e90d-455e-b47a-8fc9a7050287.jpg",
+        "destinations/ukaguru-mountains/5ffee3fb-f9da-4c7b-a771-9889ef4c30eb.jpg",
+        "destinations/ukaguru-mountains/76930981-a8a0-4cdb-94bb-cec5da276d39.jpg",
+        "destinations/ukaguru-mountains/8c242ad9-7f4d-41e6-bf70-89f63a2bad4a.jpg",
+        "destinations/ukaguru-mountains/c7d46bec-d32e-4af1-ba9c-d4d40268d4be.jpg",
+        "destinations/ukaguru-mountains/d1378035-b36e-4ae7-8198-2dd87b8adcd8.jpg",
+        "destinations/ukaguru-mountains/da22acbe-d812-4c04-8275-7c36894de058.jpg",
+        "destinations/ukaguru-mountains/main.jpg"
+      ]
     },
     {
       "id": "mikumi",
@@ -88,7 +125,19 @@
         "destinations/mikumi-national-park/Racket-tailed Roller.jpg"
       ],
       "imageStatus": "complete",
-      "heroImagePosition": "center 40%"
+      "heroImagePosition": "center 40%",
+      "experienceTypes": [
+        "birding",
+        "wildlife"
+      ],
+      "wildlifeHeroImage": "assets/images/wildlife/destinations/mikumi-national-park/hero.jpg",
+      "wildlifeGallery": [
+        "assets/images/wildlife/destinations/mikumi-national-park/gallery-1.jpg",
+        "assets/images/wildlife/destinations/mikumi-national-park/gallery-2.jpg",
+        "assets/images/wildlife/destinations/mikumi-national-park/gallery-3.jpg",
+        "assets/images/wildlife/destinations/mikumi-national-park/gallery-4.jpg",
+        "assets/images/wildlife/destinations/mikumi-national-park/gallery-5.jpg"
+      ]
     },
     {
       "id": "ruaha",
@@ -110,8 +159,13 @@
         "Huge, remote country means quiet roads, riverine gullies and baobab studded ridges – excellent for photographers."
       ],
       "generalNotes": "Based in Iringa, Endemic Birds treats Ruaha as a core southern endemic and wildlife anchor.",
-      "heroImage": "destinations/ruaha-national-park/_DSC8274.JPG",
+      "heroImage": "destinations/ruaha-national-park/main.jpg",
       "gallery": [
+        "destinations/ruaha-national-park/147a4e2b-de8e-48bd-af99-8e893d45eb45.jpg",
+        "destinations/ruaha-national-park/4e2851ab-48c3-477c-881b-80c61b6c0ea0.jpg",
+        "destinations/ruaha-national-park/874466eb-df8e-4c83-b47a-c6936ac2e79b.jpg",
+        "destinations/ruaha-national-park/fc34cd09-6250-4432-8f18-8bec8efa4a06.jpg",
+        "destinations/ruaha-national-park/main.jpg",
         "destinations/ruaha-national-park/_DSC8274.JPG",
         "destinations/ruaha-national-park/_DSC8290.JPG",
         "destinations/ruaha-national-park/_DSC8295.JPG",
@@ -120,7 +174,30 @@
         "destinations/ruaha-national-park/_DSC8313.JPG"
       ],
       "imageStatus": "complete",
-      "heroImagePosition": "center 40%"
+      "heroImagePosition": "center 40%",
+      "experienceTypes": [
+        "birding",
+        "wildlife"
+      ],
+      "wildlifeHeroImage": "destinations/ruaha-national-park/main.jpg",
+      "wildlifeGallery": [
+        "destinations/ruaha-national-park/147a4e2b-de8e-48bd-af99-8e893d45eb45.jpg",
+        "destinations/ruaha-national-park/4e2851ab-48c3-477c-881b-80c61b6c0ea0.jpg",
+        "destinations/ruaha-national-park/874466eb-df8e-4c83-b47a-c6936ac2e79b.jpg",
+        "destinations/ruaha-national-park/fc34cd09-6250-4432-8f18-8bec8efa4a06.jpg",
+        "destinations/ruaha-national-park/main.jpg",
+        "destinations/ruaha-national-park/_DSC8274.JPG",
+        "destinations/ruaha-national-park/_DSC8290.JPG",
+        "destinations/ruaha-national-park/_DSC8295.JPG",
+        "destinations/ruaha-national-park/_DSC8304.JPG",
+        "destinations/ruaha-national-park/_DSC8311.JPG",
+        "destinations/ruaha-national-park/_DSC8313.JPG",
+        "assets/images/wildlife/destinations/ruaha-national-park/gallery-1.jpg",
+        "assets/images/wildlife/destinations/ruaha-national-park/gallery-2.jpg",
+        "assets/images/wildlife/destinations/ruaha-national-park/gallery-3.jpg",
+        "assets/images/wildlife/destinations/ruaha-national-park/gallery-4.jpg",
+        "assets/images/wildlife/destinations/ruaha-national-park/gallery-5.jpg"
+      ]
     },
     {
       "id": "uluti",
@@ -179,7 +256,14 @@
         "destinations/rubeho-mountains/SkyeDouble-collared Sunbird.jpg"
       ],
       "imageStatus": "complete",
-      "heroImagePosition": "center 40%"
+      "heroImagePosition": "center 40%",
+      "wildlifeHeroImage": "destinations/rubeho-mountains/gallardy sunbird.jpg",
+      "wildlifeGallery": [
+        "destinations/rubeho-mountains/gallardy sunbird.jpg",
+        "destinations/rubeho-mountains/Rubeho Akalat.jpg",
+        "destinations/rubeho-mountains/Rubeho Warbler.jpg",
+        "destinations/rubeho-mountains/SkyeDouble-collared Sunbird.jpg"
+      ]
     },
     {
       "id": "nyerere",
@@ -206,15 +290,32 @@
         "19-days-southern-endemic-birding",
         "10-days-south-west-tanzania"
       ],
-      "heroImage": "assets/images/southern-circuit/nyerere/hero.jpg",
+      "heroImage": "destinations/nyerere-national-park(birding)/main.jpg",
       "gallery": [
-        "assets/images/southern-circuit/nyerere/gallery-1.jpg",
-        "assets/images/southern-circuit/nyerere/gallery-2.jpg",
-        "assets/images/southern-circuit/nyerere/gallery-3.jpg",
-        "assets/images/southern-circuit/nyerere/gallery-4.jpg",
-        "assets/images/southern-circuit/nyerere/gallery-5.jpg"
+        "destinations/nyerere-national-park(birding)/03364a4f-5d0c-45fa-a9c3-29adb9a976a8.jpg",
+        "destinations/nyerere-national-park(birding)/0bec010f-8cf1-4be5-a4c0-8eba9565b4b5.jpg",
+        "destinations/nyerere-national-park(birding)/18d52dff-315a-4fb7-bf3f-03e5be7565b1.jpg",
+        "destinations/nyerere-national-park(birding)/8c242ad9-7f4d-41e6-bf70-89f63a2bad4a.jpg",
+        "destinations/nyerere-national-park(birding)/d1378035-b36e-4ae7-8198-2dd87b8adcd8.jpg",
+        "destinations/nyerere-national-park(birding)/da22acbe-d812-4c04-8275-7c36894de058.jpg",
+        "destinations/nyerere-national-park(birding)/main.jpg"
       ],
-      "imageStatus": "complete"
+      "imageStatus": "complete",
+      "heroImagePosition": "center 40%",
+      "wildlifeHeroImage": "destinations/nyerere-national-park(birding)/nyerere wildlife.jpg",
+      "experienceTypes": [
+        "birding",
+        "wildlife"
+      ],
+      "wildlifeGallery": [
+        "destinations/nyerere-national-park(birding)/nyerere wildlife.jpg",
+        "destinations/nyerere-national-park(birding)/nyerere-wild.jpg",
+        "assets/images/wildlife/destinations/nyerere-national-park/gallery-1.jpg",
+        "assets/images/wildlife/destinations/nyerere-national-park/gallery-2.jpg",
+        "assets/images/wildlife/destinations/nyerere-national-park/gallery-3.jpg",
+        "assets/images/wildlife/destinations/nyerere-national-park/gallery-4.jpg",
+        "assets/images/wildlife/destinations/nyerere-national-park/gallery-5.jpg"
+      ]
     },
     {
       "id": "rondo-plateau",
@@ -240,20 +341,29 @@
         "19-days-southern-endemic-birding",
         "22-days-birding-itinerary-north-east-south-pemba"
       ],
-      "heroImage": "destinations/rondo-plateau/BohmsBeeeater5.jpg",
+      "heroImage": "destinations/rondo-plateau/Bohm's Beeeater5.jpg",
       "gallery": [
-        "destinations/rondo-plateau/BohmsBeeeater5.jpg",
         "destinations/rondo-plateau/Bohm's Beeeater5.jpg",
+        "destinations/rondo-plateau/BohmsBeeeater5.jpg",
         "destinations/rondo-plateau/East Coast Akalat.jpg",
         "destinations/rondo-plateau/Pel's Fishing Owl.jpg",
         "destinations/rondo-plateau/Reichenow's batis.jpg"
       ],
       "imageStatus": "complete",
-      "heroImagePosition": "center 40%"
+      "heroImagePosition": "center 40%",
+      "wildlifeHeroImage": "destinations/rondo-plateau/Bohm's Beeeater5.jpg",
+      "wildlifeGallery": [
+        "destinations/rondo-plateau/Bohm's Beeeater5.jpg",
+        "destinations/rondo-plateau/BohmsBeeeater5.jpg",
+        "destinations/rondo-plateau/East Coast Akalat.jpg",
+        "destinations/rondo-plateau/Pel's Fishing Owl.jpg",
+        "destinations/rondo-plateau/Reichenow's batis.jpg"
+      ]
     },
     {
       "id": "kilombero-plains",
       "slug": "kilombero-plains",
+      "excludeFromBirdingCatalog": true,
       "name": "Kilombero Plains",
       "location": "Morogoro Region · Kilombero floodplain IBA",
       "summary": "Vast seasonal floodplain and wetland mosaic – global stronghold for Kilombero endemics where the river meets miombo and grassland.",

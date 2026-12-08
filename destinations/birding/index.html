@@ -12,23 +12,45 @@
     <link rel="stylesheet" href="../../assets/css/styles.css" />
     <link rel="stylesheet" href="../../assets/css/site-enhancements.css" />
     <link rel="stylesheet" href="../../assets/css/home-v2.css" />
+    <link rel="stylesheet" href="../../assets/css/site-loader-dots.css" />
   </head>
   <body
-    class="has-grain destinations-mode-birding"
+    class="has-grain has-hero-nav destinations-mode-birding"
     data-nav="destinations"
     data-destinations-page
     data-destinations-preset="birding"
   >
-    <a class="skip-link" href="#main">Skip to main content</a>
+<script src="../../assets/js/site-loader-boot.js"></script>
+    <div class="site-loader" data-site-loader data-loader-scope="auto" aria-hidden="true">
+      <div class="site-loader-inner"></div>
+    </div>
+    <script src="../../assets/js/loader-dots.js"></script>
+    <script src="../../assets/js/site-loader.js"></script>
+<a class="skip-link" href="#main">Skip to main content</a>
     <div id="site-header"></div>
     <main id="main">
-      <section class="section destinations-landing" style="padding-top: 7rem" data-destinations-hero>
+      <section class="hero hero--landing" aria-label="Birding destinations" data-destinations-hero>
+        <div class="hero-media" aria-hidden="true">
+          <div class="hero-slide is-active" style="--hero-img: url('../../assets/images/home/hero/slide-birding-1.jpg')"></div>
+          <div class="hero-slide" style="--hero-img: url('../../assets/images/home/hero/slide-birding-2.jpg')"></div>
+          <div class="hero-slide" style="--hero-img: url('../../assets/images/home/hero/slide-birding-3.jpg')"></div>
+        </div>
+        <div class="hero-scrim"></div>
+        <div class="container hero-inner page-hero-inner">
+          <h1 class="page-hero-title reveal" data-reveal data-dest-title>Birding destinations</h1>
+          <p class="page-hero-lead reveal" data-reveal data-dest-lead>
+            Every park and forest site we bird in Tanzania – pick a destination to open its field notes and linked safaris.
+          </p>
+          <div class="hero-actions reveal" data-reveal>
+            <a class="btn btn-solid" href="#destinations-grid">Browse all sites</a>
+          </div>
+        </div>
+      </section>
+      <section class="section destinations-landing">
         <div class="container catalog-page">
-          <header class="catalog-page-head">
-            <h1 class="section-title" data-dest-title>Birding destinations</h1>
-            <p class="section-lead" data-dest-lead>
-              Every park and forest site we bird in Tanzania – pick a destination to open its field notes and linked safaris.
-            </p>
+          <header class="catalog-page-head visually-hidden">
+            <h2 class="section-title" data-dest-title-fallback>Birding destinations</h2>
+            <p class="section-lead" data-dest-lead-fallback>Catalog</p>
           </header>
           <form class="filters-bar filters-bar--compact filters-bar--discover" data-filters>
             <input type="hidden" name="interest" value="birding" />
@@ -45,8 +67,6 @@
             </label>
             <button type="button" class="btn btn-outline" data-clear-filters>Reset</button>
           </form>
-          <p class="section-lead filters-lead-note">Circuit pages summarise regions; cards below are individual parks and forest sites with linked safaris where published.</p>
-          <div class="dest-rows dest-rows--birding-highlights" data-birding-dest-highlights aria-label="Featured birding destinations"></div>
           <div id="destinations-grid" data-catalog="destinations" data-destinations-preset="birding">
             <p class="catalog-meta"><span data-count>0</span> destinations</p>
             <div data-catalog-grid></div>
@@ -66,7 +86,6 @@
     <script src="../../assets/js/motion.js" defer></script>
     <script src="../../assets/js/catalog.js" defer></script>
     <script src="../../assets/js/carousels.js" defer></script>
-    <script src="../../assets/js/birding-dest-highlights.js" defer></script>
     <script src="../../assets/js/destinations-page.js" defer></script>
     <script src="../../assets/js/main.js" defer></script>
   </body>

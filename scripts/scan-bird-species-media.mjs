@@ -5,6 +5,7 @@ import { fileURLToPath } from "url";
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const speciesDir = path.join(root, "assets", "images", "species");
 const catalogueDir = path.join(root, "catalogue");
+const destinationsDir = path.join(root, "destinations");
 const mediaPath = path.join(root, "content", "bird-species-media.json");
 const indexPath = path.join(root, "content", "bird-species-index.json");
 
@@ -30,7 +31,17 @@ const CATALOGUE_SLUG_ALIASES = {
   hornbill: "tockus-alboterminatus",
   gonolek: "laniarius-funebris",
   courser: "cursorius-rufus",
+  "buff-bellied warbler": "phyllolais-pulchella",
 };
+
+const DESTINATION_FILE_SLUG_ALIASES = {
+  "arnots chat": "myrmecocichla-arnotti",
+  bohmsbeeeater5: "merops-boehmi",
+  "bohms beeeater5": "merops-boehmi",
+};
+
+const SKIP_DEST_BASENAME = /^(main\d*|hero\d*)$/i;
+const UUID_BASENAME = /^[0-9a-f]{8}-[0-9a-f]{4}-/i;
 
 function assetSrc(relFromRoot) {
   return relFromRoot.replace(/\\/g, "/");
@@ -67,6 +78,19 @@ function resolveCatalogueSlug(folderName) {
   return null;
 }
 
+function optCataloguePaths(src) {
+  const norm = String(src).replace(/\\/g, "/");
+  if (!norm.startsWith("catalogue/") || norm.includes("/_opt/")) return {};
+  const sub = norm.slice("catalogue/".length);
+  const base = sub.replace(/\.(jpe?g|png|webp|avif)$/i, "");
+  const card = `catalogue/_opt/${base}.webp`;
+  const large = `catalogue/_opt/${base}-lg.webp`;
+  const extra = {};
+  if (fs.existsSync(path.join(root, card))) extra.srcCard = card;
+  if (fs.existsSync(path.join(root, large))) extra.srcLarge = large;
+  return extra;
+}
+
 function imagesFromDir(baseRel, folderPath, commonName) {
   const files = fs
     .readdirSync(folderPath)
@@ -81,6 +105,7 @@ function imagesFromDir(baseRel, folderPath, commonName) {
     const isHero = file.toLowerCase().startsWith("hero");
     return {
       src: rel,
+      ...optCataloguePaths(rel),
       alt: commonName,
       verifiedPhoto: true,
       primary: isHero || i === 0,
@@ -89,14 +114,59 @@ function imagesFromDir(baseRel, folderPath, commonName) {
   });
 }
 
+function stemFromImageFilename(filename) {
+  let stem = path.basename(filename);
+  while (/\.(jpe?g|png|webp|avif)$/i.test(stem)) {
+    stem = stem.replace(/\.(jpe?g|png|webp|avif)$/i, "");
+  }
+  return stem;
+}
+
+function looksLikeSpeciesFilename(filename) {
+  const stem = stemFromImageFilename(filename);
+  if (UUID_BASENAME.test(stem)) return false;
+  if (SKIP_DEST_BASENAME.test(stem)) return false;
+  if (/wild\s*life|yerere\s*wild/i.test(stem) && !/(owl|chat|apalis|roller|bee|warbler|bustard)/i.test(stem)) {
+    return false;
+  }
+  return stem.length >= 6;
+}
+
+function resolveImageFilenameToSlug(filename) {
+  const norm = normalizeLabel(
+    stemFromImageFilename(filename)
+      .replace(/\([^)]*\)/g, " ")
+      .replace(/,/g, " ")
+  );
+  const compact = norm.replace(/\s/g, "");
+  if (DESTINATION_FILE_SLUG_ALIASES[norm]) return DESTINATION_FILE_SLUG_ALIASES[norm];
+  if (DESTINATION_FILE_SLUG_ALIASES[compact]) return DESTINATION_FILE_SLUG_ALIASES[compact];
+
+  for (const sp of speciesList) {
+    const com = normalizeLabel(sp.commonName);
+    if (!com || com.length < 6) continue;
+    if (norm === com) return sp.slug;
+    if (norm.includes(com) || com.includes(norm)) return sp.slug;
+    const comCompact = com.replace(/\s/g, "");
+    if (comCompact.length >= 10 && compact.includes(comCompact)) return sp.slug;
+    const sci = normalizeLabel(sp.scientificName);
+    if (sci.length >= 8 && norm.includes(sci)) return sp.slug;
+  }
+  return null;
+}
+
 function mergeImages(existing, incoming) {
   const out = [...(existing || [])];
-  const seen = new Set(out.map((im) => im.src));
+  const bySrc = new Map(out.map((im) => [im.src, im]));
   for (const im of incoming) {
-    if (!seen.has(im.src)) {
-      seen.add(im.src);
-      out.push(im);
+    const prev = bySrc.get(im.src);
+    if (prev) {
+      if (im.srcCard) prev.srcCard = im.srcCard;
+      if (im.srcLarge) prev.srcLarge = im.srcLarge;
+      continue;
     }
+    out.push(im);
+    bySrc.set(im.src, im);
   }
   if (out.length && !out.some((im) => im.primary)) out[0].primary = true;
   return out;
@@ -121,7 +191,7 @@ if (fs.existsSync(speciesDir)) {
 
 if (fs.existsSync(catalogueDir)) {
   for (const folder of fs.readdirSync(catalogueDir, { withFileTypes: true })) {
-    if (!folder.isDirectory() || folder.name.startsWith(".")) continue;
+    if (!folder.isDirectory() || folder.name.startsWith(".") || folder.name === "_opt") continue;
     const slug = resolveCatalogueSlug(folder.name);
     if (!slug) {
       unlinkedFolders.push(`catalogue/${folder.name}`);
@@ -134,6 +204,39 @@ if (fs.existsSync(catalogueDir)) {
     if (!images.length) continue;
     const prev = bySlug[slug]?.images || [];
     bySlug[slug] = { images: mergeImages(prev, images) };
+  }
+}
+
+if (fs.existsSync(destinationsDir)) {
+  for (const dest of fs.readdirSync(destinationsDir, { withFileTypes: true })) {
+    if (!dest.isDirectory() || dest.name.startsWith(".")) continue;
+    const destPath = path.join(destinationsDir, dest.name);
+    for (const entry of fs.readdirSync(destPath, { withFileTypes: true })) {
+      if (!entry.isFile()) continue;
+      const ext = path.extname(entry.name).toLowerCase();
+      if (!IMAGE_EXT.has(ext)) continue;
+      if (!looksLikeSpeciesFilename(entry.name)) continue;
+      const slug = resolveImageFilenameToSlug(entry.name);
+      if (!slug) {
+        unlinkedFolders.push(`destinations/${dest.name}/${entry.name}`);
+        continue;
+      }
+      const meta = indexBySlug[slug];
+      const commonName = meta?.commonName || titleCase(slug);
+      const rel = assetSrc(path.join("destinations", dest.name, entry.name));
+      const incoming = [
+        {
+          src: rel,
+          ...optCataloguePaths(rel),
+          alt: commonName,
+          verifiedPhoto: true,
+          primary: false,
+          imageRole: "species",
+        },
+      ];
+      const prev = bySlug[slug]?.images || [];
+      bySlug[slug] = { images: mergeImages(prev, incoming) };
+    }
   }
 }
 
@@ -156,10 +259,13 @@ for (const [slug, pack] of Object.entries(bySlug)) {
 const out = {
   schemaVersion: "1.1.0",
   updatedAt: new Date().toISOString().slice(0, 10),
-  folderConvention: "assets/images/species/{slug}/ and catalogue/{label}/",
+  folderConvention:
+    "assets/images/species/{slug}/, catalogue/{label}/, and species-named files under destinations/{site}/",
   namingHints: [
     "Folder name must match species slug from content/bird-species-index.json",
     "catalogue/ subfolders map by common name (e.g. ruaha chat → myrmecocichla-collaris)",
+    "destinations/ photos link when the file name matches the species common or scientific name",
+    "Run npm run optimize:catalogue before scan when adding heavy originals under catalogue/",
     "Run npm run build:bird-index after changing checklists, then npm run scan:bird-media",
   ],
   bySlug: mergedBySlug,

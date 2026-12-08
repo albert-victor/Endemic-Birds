@@ -286,11 +286,50 @@
 }
 
 .about-gallery-section__head {
-  margin-bottom: 1.25rem;
+  margin-bottom: clamp(1.35rem, 3.5vw, 2rem);
+  max-width: 40rem;
 }
 
-.about-gallery-section__head .about-section-heading {
-  margin: 0.35rem 0 0;
+.about-gallery-section__eyebrow {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: clamp(0.8rem, 1.85vw, 0.95rem);
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-gold);
+}
+
+.about-gallery-section__title {
+  margin: 0.45rem 0 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 4.5vw, 2.65rem);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--color-forest-deep);
+}
+
+/* Gallery page grids – quicker scroll-in (smaller step, shorter travel, capped stagger) */
+.about-gallery-full .about-gallery__grid--section.reveal-stagger {
+  --reveal-stagger-step: 28ms;
+}
+
+.about-gallery-full .about-gallery__grid--section.reveal-stagger > .about-gallery__cell.reveal-item {
+  transform: translate3d(0, 32px, 0) scale(0.992);
+  transition-duration: 0.52s;
+}
+
+.about-gallery-full .about-gallery__grid--section.reveal-stagger > .about-gallery__cell.reveal-item.is-visible {
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+.about-gallery-full .about-gallery__grid--section.reveal-stagger > .about-gallery__cell.reveal-item:not(.is-visible) .about-gallery__cell-media img {
+  transform: scale(1.02);
+}
+
+.about-gallery-full .about-gallery__grid--section.reveal-stagger > .about-gallery__cell.reveal-item.is-visible .about-gallery__cell-media img {
+  transform: scale(1);
 }
 
 .about-gallery__caption {
@@ -1325,6 +1364,94 @@
 .partners-page-card__ended {
   font-size: 0.82rem;
   font-weight: 500;
+  color: var(--color-text-soft);
+}
+
+.photographers-grid {
+  display: grid;
+  gap: 1.25rem;
+  margin: 0 0 2rem;
+}
+
+@media (min-width: 720px) {
+  .photographers-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.photographers-card {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 1rem;
+  align-items: start;
+  padding: 1.15rem 1.25rem;
+  border-radius: var(--radius-lg);
+  border: 1px solid rgba(58, 52, 46, 0.12);
+  background: #fff;
+}
+
+.photographers-card__media img {
+  width: 5.5rem;
+  height: 5.5rem;
+  object-fit: cover;
+  border-radius: var(--radius-md);
+}
+
+.photographers-card__name {
+  margin: 0 0 0.35rem;
+  font-size: 1.15rem;
+  color: var(--color-forest-deep);
+}
+
+.photographers-card__bio {
+  margin: 0 0 0.5rem;
+  font-size: 0.95rem;
+  line-height: 1.55;
+  color: var(--color-text-soft);
+}
+
+.photographers-card__link {
+  font-weight: 600;
+  font-size: 0.88rem;
+  color: var(--color-gold);
+  text-decoration: none;
+}
+
+.photographers-card--name {
+  grid-template-columns: auto 1fr;
+  align-items: center;
+}
+
+.photographers-card__num {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--color-gold);
+  min-width: 1.75rem;
+}
+
+.about-sub-intro {
+  margin: 0.65rem 0 0;
+  line-height: 1.65;
+  color: var(--color-text-soft);
+}
+
+.photographers-signoff {
+  margin-top: 1.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(58, 52, 46, 0.12);
+}
+
+.photographers-signoff__quote {
+  margin: 0 0 0.35rem;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  color: var(--color-forest-deep);
+}
+
+.photographers-signoff__name,
+.photographers-signoff__role {
+  margin: 0;
+  font-size: 0.92rem;
   color: var(--color-text-soft);
 }
 

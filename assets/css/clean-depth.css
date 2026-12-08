@@ -341,9 +341,40 @@ body * {
   box-shadow: none !important;
 }
 
-:is(a, button, input, select, textarea, summary, [tabindex]:not([tabindex="-1"])):focus-visible {
+:is(a, button, select, textarea, summary):focus-visible,
+input:focus-visible:not([data-site-search-input]),
+[tabindex]:not([tabindex="-1"]):not([data-site-search-input]):focus-visible {
   outline: 2px solid rgba(196, 160, 98, 0.72) !important;
   outline-offset: 2px;
+}
+
+/* Search bar: no rectangular focus ring on the input – pill border only */
+.site-search-panel .site-search-head input[data-site-search-input],
+.site-search-panel .site-search-head input[data-site-search-input]:focus,
+.site-search-panel .site-search-head input[data-site-search-input]:focus-visible,
+.site-search-panel .site-search-head input[data-site-search-input]:active {
+  outline: none !important;
+  outline-width: 0 !important;
+  outline-offset: 0 !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+.site-search-head:focus-within {
+  border-color: rgba(196, 160, 98, 0.85);
+}
+
+/* Bird catalogue modals – no gold box on species titles or search fields */
+.species-modal #species-modal-title:focus,
+.species-modal #species-modal-title:focus-visible,
+.birds-showcase__detail-card h3:focus,
+.birds-showcase__detail-card h3:focus-visible,
+.special-birds-page .filters-bar--species input:focus-visible,
+.special-birds-search:focus-visible,
+.special-birds-page .catalog-field__input:focus-visible {
+  outline: none !important;
+  outline-offset: 0 !important;
+  box-shadow: none !important;
 }
 
 /* Cards & panels – hover without lift/shadow */

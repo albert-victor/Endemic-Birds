@@ -197,6 +197,50 @@
   margin-top: 0.85rem;
 }
 
+.catalog-section-top--gallery .catalog-meta {
+  margin-bottom: 0.65rem;
+}
+
+.catalog-section-top--gallery .alt-card-grid--dest-spot.reveal-stagger {
+  overflow: visible;
+  --reveal-stagger-step: 28ms;
+}
+
+.catalog-section-top--gallery .alt-card-grid--dest-spot.reveal-stagger > .special-bird-card--catalog.reveal-item {
+  will-change: transform, opacity;
+  transform: translate3d(0, 32px, 0) scale(0.992);
+  transition-duration: 0.52s;
+}
+
+.catalog-section-top--gallery .alt-card-grid--dest-spot.reveal-stagger > .special-bird-card--catalog.reveal-item.is-visible {
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+.special-bird-card__more {
+  display: block;
+  width: 100%;
+  margin-top: 0.55rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 0.48rem 0.75rem;
+  border-radius: 999px;
+  letter-spacing: 0.02em;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.2) inset;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    background 0.2s ease;
+}
+
+.special-bird-card__more:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(28, 74, 58, 0.22);
+}
+
+.special-bird-card--catalog.reveal-item.is-visible:hover {
+  box-shadow: 0 10px 28px rgba(28, 74, 58, 0.12);
+}
+
 .special-birds-page .filters-bar--species {
   max-width: none;
   width: 100%;
@@ -232,9 +276,13 @@
 
 .special-birds-page .filters-bar--species input[type="search"]:hover,
 .special-birds-page .filters-bar--species input[type="search"]:focus,
+.special-birds-page .filters-bar--species input[type="search"]:focus-visible,
 .special-birds-page .filters-bar--species select:hover,
-.special-birds-page .filters-bar--species select:focus {
-  outline: none;
+.special-birds-page .filters-bar--species select:focus,
+.special-birds-page .filters-bar--species select:focus-visible {
+  outline: none !important;
+  outline-offset: 0 !important;
+  box-shadow: none !important;
   border-color: var(--color-gold);
   background: var(--color-white);
 }
@@ -381,10 +429,12 @@
   background: var(--color-white);
 }
 
-.catalog-field__input:focus {
-  outline: none;
+.catalog-field__input:focus,
+.catalog-field__input:focus-visible {
+  outline: none !important;
+  outline-offset: 0 !important;
   border-color: rgba(196, 160, 98, 0.75);
-  box-shadow: 0 0 0 3px rgba(196, 160, 98, 0.15);
+  box-shadow: none !important;
 }
 
 .catalog-field--check {
@@ -539,6 +589,14 @@
   background: var(--color-white);
 }
 
+.special-birds-search:focus,
+.special-birds-search:focus-visible {
+  outline: none !important;
+  outline-offset: 0 !important;
+  box-shadow: none !important;
+  border-color: var(--color-gold);
+}
+
 .special-birds-count {
   margin: 0;
   font-size: 0.82rem;
@@ -572,6 +630,86 @@
   }
 }
 
+.special-birds-live-catalog {
+  margin-bottom: clamp(1.25rem, 3vw, 1.75rem);
+  padding: clamp(0.85rem, 2.5vw, 1.15rem);
+  border-radius: var(--radius-md, 0.55rem);
+  border: 1px solid rgba(28, 74, 58, 0.14);
+  background: linear-gradient(165deg, rgba(28, 74, 58, 0.04) 0%, rgba(250, 249, 247, 0.9) 55%);
+}
+
+.special-birds-live-catalog__eyebrow {
+  margin: 0 0 0.35rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-accent, #c4952a);
+}
+
+.special-birds-live-catalog__lead {
+  margin: 0 0 0.75rem;
+  font-size: 0.88rem;
+  line-height: 1.45;
+  color: var(--color-text-soft, #5a6560);
+}
+
+.special-birds-live-catalog__lead code {
+  font-size: 0.82em;
+}
+
+.special-birds-live-catalog__strip {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 0.5rem;
+  overflow-x: auto;
+  padding-bottom: 0.25rem;
+  -webkit-overflow-scrolling: touch;
+  scroll-snap-type: x proximity;
+}
+
+.special-birds-live-catalog__thumb {
+  flex: 0 0 auto;
+  width: 5.5rem;
+  padding: 0;
+  border: 1px solid rgba(28, 74, 58, 0.16);
+  border-radius: 0.45rem;
+  background: #0f261e;
+  cursor: pointer;
+  overflow: hidden;
+  scroll-snap-align: start;
+  transition:
+    border-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.special-birds-live-catalog__thumb:hover {
+  border-color: rgba(196, 149, 42, 0.55);
+  transform: translateY(-2px);
+}
+
+.special-birds-live-catalog__thumb img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: contain;
+  object-position: center;
+}
+
+.special-birds-live-catalog__thumb-label {
+  display: block;
+  padding: 0.28rem 0.35rem 0.35rem;
+  font-size: 0.62rem;
+  line-height: 1.2;
+  text-align: center;
+  color: #f5f2ec;
+  background: rgba(15, 38, 30, 0.92);
+}
+
+.catalog-page-head--species .catalog-page-head__cta {
+  margin-top: 0.85rem;
+}
+
 .special-bird-card {
   border-radius: 0.55rem;
   border: 1px solid rgba(0, 0, 0, 0.08);
@@ -585,25 +723,50 @@
   overflow: hidden;
 }
 
+.special-bird-card--catalog .special-bird-card__media {
+  position: relative;
+  isolation: isolate;
+}
+
+.special-bird-card--catalog .special-bird-card__media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(
+    160deg,
+    rgba(28, 74, 58, 0.28) 0%,
+    rgba(28, 74, 58, 0.1) 42%,
+    rgba(15, 38, 30, 0.22) 100%
+  );
+}
+
+.special-bird-card--catalog .special-bird-card__media img {
+  position: relative;
+  z-index: 0;
+}
+
 .special-bird-card__media--btn {
   width: 100%;
   padding: 0;
   border: none;
   cursor: pointer;
-  background: rgba(58, 52, 46, 0.04);
+  background: rgba(28, 74, 58, 0.12);
   font: inherit;
 }
 
+.special-bird-card__media--btn:focus,
 .special-bird-card__media--btn:focus-visible {
-  outline: 2px solid rgba(196, 160, 98, 0.65);
-  outline-offset: 2px;
+  outline: none !important;
+  box-shadow: inset 0 0 0 2px rgba(196, 160, 98, 0.65);
 }
 
 .special-bird-card__media img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center;
+  object-position: center 42%;
   transition: transform 0.75s var(--ease-out, ease);
 }
 
@@ -616,8 +779,8 @@
     grid-template-columns: repeat(auto-fill, minmax(13.5rem, 1fr));
   }
 
-  .special-bird-card__media {
-    aspect-ratio: 1 / 1;
+  .special-bird-card--catalog .special-bird-card__media {
+    aspect-ratio: 5 / 4;
   }
 }
 
@@ -683,6 +846,12 @@
   font-size: 0.78rem;
   line-height: 1.35;
   color: var(--color-text-soft);
+}
+
+.special-bird-card--catalog .special-bird-card__caption {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
 }
 
 .special-bird-card__sci--missing {
@@ -793,6 +962,17 @@
   font-weight: 700;
   line-height: 1.22;
   color: #1a3328;
+}
+
+.species-modal__head h2:focus,
+.species-modal__head h2:focus-visible {
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+.species-modal__close:focus-visible {
+  outline: none !important;
+  box-shadow: 0 0 0 2px rgba(196, 160, 98, 0.55);
 }
 
 .species-modal__sci {
@@ -952,24 +1132,97 @@
   }
 }
 
-/* Gallery (bird of day only – not used in modal) */
-.species-modal__figure {
-  margin: 0.75rem 0;
+/* Species photo gallery (modal) */
+.species-modal__gallery {
+  margin: 0 0 1rem;
+  border-radius: var(--radius-md, 0.55rem);
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  background: rgba(250, 249, 247, 0.6);
+}
+
+.species-gallery__stage {
+  position: relative;
+  background: #0d0f0e;
+}
+
+.species-gallery__stage img {
+  display: block;
+  width: 100%;
+  max-height: 16rem;
+  object-fit: contain;
+  margin: 0 auto;
 }
 
 .species-gallery__controls {
   display: flex;
   align-items: center;
-  gap: 0.75rem;
-  margin-top: 0.35rem;
+  justify-content: center;
+  gap: 0.65rem;
+  padding: 0.45rem 0.65rem;
+  border-top: 1px solid var(--color-border);
+  background: #fff;
 }
 
-.species-gallery__controls button {
-  border: 1px solid rgba(0, 0, 0, 0.15);
+.species-gallery__nav {
+  border: 1px solid rgba(28, 74, 58, 0.22);
   background: #fff;
-  border-radius: 0.35rem;
-  padding: 0.25rem 0.55rem;
+  border-radius: 999px;
+  width: 2rem;
+  height: 2rem;
+  font-size: 1.25rem;
+  line-height: 1;
   cursor: pointer;
+  color: var(--color-primary, #1c4a3a);
+}
+
+.species-gallery__nav:hover {
+  border-color: rgba(196, 149, 42, 0.55);
+  background: rgba(28, 74, 58, 0.04);
+}
+
+.species-gallery__counter {
+  font-size: 0.78rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text-soft);
+  min-width: 3.5rem;
+  text-align: center;
+}
+
+.species-gallery__dots {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.35rem;
+  padding: 0 0.65rem 0.55rem;
+  background: #fff;
+}
+
+.species-gallery__dot {
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 999px;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  background: rgba(28, 74, 58, 0.22);
+}
+
+.species-gallery__dot.is-active {
+  background: var(--color-accent, #c4952a);
+  transform: scale(1.15);
+}
+
+.species-gallery__credit {
+  padding: 0.45rem 0.65rem;
+  font-size: 0.75rem;
+  color: var(--color-text-soft);
+  background: rgba(250, 249, 247, 0.95);
+  margin: 0;
+}
+
+.species-modal__figure {
+  margin: 0.75rem 0;
 }
 
 /* Eastern Arc destination */
@@ -1564,11 +1817,16 @@
   border: 1px solid var(--color-border);
 }
 
-.species-modal__hero img {
+.species-modal__hero img,
+.species-modal__gallery .species-gallery__stage img {
   display: block;
   width: 100%;
   max-height: 16rem;
   object-fit: cover;
+}
+
+.species-modal__gallery .species-gallery__stage img {
+  object-fit: contain;
 }
 
 .species-modal__hero figcaption {

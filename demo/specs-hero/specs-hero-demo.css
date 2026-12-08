@@ -1,0 +1,277 @@
+/* Specs hero demo – zero image overlay, sharp photos, smooth slide + type motion */
+
+body.specs-hero-demo {
+  margin: 0;
+  background: var(--color-paper, #fdfbf7);
+}
+
+.specs-demo-banner {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 200;
+  margin: 0;
+  padding: 0.45rem 0.85rem;
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  line-height: 1.45;
+  color: #f5f2ec;
+  background: rgba(18, 24, 20, 0.92);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.specs-demo-banner a {
+  color: #f0a878;
+}
+
+.specs-demo-banner strong {
+  font-weight: 700;
+}
+
+.specs-hero-demo #main {
+  padding-top: 0;
+}
+
+.specs-hero-demo .hero-push {
+  min-height: calc(100svh - 2.6rem);
+  margin-top: 2.6rem;
+  color: #fff;
+}
+
+/* No overlay, grain, or noise on photos */
+.specs-hero-demo .hero-push-noise,
+.specs-hero-demo .hero-push-grade,
+.specs-hero-demo .hero-push-slide-scrim {
+  display: none !important;
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+.specs-hero-demo .hero-push-media::before,
+.specs-hero-demo .hero-push-media::after,
+.specs-hero-demo .hero-push-slide::before,
+.specs-hero-demo .hero-push-slide::after {
+  display: none !important;
+  content: none !important;
+}
+
+.specs-hero-demo .hero-push-slide img,
+.specs-hero-demo .hero-push-slide .hero-push-photo {
+  animation: none !important;
+  object-fit: cover;
+  object-position: var(--hero-obj-mobile, var(--hero-obj, 50% 42%));
+  image-rendering: auto;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  transform: translateZ(0);
+  /* Sharp & pop – no matte dimming (overrides media-clarity.css) */
+  filter: brightness(1) saturate(1.08) contrast(1.05) !important;
+}
+
+/* Ken Burns off – keep slide container transforms for push transition */
+.specs-hero-demo .hero-push-slide.is-active img,
+.specs-hero-demo .hero-push-slide.is-active .hero-push-photo {
+  transform: scale(1);
+}
+
+@media (min-width: 900px) {
+  .specs-hero-demo .hero-push-slide img,
+  .specs-hero-demo .hero-push-slide .hero-push-photo {
+    object-position: var(--hero-obj, 50% 42%);
+  }
+}
+
+/* Smoother slideshow */
+.specs-hero-demo .hero-push-slide {
+  transition:
+    transform 1.05s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 1.05s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.specs-hero-demo .hero-push-slide.is-leaving {
+  transform: translateX(calc(var(--push-dir, 1) * -20%));
+  opacity: 1;
+}
+
+.specs-hero-demo .hero-push-arrow {
+  color: rgba(255, 255, 255, 0.85);
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.35);
+}
+
+.specs-hero-demo .hero-push-counter {
+  color: rgba(255, 255, 255, 0.9);
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.3);
+}
+
+/* Type on image – same as home hero (no white box) */
+.specs-hero-demo .hero-push-copy {
+  padding: 0;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  border-radius: 0;
+}
+
+.specs-hero-demo .hero-push-inner {
+  text-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.42),
+    0 6px 22px rgba(0, 0, 0, 0.28);
+}
+
+.specs-hero-demo .hero-push-eyebrow {
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.specs-hero-demo .hero-push-eyebrow::before {
+  background: var(--color-accent-orange, #e86a2c);
+  opacity: 1;
+}
+
+.specs-hero-demo .hero-push-title,
+.specs-hero-demo .hero-push-title-line {
+  color: #fff;
+}
+
+.specs-hero-demo .hero-push-lead {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+/* Typography motion (same language as home hero) */
+.specs-hero-demo .hero-push-copy.is-hero-copy-out {
+  opacity: 0;
+  transform: translateY(12px);
+}
+
+.specs-hero-demo .hero-push-copy.is-hero-copy-anim {
+  animation: specs-hero-copy-in 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes specs-hero-copy-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.specs-hero-demo .hero-push-title-line {
+  display: block;
+  animation: specs-title-line-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.specs-hero-demo .hero-push-title-line:nth-child(2) {
+  animation-delay: 0.06s;
+}
+
+@keyframes specs-title-line-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.35em);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Meta chip – dev only, unobtrusive */
+.specs-hero-meta {
+  position: absolute;
+  z-index: 6;
+  top: calc(2.6rem + 0.65rem);
+  right: clamp(0.65rem, 2vw, 1.25rem);
+  max-width: min(18rem, 42vw);
+  padding: 0.35rem 0.5rem;
+  border-radius: 0.35rem;
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 0.58rem;
+  line-height: 1.45;
+  color: rgba(255, 255, 255, 0.88);
+  background: rgba(8, 12, 10, 0.38);
+  border: none;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+  pointer-events: none;
+}
+
+.specs-hero-meta [data-specs-file] {
+  display: block;
+  font-weight: 700;
+  word-break: break-all;
+}
+
+.specs-hero-meta [data-specs-dims] {
+  display: block;
+  color: rgba(255, 255, 255, 0.62);
+}
+
+.specs-review {
+  padding: clamp(1.25rem, 3vw, 2rem) var(--gutter, 1.25rem) 2.5rem;
+  background: var(--color-paper, #fdfbf7);
+  color: var(--color-text);
+}
+
+.specs-review h2 {
+  margin: 0 0 0.35rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 2.5vw, 1.65rem);
+  font-weight: 800;
+}
+
+.specs-review-lead {
+  margin: 0 0 1.25rem;
+  font-size: 0.92rem;
+  color: var(--color-text-soft);
+  max-width: 42rem;
+}
+
+.specs-review-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(10.5rem, 1fr));
+  gap: 0.65rem;
+}
+
+.specs-review-thumb {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 0;
+  border: 2px solid transparent;
+  border-radius: 0.55rem;
+  background: #fff;
+  box-shadow: 0 2px 10px rgba(42, 32, 22, 0.06);
+  cursor: pointer;
+  text-align: left;
+  overflow: hidden;
+  transition: border-color 0.2s, transform 0.2s;
+}
+
+.specs-review-thumb:hover {
+  transform: translateY(-2px);
+  border-color: rgba(232, 106, 44, 0.45);
+}
+
+.specs-review-thumb.is-current {
+  border-color: var(--color-accent-orange, #e86a2c);
+}
+
+.specs-review-thumb img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: center;
+}
+
+.specs-review-thumb span {
+  display: block;
+  padding: 0 0.45rem 0.45rem;
+  font-size: 0.62rem;
+  font-family: ui-monospace, Consolas, monospace;
+  color: var(--color-text-soft);
+  word-break: break-all;
+}
