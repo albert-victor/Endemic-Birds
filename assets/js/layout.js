@@ -1,10 +1,18 @@
 (function endemicScrollNav() {
   if (window.__endemicScrollNav) return;
   window.__endemicScrollNav = true;
-  if ("scrollRestoration" in history) history.scrollRestoration = "auto";
+  if ("scrollRestoration" in history) history.scrollRestoration = "manual";
   const SCROLL_KEY = "endemic-scroll:";
+  function scrollInstant(top) {
+    const root = document.documentElement;
+    root.style.scrollBehavior = "auto";
+    window.scrollTo(0, Math.max(0, top));
+    requestAnimationFrame(() => {
+      root.style.scrollBehavior = "";
+    });
+  }
   function scrollTopInstant() {
-    window.scrollTo({ top: 0, left: 0, behavior: "auto" });
+    scrollInstant(0);
   }
   function scrollToHash() {
     const raw = location.hash;
@@ -18,11 +26,66 @@
     const header = document.querySelector("[data-header]");
     const offset = (header?.offsetHeight || 72) + 12;
     const top = el.getBoundingClientRect().top + window.scrollY - offset;
-    window.scrollTo({ top: Math.max(0, top), behavior: "auto" });
+    scrollInstant(top);
     return true;
   }
   window.endemicScrollToHash = scrollToHash;
   if (!location.hash) scrollTopInstant();
+
+  let userScrolled = false;
+  const noteUserScroll = () => {
+    userScrolled = true;
+  };
+  window.addEventListener("wheel", noteUserScroll, { passive: true, once: true });
+  window.addEventListener("touchmove", noteUserScroll, { passive: true, once: true });
+  window.addEventListener(
+    "keydown",
+    (e) => {
+      if (["PageDown", "PageUp", "ArrowDown", "ArrowUp", "Home", "End", " "].includes(e.key)) noteUserScroll();
+    },
+    { once: true }
+  );
+
+  function pinLanding() {
+    if (userScrolled || (location.hash && location.hash.length > 1)) return;
+    if (window.scrollY > 2) scrollTopInstant();
+  }
+
+  window.addEventListener("load", () => {
+    const stopAt = performance.now() + 900;
+    const onScroll = () => {
+      if (userScrolled || performance.now() > stopAt) {
+        window.removeEventListener("scroll", onScroll);
+        return;
+      }
+      pinLanding();
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    pinLanding();
+  });
+
+  document.addEventListener(
+    "click",
+    (e) => {
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      const a = e.target.closest && e.target.closest("a[href]");
+      if (!a || (a.target && a.target !== "_self")) return;
+      const raw = a.getAttribute("href") || "";
+      if (!/index\.html([?#]|$)/i.test(raw) || /^(https?:|mailto:|tel:)/i.test(raw)) return;
+      let next;
+      try {
+        next = new URL(raw, location.href);
+      } catch (_) {
+        return;
+      }
+      if (next.origin !== location.origin) return;
+      next.pathname = next.pathname.replace(/index\.html$/i, "");
+      if (!next.pathname.endsWith("/")) next.pathname += "/";
+      e.preventDefault();
+      location.assign(next.pathname + next.search + next.hash);
+    },
+    true
+  );
   window.addEventListener("pagehide", () => {
     try {
       sessionStorage.setItem(SCROLL_KEY + location.href, String(window.scrollY));
@@ -36,7 +99,7 @@
     try {
       const y = parseInt(sessionStorage.getItem(SCROLL_KEY + location.href) || "", 10);
       if (!Number.isNaN(y) && y > 0) {
-        requestAnimationFrame(() => window.scrollTo({ top: y, left: 0, behavior: "auto" }));
+        requestAnimationFrame(() => scrollInstant(y));
       }
     } catch (_) {}
   });
@@ -51,7 +114,15 @@
 
 (function () {
   const prefix = window.__ASSET_PREFIX__ || "/";
-  const asset = (p) => (p.startsWith("http") ? p : prefix + p.replace(/^\//, ""));
+  const asset = (p) => {
+    if (p.startsWith("http")) return p;
+    let url = prefix + p.replace(/^\//, "");
+    if (/index\.html([?#]|$)/i.test(url)) {
+      url = url.replace(/index\.html(?=$|[?#])/i, "");
+      if (!url) url = "./";
+    }
+    return url;
+  };
 
   function rootMediaUrl(path) {
     const raw = String(path || "").replace(/^\//, "");
@@ -200,8 +271,16 @@
     { href: "about/policies/index.html", label: "Policies" },
   ];
 
-  function drawerAccordionBtn(label) {
-    return `<span class="nav-drawer-tile-label">${label}</span><span class="nav-drawer-chevron" aria-hidden="true"></span>`;
+  function drawerIndex(n) {
+    return `<span class="nav-drawer-index" aria-hidden="true">${String(n).padStart(2, "0")}</span>`;
+  }
+
+  function drawerLinkTile(label, index) {
+    return `${drawerIndex(index)}<span class="nav-drawer-tile-label">${label}</span>`;
+  }
+
+  function drawerAccordionBtn(label, index) {
+    return `${drawerIndex(index)}<span class="nav-drawer-tile-label">${label}</span><span class="nav-drawer-chevron" aria-hidden="true"></span>`;
   }
 
   const navItems = [
@@ -342,7 +421,7 @@
     return `<div class="nav-about-groups">${groups}</div><div class="nav-about-secondary">${secondary}</div>`;
   }
 
-  function renderDrawerAbout(item) {
+  function renderDrawerAbout(item, index) {
     const subs = item.groups
       .map((group) => {
         const links = group.links
@@ -355,20 +434,25 @@
       })
       .join("");
     const secondary = (item.secondary || [])
-      .map(
-        (link) =>
-          `<li><a class="nav-drawer-sub-cta" href="${asset(link.href)}"><span class="nav-drawer-sub-title">${link.label}</span>${link.desc ? `<span class="nav-drawer-sub-desc">${link.desc}</span>` : ""}</a></li>`
-      )
+      .map((link) => {
+        const href = asset(link.href);
+        let tone = "";
+        if (/leons-mlawila/i.test(link.href)) tone = " nav-drawer-sub-cta--leon";
+        else if (/tour-calendar/i.test(link.href)) tone = " nav-drawer-sub-cta--calendar";
+        return `<li><a class="nav-drawer-sub-cta${tone}" href="${href}"><span class="nav-drawer-sub-title">${link.label}</span>${link.desc ? `<span class="nav-drawer-sub-desc">${link.desc}</span>` : ""}</a></li>`;
+      })
       .join("");
     return `<li class="nav-drawer-group">
-      <button type="button" class="nav-drawer-accordion nav-drawer-tile" aria-expanded="false" aria-controls="nav-drawer-about" data-drawer-accordion>${drawerAccordionBtn(item.label)}</button>
+      <button type="button" class="nav-drawer-accordion nav-drawer-tile" aria-expanded="false" aria-controls="nav-drawer-about" data-drawer-accordion>${drawerAccordionBtn(item.label, index)}</button>
       <ul class="nav-drawer-sub" id="nav-drawer-about">${subs}${secondary}</ul>
     </li>`;
   }
 
-  function buildNav(logos) {
+  function buildNav(logos, site = {}) {
     const logoOnLight = logos.onLight || DEFAULT_MEDIA.brandLogo;
     const logoOnDark = logos.onDark || DEFAULT_MEDIA.brandLogoLight;
+    const drawerMotto = site.tagline || "Specialist birding safaris across Tanzania and East Africa";
+    const drawerSocialHtml = buildFooterSocial(site);
     const links = navItems
       .map((item) => {
         if (item.groups) {
@@ -431,13 +515,20 @@
       .join("");
 
     function buildDrawerNav() {
+      let drawerSeq = 0;
+      const nextDrawerIndex = () => {
+        drawerSeq += 1;
+        return drawerSeq;
+      };
+
       const primary = navItems
         .map((item) => {
-          if (item.groups) return renderDrawerAbout(item);
+          const index = nextDrawerIndex();
+          if (item.groups) return renderDrawerAbout(item, index);
           if (item.href && !item.dropdown && !item.mega) {
             const active = isActive(item) ? ' aria-current="page"' : "";
             const href = item.href?.startsWith("http") ? item.href : navHref(item.href);
-            return `<li><a class="nav-drawer-tile" href="${href}"${active}>${item.label}</a></li>`;
+            return `<li><a class="nav-drawer-tile" href="${href}"${active}>${drawerLinkTile(item.label, index)}</a></li>`;
           }
           if (item.dropdown) {
             const subs = item.dropdown
@@ -447,7 +538,7 @@
               )
               .join("");
             return `<li class="nav-drawer-group">
-              <button type="button" class="nav-drawer-accordion nav-drawer-tile" aria-expanded="false" data-drawer-accordion>${drawerAccordionBtn(item.label)}</button>
+              <button type="button" class="nav-drawer-accordion nav-drawer-tile" aria-expanded="false" data-drawer-accordion>${drawerAccordionBtn(item.label, index)}</button>
               <ul class="nav-drawer-sub">${subs}</ul>
             </li>`;
           }
@@ -458,10 +549,10 @@
               .map((l) => `<li><a href="${asset(l.href)}">${l.label}</a></li>`)
               .join("");
             const cta = item.megaCta
-              ? `<li><a class="nav-drawer-sub-cta" href="${asset(item.megaCta.href)}">${item.megaCta.label}</a></li>`
+              ? `<li><a href="${asset(item.megaCta.href)}"><span class="nav-drawer-sub-title">${item.megaCta.label}</span></a></li>`
               : "";
             return `<li class="nav-drawer-group">
-              <button type="button" class="nav-drawer-accordion nav-drawer-tile" aria-expanded="false" data-drawer-accordion>${drawerAccordionBtn(item.label)}</button>
+              <button type="button" class="nav-drawer-accordion nav-drawer-tile" aria-expanded="false" data-drawer-accordion>${drawerAccordionBtn(item.label, index)}</button>
               <ul class="nav-drawer-sub"><li class="nav-drawer-kicker">${colTitle}</li>${subs}${cta}</ul>
             </li>`;
           }
@@ -473,13 +564,10 @@
         .map((l) => `<a class="nav-drawer-util-link" href="${asset(l.href)}">${l.label}</a>`)
         .join("");
 
-      return `${primary}
-        <li class="nav-drawer-util" aria-label="Quick links">
-          <div class="nav-drawer-util-inner">${util}</div>
-        </li>`;
+      return { primary, util };
     }
 
-    const drawer = buildDrawerNav();
+    const drawerNav = buildDrawerNav();
 
     return `<header id="site-header" class="site-header site-header--rail" data-header>
       <nav class="nav-pill nav-rail" aria-label="Primary">
@@ -505,15 +593,24 @@
       </nav>
     </header>
     <div class="nav-drawer-backdrop" data-nav-drawer-backdrop aria-hidden="true"></div>
-    <aside class="nav-drawer nav-drawer--rail" id="nav-drawer" aria-label="Site menu" aria-hidden="true">
+    <aside class="nav-drawer nav-drawer--rail nav-drawer--stage" id="nav-drawer" aria-label="Site menu" aria-hidden="true">
       <div class="nav-drawer-head">
         <button type="button" class="nav-drawer-close" data-nav-drawer-close aria-label="Close menu">×</button>
-        <h2>Navigate</h2>
       </div>
-      <ul class="nav-drawer-links">${drawer}</ul>
+      <div class="nav-drawer-stage-layout">
+        <ul class="nav-drawer-links nav-drawer-links--primary">${drawerNav.primary}</ul>
+        <div class="nav-drawer-explore" aria-label="Quick links">
+          <p class="nav-drawer-explore-kicker">Explore more</p>
+          <div class="nav-drawer-explore-links">${drawerNav.util}</div>
+          <p class="nav-drawer-explore-tagline">Specialist birding safaris – Iringa, Tanzania</p>
+        </div>
+      </div>
       <div class="nav-drawer-foot">
         <a class="nav-drawer-book btn btn-solid" href="${asset("plan-your-trip/index.html")}"><i class="fa-solid fa-plane-departure" aria-hidden="true"></i> Book a safari</a>
-        <p class="nav-drawer-note">Specialist birding safaris · Iringa, Tanzania</p>
+        <div class="nav-drawer-stage-bottom">
+          <div class="nav-drawer-social footer-social footer-social--calm" aria-label="Social media">${drawerSocialHtml}</div>
+          <p class="nav-drawer-motto">${drawerMotto.replace(/&/g, "&amp;").replace(/</g, "&lt;")}</p>
+        </div>
       </div>
     </aside>`;
   }
@@ -763,7 +860,7 @@
 
     const headerEl = document.getElementById("site-header");
     const footerEl = document.getElementById("site-footer");
-    if (headerEl) headerEl.outerHTML = buildNav({ onLight: logoOnLight, onDark: logoOnDark });
+    if (headerEl) headerEl.outerHTML = buildNav({ onLight: logoOnLight, onDark: logoOnDark }, site);
     if (footerEl) {
       if (usesCompactFooter()) {
         document.body.classList.add("has-footer-compact");

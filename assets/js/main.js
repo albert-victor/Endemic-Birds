@@ -239,11 +239,16 @@
             g.querySelector("[data-drawer-accordion]")?.setAttribute("aria-expanded", "false");
             clearSubReveal(g.querySelector(".nav-drawer-sub"));
           });
-          group.classList.toggle("is-open", open);
-          btn.setAttribute("aria-expanded", open ? "true" : "false");
-          const sub = group.querySelector(".nav-drawer-sub");
-          if (open) revealSubItems(sub);
-          else clearSubReveal(sub);
+          if (open) {
+            group.classList.add("is-open");
+            btn.setAttribute("aria-expanded", "true");
+            const sub = group.querySelector(".nav-drawer-sub");
+            requestAnimationFrame(() => revealSubItems(sub));
+          } else {
+            group.classList.remove("is-open");
+            btn.setAttribute("aria-expanded", "false");
+            clearSubReveal(group.querySelector(".nav-drawer-sub"));
+          }
         });
       });
     }

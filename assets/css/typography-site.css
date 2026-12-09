@@ -20,9 +20,12 @@
   }
 }
 
-.nav-drawer-accordion.nav-drawer-tile {
-  font-family: "Marck Script", "Segoe Script", cursive !important;
-  font-weight: 400 !important;
+@media (max-width: 899px) {
+  .nav-drawer--stage .nav-drawer-tile,
+  .nav-drawer--stage .nav-drawer-accordion.nav-drawer-tile {
+    font-family: var(--font-display) !important;
+    font-weight: 600 !important;
+  }
 }
 
 .hero-push-title,

@@ -305,6 +305,66 @@
     return;
   }
 
+  if (slug === "gallery") {
+    const aboutP =
+      window.__galleryBoot?.about || fetch(asset("content/about.json")).then((r) => r.json());
+    const galleryP =
+      window.__galleryBoot?.gallery ||
+      fetch(asset("content/site-gallery.json"))
+        .then((r) => (r.ok ? r.json() : null))
+        .catch(() => null);
+    Promise.all([aboutP, galleryP])
+      .then(([data, galleryDoc]) => {
+        const page = data?.pages?.gallery;
+        if (!page) return;
+        const pageMeta = galleryDoc?.page || {};
+        if (page.seo?.title) document.title = page.seo.title;
+        const meta = document.querySelector('meta[name="description"]');
+        if (meta && page.seo?.description) meta.setAttribute("content", page.seo.description);
+        const sections = galleryDoc?.sections || [];
+        const sectionsHtml = sections
+          .map((sec) => {
+            const cells = (sec.images || [])
+              .map((img, idx) => {
+                const alt = escapeHtml(img.alt || "Tanzania birding and safari photography");
+                const jpeg = assetEncoded(img.src);
+                const lead = idx === 0 ? " about-gallery__cell--lead" : "";
+                const media = img.srcWebp
+                  ? `<picture><source srcset="${assetEncoded(img.srcWebp)}" type="image/webp" /><img src="${jpeg}" alt="${alt}" loading="lazy" decoding="async" width="960" height="720" /></picture>`
+                  : `<img src="${jpeg}" alt="${alt}" loading="lazy" decoding="async" width="960" height="720" />`;
+                return `<figure class="about-gallery__cell${lead}" role="listitem">
+                  <div class="about-gallery__cell-media">${media}</div>
+                </figure>`;
+              })
+              .join("");
+            if (!cells) return "";
+            return `<section class="about-gallery-section" aria-labelledby="gallery-sec-${escapeHtml(sec.id)}">
+                <header class="about-gallery-section__head">
+                  <p class="about-gallery-section__eyebrow">${escapeHtml(sec.eyebrow || "")}</p>
+                  <h2 class="about-gallery-section__title" id="gallery-sec-${escapeHtml(sec.id)}">${escapeHtml(sec.title || "")}</h2>
+                </header>
+                <div class="about-gallery__grid about-gallery__grid--section reveal-stagger" data-reveal-stagger data-reveal-stagger-cap="6" role="list">${cells}</div>
+              </section>`;
+          })
+          .join("");
+        mount.innerHTML = `<header class="about-sub-head reveal-fade-up" data-reveal>
+          <p class="eyebrow">${escapeHtml(pageMeta.eyebrow || page.eyebrow)}</p>
+          <h1 class="about-sub-title">${escapeHtml(pageMeta.title || page.title)}</h1>
+          <p class="about-sub-lead">${escapeHtml(pageMeta.lead || page.lead)}</p>
+        </header>
+        <div class="about-gallery-full">${sectionsHtml || `<p class="about-sub-note">Gallery archive is being prepared.</p>`}</div>
+        <div class="reveal-fade-up" data-reveal>${renderRelated(page.related)}</div>
+        <p class="about-sub-actions reveal-fade-up" data-reveal>
+          <a class="btn btn-solid" href="${asset("plan-your-trip/index.html")}">Enquire</a>
+          <a class="text-link" href="${asset("about/index.html")}">← About overview</a>
+        </p>`;
+        mount.removeAttribute("aria-busy");
+        document.dispatchEvent(new CustomEvent("site:content-rendered"));
+      })
+      .catch(console.error);
+    return;
+  }
+
   fetch(asset("content/about.json"))
     .then((r) => r.json())
     .then((data) => {
@@ -335,55 +395,6 @@
         return;
       } else if (slug === "leons-mlawila") {
         body = renderLeonsProfile(page);
-      } else if (slug === "gallery") {
-        body = null;
-        fetch(asset("content/site-gallery.json"))
-          .then((r) => (r.ok ? r.json() : null))
-          .catch(() => null)
-          .then((galleryDoc) => {
-            const pageMeta = galleryDoc?.page || {};
-            const sections = galleryDoc?.sections || [];
-            const sectionsHtml = sections
-              .map((sec) => {
-                const cells = (sec.images || [])
-                  .map(
-                    (img, idx) => {
-                  const alt = escapeHtml(img.alt || "Tanzania birding and safari photography");
-                  const jpeg = assetEncoded(img.src);
-                  const lead = idx === 0 ? " about-gallery__cell--lead" : "";
-                  const media = img.srcWebp
-                    ? `<picture><source srcset="${assetEncoded(img.srcWebp)}" type="image/webp" /><img src="${jpeg}" alt="${alt}" loading="lazy" decoding="async" width="960" height="720" /></picture>`
-                    : `<img src="${jpeg}" alt="${alt}" loading="lazy" decoding="async" width="960" height="720" />`;
-                  return `<figure class="about-gallery__cell${lead}" role="listitem">
-                  <div class="about-gallery__cell-media">${media}</div>
-                </figure>`;
-                }
-                  )
-                  .join("");
-                if (!cells) return "";
-                return `<section class="about-gallery-section" aria-labelledby="gallery-sec-${escapeHtml(sec.id)}">
-                <header class="about-gallery-section__head">
-                  <p class="about-gallery-section__eyebrow">${escapeHtml(sec.eyebrow || "")}</p>
-                  <h2 class="about-gallery-section__title" id="gallery-sec-${escapeHtml(sec.id)}">${escapeHtml(sec.title || "")}</h2>
-                </header>
-                <div class="about-gallery__grid about-gallery__grid--section reveal-stagger" data-reveal-stagger data-reveal-stagger-cap="6" role="list">${cells}</div>
-              </section>`;
-              })
-              .join("");
-            mount.innerHTML = `<header class="about-sub-head reveal-fade-up" data-reveal>
-          <p class="eyebrow">${escapeHtml(pageMeta.eyebrow || page.eyebrow)}</p>
-          <h1 class="about-sub-title">${escapeHtml(pageMeta.title || page.title)}</h1>
-          <p class="about-sub-lead">${escapeHtml(pageMeta.lead || page.lead)}</p>
-        </header>
-        <div class="about-gallery-full">${sectionsHtml || `<p class="about-sub-note">Gallery archive is being prepared.</p>`}</div>
-        <div class="reveal-fade-up" data-reveal>${renderRelated(page.related)}</div>
-        <p class="about-sub-actions reveal-fade-up" data-reveal>
-          <a class="btn btn-solid" href="${asset("plan-your-trip/index.html")}">Enquire</a>
-          <a class="text-link" href="${asset("about/index.html")}">← About overview</a>
-        </p>`;
-            mount.removeAttribute("aria-busy");
-            document.dispatchEvent(new CustomEvent("site:content-rendered"));
-          });
       } else if (page.status === "maintenance") {
         body = `<header class="about-sub-head">
           <p class="eyebrow">${escapeHtml(page.eyebrow)}</p>

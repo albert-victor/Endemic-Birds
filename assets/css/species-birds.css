@@ -724,6 +724,10 @@
 }
 
 .special-bird-card--catalog .special-bird-card__media {
+  aspect-ratio: 5 / 4;
+}
+
+.special-bird-card--catalog .special-bird-card__media {
   position: relative;
   isolation: isolate;
 }
@@ -766,8 +770,16 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 42%;
+  object-position: center 22%;
   transition: transform 0.75s var(--ease-out, ease);
+}
+
+.special-bird-card__media img[data-frame-lift="1"] {
+  object-position: center 30%;
+}
+
+.special-bird-card__media img[data-frame-lift="2"] {
+  object-position: center 38%;
 }
 
 .special-bird-card--catalog.reveal-item.is-visible:hover .special-bird-card__media img {
@@ -781,6 +793,10 @@
 
   .special-bird-card--catalog .special-bird-card__media {
     aspect-ratio: 5 / 4;
+  }
+
+  .alt-card-grid--dest-spot .special-bird-card--catalog .special-bird-card__media {
+    aspect-ratio: 4 / 3;
   }
 }
 

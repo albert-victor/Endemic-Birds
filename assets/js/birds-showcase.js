@@ -4,7 +4,6 @@
 
   const prefix = window.__ASSET_PREFIX__ || "/";
   const asset = (p) => prefix + String(p).replace(/^\//, "");
-  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const assetEncoded = (p) => {
     const raw = String(p || "").replace(/^\//, "");
     return prefix + raw.split("/").map(encodeURIComponent).join("/");
@@ -18,11 +17,17 @@
   }
 
   function pickSpeciesPhoto(slug, sp, mediaBySlug) {
+    const usable = (list) =>
+      (list || []).filter((im) => im.imageRole !== "habitat");
     const pack = mediaBySlug?.[slug];
-    const fromMedia =
-      pack?.images?.find((im) => im.verifiedPhoto && im.imageRole !== "habitat") || pack?.images?.[0];
-    if (fromMedia) return fromMedia;
-    return (sp?.images || []).find((im) => im.verifiedPhoto && im.imageRole !== "habitat") || sp?.images?.[0];
+    const fromMedia = usable(pack?.images);
+    const pick =
+      fromMedia.find((im) => im.primary) ||
+      fromMedia.find((im) => im.verifiedPhoto) ||
+      fromMedia[0];
+    if (pick) return pick;
+    const fromSp = usable(sp?.images);
+    return fromSp.find((im) => im.primary) || fromSp.find((im) => im.verifiedPhoto) || fromSp[0];
   }
 
   function escapeHtml(str) {
@@ -71,6 +76,56 @@
 
   function titleFromSlug(slug) {
     return String(slug).replace(/-/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
+  }
+
+  /** Species that sit too low in frame with default top-bias – nudge anchor down slightly. */
+  const SHOWCASE_FRAME_LIFT_SLUGS = new Set([
+    "usambara-akalat",
+    "swynnertonia-swynnertoni",
+    "zosterops-winifredae",
+    "scepomycter-rubehoensis",
+    "iringa-akalat",
+    "hedydipna-collaris",
+    "myrmecocichla-arnotti",
+    "merops-boehmi",
+    "coracias-spatulatus",
+  ]);
+
+  const SHOWCASE_FRAME_LIFT_HIGH_SLUGS = new Set([
+    "usambara-akalat",
+    "iringa-akalat",
+    "hedydipna-collaris",
+    "myrmecocichla-arnotti",
+  ]);
+
+  /** Prefer showing the bird's head; crop empty space or feet at the bottom when using cover. */
+  function tuneShowcaseBirdFraming(img, speciesSlug) {
+    if (!img?.naturalWidth) return;
+    const ratio = img.naturalWidth / img.naturalHeight;
+    let y;
+    if (ratio < 0.95) {
+      y = 8;
+    } else if (ratio < 1.15) {
+      y = 14;
+    } else {
+      y = 38;
+    }
+    if (speciesSlug && SHOWCASE_FRAME_LIFT_HIGH_SLUGS.has(speciesSlug)) {
+      y = Math.min(y + 20, 52);
+    } else if (speciesSlug && SHOWCASE_FRAME_LIFT_SLUGS.has(speciesSlug)) {
+      y = Math.min(y + 11, 48);
+    }
+    img.style.objectPosition = `center ${y}%`;
+  }
+
+  function bindShowcaseImageFraming(img) {
+    const slug =
+      img.closest(".birds-showcase__slide")?.dataset.speciesSlug ||
+      img.closest("[data-showcase-daily]")?.querySelector("[data-showcase-info]")?.getAttribute("data-showcase-info") ||
+      "";
+    const onReady = () => tuneShowcaseBirdFraming(img, slug);
+    if (img.complete && img.naturalWidth) onReady();
+    else img.addEventListener("load", onReady, { once: true });
   }
 
   function buildDetailHtml(sp, labels, { isDaily = false } = {}) {
@@ -166,25 +221,10 @@
         })
         .join("");
 
-      const dotsHtml = carouselSpecies.map((_, i) => `<button type="button" class="birds-showcase__dot${i === 0 ? " is-active" : ""}" data-goto-slide="${i}" aria-label="Slide ${i + 1}"></button>`).join("");
-
-      const dailyPack = mediaBySlug[dailySp.slug]?.images?.filter((im) => im.imageRole !== "habitat") || [];
-      const dailyImgs = dailyPack.length ? dailyPack : (dailySp.images || []).filter((im) => im.imageRole !== "habitat");
-      const dailyMediaSlides = dailyImgs
-        .map(
-          (im, i) =>
-            `<img class="birds-showcase__daily-slide${i === 0 ? " is-active" : ""}" src="${assetEncoded(speciesDisplaySrc(im, "large"))}" alt="${escapeHtml(im.alt || dailySp.commonName)}" loading="${i === 0 ? "eager" : "lazy"}" decoding="async" data-showcase-daily-img data-daily-slide="${i}" />`
-        )
-        .join("");
-      const dailyMediaDots =
-        dailyImgs.length > 1
-          ? `<div class="birds-showcase__daily-dots" role="tablist" aria-label="Daily species photos">${dailyImgs
-              .map(
-                (_, i) =>
-                  `<button type="button" class="birds-showcase__daily-dot${i === 0 ? " is-active" : ""}" data-daily-goto="${i}" aria-label="Photo ${i + 1}"></button>`
-              )
-              .join("")}</div>`
-          : "";
+      const dailyPhoto = pickSpeciesPhoto(dailySp.slug, dailySp, mediaBySlug);
+      const dailyMediaSlides = dailyPhoto
+        ? `<img class="birds-showcase__daily-slide is-active" src="${assetEncoded(speciesDisplaySrc(dailyPhoto, "large"))}" alt="${escapeHtml(dailyPhoto.alt || dailySp.commonName)}" loading="eager" decoding="async" data-showcase-daily-img />`
+        : "";
 
       const head = mount.closest("section")?.querySelector(".birds-showcase-head");
       if (head) {
@@ -204,9 +244,8 @@
             <div class="birds-showcase__carousel" data-showcase-carousel aria-roledescription="carousel" aria-label="Special birds slideshow">
               <div class="birds-showcase__track" data-showcase-track>${slidesHtml}</div>
               <div class="birds-showcase__controls">
-                <button type="button" class="birds-showcase__arrow" data-showcase-prev aria-label="Previous bird"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button>
-                <div class="birds-showcase__dots" role="tablist" aria-label="Choose species">${dotsHtml}</div>
-                <button type="button" class="birds-showcase__arrow" data-showcase-next aria-label="Next bird"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>
+                <button type="button" class="birds-showcase__arrow birds-showcase__arrow--prev" data-showcase-prev aria-label="Previous bird"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button>
+                <button type="button" class="birds-showcase__arrow birds-showcase__arrow--next" data-showcase-next aria-label="Next bird"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>
               </div>
             </div>
 
@@ -217,7 +256,6 @@
                 dailyMediaSlides
                   ? `<figure class="birds-showcase__daily-media" data-daily-media>
                 <div class="birds-showcase__daily-track">${dailyMediaSlides}</div>
-                ${dailyMediaDots}
               </figure>`
                   : ""
               }
@@ -239,6 +277,7 @@
 
       const root = mount.querySelector("[data-birds-showcase]");
       root.querySelectorAll("[data-showcase-slide-img], [data-showcase-daily-img]").forEach((img) => {
+        bindShowcaseImageFraming(img);
         img.addEventListener("error", () => {
           img.closest(".birds-showcase__slide, .birds-showcase__daily-media")?.classList.add("is-img-error");
         });
@@ -247,10 +286,6 @@
       const slides = [...root.querySelectorAll(".birds-showcase__slide")];
       const detail = root.querySelector("[data-showcase-detail]");
       let index = 0;
-      let timer = null;
-      let imageTimers = new Map();
-      let dailyImgTimer = null;
-      let dailyImgIndex = 0;
 
       function goTo(i) {
         index = (i + slides.length) % slides.length;
@@ -258,10 +293,6 @@
           const on = j === index;
           s.classList.toggle("is-active", on);
           s.setAttribute("aria-hidden", on ? "false" : "true");
-        });
-        root.querySelectorAll(".birds-showcase__dot").forEach((d, j) => {
-          d.classList.toggle("is-active", j === index);
-          d.setAttribute("aria-selected", j === index ? "true" : "false");
         });
         const activeSlug = slides[index]?.dataset.speciesSlug;
         root.querySelector(".birds-showcase__daily")?.classList.toggle("birds-showcase__daily--synced", activeSlug === dailySlug);
@@ -274,36 +305,8 @@
         detail.hidden = false;
         detail.setAttribute("aria-hidden", "false");
         root.classList.add("birds-showcase--detail-open");
-        pauseAutoplay();
         detail.querySelector("[data-showcase-detail-close]")?.focus();
       }
-
-      function setDailyPhoto(i) {
-        const media = root.querySelector("[data-daily-media]");
-        if (!media) return;
-        const frames = [...media.querySelectorAll("[data-daily-slide]")];
-        const dots = [...media.querySelectorAll("[data-daily-goto]")];
-        if (!frames.length) return;
-        dailyImgIndex = (i + frames.length) % frames.length;
-        frames.forEach((f, j) => f.classList.toggle("is-active", j === dailyImgIndex));
-        dots.forEach((d, j) => d.classList.toggle("is-active", j === dailyImgIndex));
-      }
-
-      function startDailyPhotoSlideshow() {
-        const media = root.querySelector("[data-daily-media]");
-        const frames = media ? [...media.querySelectorAll("[data-daily-slide]")] : [];
-        if (frames.length <= 1 || reduceMotion) return;
-        if (dailyImgTimer) clearInterval(dailyImgTimer);
-        dailyImgTimer = setInterval(() => setDailyPhoto(dailyImgIndex + 1), 4500);
-      }
-
-      root.querySelectorAll("[data-daily-goto]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          setDailyPhoto(Number(btn.dataset.dailyGoto));
-          if (dailyImgTimer) clearInterval(dailyImgTimer);
-          startDailyPhotoSlideshow();
-        });
-      });
 
       function closeDetail() {
         if (!detail) return;
@@ -311,37 +314,14 @@
         detail.setAttribute("aria-hidden", "true");
         detail.innerHTML = "";
         root.classList.remove("birds-showcase--detail-open");
-        resumeAutoplay();
-      }
-
-      function pauseAutoplay() {
-        if (timer) clearInterval(timer);
-        timer = null;
-      }
-
-      function resumeAutoplay() {
-        if (reduceMotion || document.hidden || root.classList.contains("birds-showcase--detail-open")) return;
-        timer = setInterval(() => goTo(index + 1), 7000);
       }
 
       root.querySelector("[data-showcase-prev]")?.addEventListener("click", () => {
-        pauseAutoplay();
         goTo(index - 1);
-        resumeAutoplay();
       });
       root.querySelector("[data-showcase-next]")?.addEventListener("click", () => {
-        pauseAutoplay();
         goTo(index + 1);
-        resumeAutoplay();
       });
-      root.querySelectorAll("[data-goto-slide]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          pauseAutoplay();
-          goTo(Number(btn.dataset.gotoSlide));
-          resumeAutoplay();
-        });
-      });
-
       root.querySelectorAll("[data-showcase-info]").forEach((btn) => {
         btn.addEventListener("click", (e) => {
           e.stopPropagation();
@@ -359,34 +339,7 @@
         if (e.key === "Escape" && root.classList.contains("birds-showcase--detail-open")) closeDetail();
       });
 
-      slides.forEach((slide) => {
-        const slug = slide.dataset.speciesSlug;
-        const sp = speciesBySlug[slug];
-        const imgs = (mediaBySlug[slug]?.images || []).filter((im) => im.imageRole !== "habitat");
-        if (imgs.length <= 1) return;
-        const imgEl = slide.querySelector("img");
-        let sub = 0;
-        imageTimers.set(
-          slug,
-          setInterval(() => {
-            if (!slide.classList.contains("is-active")) return;
-            sub = (sub + 1) % imgs.length;
-            const im = imgs[sub];
-            if (imgEl && im) {
-              imgEl.src = assetEncoded(speciesDisplaySrc(im, "large"));
-              imgEl.alt = im.alt || sp?.commonName || "";
-            }
-          }, 4500)
-        );
-      });
-
       goTo(carouselSpecies.findIndex((s) => s.slug === dailySlug) >= 0 ? carouselSpecies.findIndex((s) => s.slug === dailySlug) : 0);
-      resumeAutoplay();
-      startDailyPhotoSlideshow();
-      document.addEventListener("visibilitychange", () => {
-        if (document.hidden) pauseAutoplay();
-        else resumeAutoplay();
-      });
       document.dispatchEvent(new CustomEvent("site:content-rendered"));
     })
     .catch(console.error);

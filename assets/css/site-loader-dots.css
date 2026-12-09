@@ -14,21 +14,30 @@ html.is-loading {
   overflow: hidden;
 }
 
+html.is-loading #main {
+  min-height: 100dvh;
+}
+
 html.is-loading.is-branded-entry #site-header,
 html.is-loading.is-branded-entry #main,
-html.is-loading.is-branded-entry #site-footer,
 html.is-loading.is-branded-entry .fab-whatsapp {
+  pointer-events: none;
+}
+
+html.is-loading.is-branded-entry #site-footer {
+  visibility: hidden;
   pointer-events: none;
 }
 
 .site-loader {
   position: fixed;
   inset: 0;
-  z-index: 250;
+  width: 100%;
+  height: 100%;
+  z-index: 10050;
   display: grid;
   place-items: center;
   background: var(--color-bg, #fdfdfc);
-  contain: strict;
   isolation: isolate;
   transition:
     opacity 0.32s var(--loader-ease),

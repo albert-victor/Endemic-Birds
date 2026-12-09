@@ -10,6 +10,25 @@
   };
   const PAGE_SIZE = 48;
 
+  const CARD_FRAME_LIFT_SLUGS = new Set([
+    "usambara-akalat",
+    "swynnertonia-swynnertoni",
+    "zosterops-winifredae",
+    "scepomycter-rubehoensis",
+    "iringa-akalat",
+    "hedydipna-collaris",
+    "myrmecocichla-arnotti",
+    "merops-boehmi",
+    "coracias-spatulatus",
+  ]);
+
+  const CARD_FRAME_LIFT_HIGH_SLUGS = new Set([
+    "usambara-akalat",
+    "iringa-akalat",
+    "hedydipna-collaris",
+    "myrmecocichla-arnotti",
+  ]);
+
   const EASTERN_ARC_SLUGS = new Set([
     "amani-nature-reserve",
     "west-usambara-magamba",
@@ -128,9 +147,14 @@
     const revealStyle = typeof revealIndex === "number" ? ` style="--reveal-i:${revealIndex}"` : "";
 
     const cardSrc = displaySrc(photo, "card");
+    const frameLift = CARD_FRAME_LIFT_HIGH_SLUGS.has(meta.slug)
+      ? ' data-frame-lift="2"'
+      : CARD_FRAME_LIFT_SLUGS.has(meta.slug)
+        ? ' data-frame-lift="1"'
+        : "";
     return `<article class="special-bird-card special-bird-card--catalog"${revealStyle}>
       <button type="button" class="special-bird-card__media special-bird-card__media--btn" data-species-open="${escapeHtml(meta.slug)}">
-        <img src="${assetEncoded(cardSrc)}" alt="${escapeHtml(photo.alt || meta.commonName)}" loading="lazy" decoding="async" width="400" height="300" />
+        <img src="${assetEncoded(cardSrc)}" alt="${escapeHtml(photo.alt || meta.commonName)}" loading="lazy" decoding="async" width="400" height="300"${frameLift} />
       </button>
       <div class="special-bird-card__caption">
         <h2 class="special-bird-card__title">${escapeHtml(meta.commonName)}</h2>

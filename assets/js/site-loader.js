@@ -61,7 +61,18 @@
     window.EndemicLoaderDots.activate(inner.querySelector(".eb-loader-stack"));
   }
 
+  function pinLandingScroll() {
+    if (location.hash && location.hash.length > 1) return;
+    const root = document.documentElement;
+    root.style.scrollBehavior = "auto";
+    window.scrollTo(0, 0);
+    window.requestAnimationFrame(() => {
+      root.style.scrollBehavior = "";
+    });
+  }
+
   function finish(loader) {
+    pinLandingScroll();
     loader.classList.add("is-done");
     document.documentElement.classList.remove("is-loading", "is-branded-entry");
     document.documentElement.classList.add("is-app-ready");
@@ -211,6 +222,10 @@
         criticalImagesReady = true;
       });
 
+    const contentRequired = needsContentEvent(scope);
+    const visibleFloor = 1600;
+    const safetyMs = Math.max(contentRequired ? Math.max(maxMs, 8000) : maxMs, visibleFloor);
+
     return new Promise((resolve) => {
       let settled = false;
       const settle = () => {
@@ -219,14 +234,21 @@
         resolve();
       };
 
+      const visibleMs = 1200;
+
+      const animationPlaying = () =>
+        Boolean(document.querySelector("[data-site-loader] .eb-loader-stack.is-playing"));
+
       const tryDone = () => {
         if (settled) return;
         if (!domReady || !layoutReady()) return;
         if (!contentReady) contentReady = scopeContentReady(scope);
         if (!fontsReady || !criticalImagesReady) return;
         const elapsed = Date.now() - started;
-        if (contentReady && elapsed >= minMs) settle();
-        else if (elapsed >= maxMs) settle();
+        const held = elapsed >= Math.max(minMs, visibleMs);
+        if (contentReady && held && animationPlaying()) settle();
+        else if (contentReady && elapsed >= Math.max(minMs, visibleMs) + 700) settle();
+        else if (!contentRequired && elapsed >= Math.max(maxMs, visibleMs) && animationPlaying()) settle();
       };
 
       const tick = () => {
@@ -262,7 +284,7 @@
       window.setTimeout(() => {
         window.clearInterval(poll);
         settle();
-      }, maxMs + 50);
+      }, safetyMs + 50);
     });
   }
 
@@ -288,6 +310,9 @@
     const weight = pageLoadWeight(scope);
     waitUntilReady(scope, weight).then(() => finish(loader));
   }
+
+  const earlyLoader = document.querySelector("[data-site-loader]");
+  if (earlyLoader) ensureLoaderMarkup(earlyLoader);
 
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", init);
