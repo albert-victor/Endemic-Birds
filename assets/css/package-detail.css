@@ -1,3 +1,6 @@
+@import url("./dest-hero-band.css");
+@import url("./dest-gallery-spotlight.css");
+
 body[data-detail="package"] .page-hero-title {
   font-family: var(--font-body);
   font-weight: 700;

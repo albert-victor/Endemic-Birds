@@ -38,8 +38,9 @@
     "optimize:catalogue": "node scripts/optimize-catalogue-images.mjs",
     "build:bird-data": "npm run build:bird-checklists && npm run build:bird-index && npm run optimize:catalogue && npm run scan:bird-media",
     "build:home-images": "node scripts/build-home-images.mjs",
-    "dev": "npm run build && serve . -l 3000",
-    "start": "npm run build && serve . -l 3000",
+    "dev": "npm run build && serve . -l 3847",
+    "dev:quick": "serve . -l 3847",
+    "start": "npm run build && serve . -l 3847",
     "preview": "npm run build && serve . -l 4173"
   },
   "devDependencies": {

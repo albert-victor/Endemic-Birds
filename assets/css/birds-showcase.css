@@ -115,6 +115,23 @@
 }
 
 @media (max-width: 899px) {
+  .birds-showcase__slide[data-species-slug="sheppardia-gunningi"] .birds-showcase__slide-bg,
+  .birds-showcase__slide--mobile-contain .birds-showcase__slide-bg {
+    background: linear-gradient(160deg, #1a3329 0%, #0f261e 58%, #0a1a14 100%);
+  }
+
+  .birds-showcase__slide[data-species-slug="sheppardia-gunningi"] .birds-showcase__slide-bg img,
+  .birds-showcase__slide--mobile-contain .birds-showcase__slide-bg img {
+    object-fit: contain !important;
+    object-position: center center !important;
+    width: 100% !important;
+    height: 100% !important;
+    max-width: 100%;
+    max-height: 100%;
+    transform: none !important;
+    filter: brightness(1.02) saturate(1.06) contrast(1.03);
+  }
+
   .birds-showcase__stage {
     display: flex;
     flex-direction: column;
@@ -207,6 +224,7 @@
   /* Anchor from the top so heads stay in frame; feet may crop at the bottom. */
   object-position: center 12%;
   transform: scale(1);
+  filter: brightness(1) saturate(1.08) contrast(1.05);
 }
 
 .birds-showcase__slide.is-active .birds-showcase__slide-bg img {
@@ -217,14 +235,23 @@
   position: absolute;
   inset: 0;
   z-index: 1;
-  background:
-    linear-gradient(0deg, rgba(15, 38, 30, 0.72) 0%, rgba(15, 38, 30, 0.28) 42%, rgba(15, 38, 30, 0.14) 100%),
-    linear-gradient(90deg, rgba(15, 38, 30, 0.48) 0%, rgba(15, 38, 30, 0.06) 58%);
+  /* Bottom band only – keep bird photos sharp like the home front hero */
+  background: linear-gradient(
+    0deg,
+    rgba(15, 38, 30, 0.52) 0%,
+    rgba(15, 38, 30, 0.14) 32%,
+    transparent 52%
+  );
   pointer-events: none;
 }
 
 .birds-showcase__slide.is-fallback-img .birds-showcase__slide-scrim {
-  background: linear-gradient(0deg, rgba(15, 38, 30, 0.8) 0%, rgba(15, 38, 30, 0.5) 50%, rgba(15, 38, 30, 0.38) 100%);
+  background: linear-gradient(
+    0deg,
+    rgba(15, 38, 30, 0.62) 0%,
+    rgba(15, 38, 30, 0.28) 45%,
+    rgba(15, 38, 30, 0.12) 100%
+  );
 }
 
 .birds-showcase__slide-caption {
@@ -240,7 +267,7 @@
   padding-bottom: clamp(1.35rem, 4vw, 2.25rem);
   max-width: 38rem;
   color: #f4f7f5;
-  text-shadow: 0 1px 18px rgba(0, 0, 0, 0.35);
+  text-shadow: 0 1px 12px rgba(0, 0, 0, 0.45);
 }
 
 .birds-showcase__slide-cat {
@@ -442,9 +469,9 @@
   position: absolute;
   inset: -1px;
   border-radius: inherit;
-  background: linear-gradient(120deg, rgba(196, 149, 42, 0.25), transparent 50%);
+  background: linear-gradient(120deg, rgba(196, 149, 42, 0.18), transparent 50%);
   pointer-events: none;
-  opacity: 0.6;
+  opacity: 0.28;
 }
 
 .birds-showcase__daily-badge {
@@ -1032,8 +1059,13 @@
   }
 
   .birds-showcase__slide-title {
-    font-size: clamp(1.28rem, 6.2vw, 1.62rem);
-    line-height: 1.12;
+    font-size: clamp(1.12rem, 5.4vw, 1.62rem);
+    line-height: 1.14;
+  }
+
+  .birds-showcase__slide[data-species-slug="laniarius-mufumbiri"] .birds-showcase__slide-title {
+    font-size: clamp(1rem, 4.8vw, 1.35rem);
+    line-height: 1.18;
   }
 
   .birds-showcase__slide-sci {

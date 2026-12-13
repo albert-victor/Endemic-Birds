@@ -23,7 +23,7 @@
         "Misty escarpment forests isolate populations that evolved into species found nowhere else on Earth.",
         "Sanje Falls trails and forest walks give unhurried time for skulkers, mixed-species flocks and photographic forest light."
       ],
-      "generalNotes": "Gateway forests on many southern endemic birding routes between Mikumi, Ruaha and the Kilombero floodplain.",
+      "generalNotes": "National park forests on the east scarp (Sanje and trail network) – distinct from West Udzungwa Scarp / Uluti forest days out of Iringa. Gateway on routes linking Mikumi, Ruaha and Kilombero.",
       "heroImage": "destinations/udzungwa-mountains/171965085.xYlmvlv2.RufouswingedSunbird4.jpg",
       "gallery": [
         "destinations/udzungwa-mountains/171965085.xYlmvlv2.RufouswingedSunbird4.jpg",
@@ -203,22 +203,35 @@
       "id": "uluti",
       "slug": "uluti-mountain",
       "name": "Udzungwa Escarpment (Uluti)",
-      "displayNameNote": "Site menu name Uluti; escarpment birding above the Udzungwa–Kilombero corridor (also linked from southern circuit itineraries).",
-      "location": "Morogoro Region · Uluguru Mountains, Eastern Arc",
-      "summary": "Green Uluguru escarpments rising above Morogoro – montane forest, Choma waterfalls and arc endemics on the southern/eastern birding corridor.",
+      "displayNameNote": "Listed as Uluti on historic site menus – not the Uluguru range near Morogoro.",
+      "location": "Kilolo District, Iringa Region · West Udzungwa Scarp (Eastern Arc)",
+      "summary": "Remote scarp forest above the Kilombero valley, reached from Iringa via Dabaga – West Udzungwa scarp birding for Rufous-winged Sunbird and arc forest skulkers.",
+      "speciesFound": [
+        "Rufous-winged Sunbird",
+        "Iringa Akalat",
+        "Dapple-throat",
+        "Spot-throat",
+        "Swynnerton's Robin",
+        "White-winged Apalis",
+        "Livingstone's Turaco",
+        "White-chested Alethe"
+      ],
       "keySpecies": [
-        "Uluguru Bush-shrike",
-        "Loveridge’s Sunbird",
-        "Green-headed Oriole",
-        "Bertram’s Weaver",
-        "Montane white-eyes and apalis"
+        "Rufous-winged Sunbird",
+        "Iringa Akalat",
+        "Dapple-throat",
+        "Spot-throat",
+        "Swynnerton's Robin",
+        "White-winged Apalis",
+        "Livingstone's Turaco",
+        "White-chested Alethe"
       ],
       "whyItMatters": [
-        "Uluguru forests are a global biodiversity hotspot with dozens of plants and animals found nowhere else.",
-        "Water catchment forests feed the Ruvu system and hold montane species at accessible day-hike or multi-day altitudes.",
-        "Natural pairing with Mikumi savanna and Udzungwa forest on combined southern–Eastern Arc itineraries."
+        "West Udzungwa Scarp forest shares the Udzungwa massif endemics but sits west of the Kilombero, outside the main national park gate circuit.",
+        "Scarp rainforest, farmland edge and miombo below (roughly 1,400–1,800 m) host many species we also work on longer southern endemic tours.",
+        "Often a highlight day between Iringa and Ruaha – the remote Uluti Forest block named on our published Southern Tanzania and Iringa regional itineraries."
       ],
-      "generalNotes": "Listed as Uluti on historic menus – we title the page Udzungwa Escarpment (Uluti) for clarity on escarpment and miombo-edge birding.",
+      "generalNotes": "Typical access is a pre-dawn drive from Iringa through Dabaga village; night at Uluti campsite or return to town. Pair with Udzungwa Mountains National Park (east scarp/Sanje) and Kilombero for a full Udzungwa–Kilombero arc module.",
       "heroImage": "assets/images/southern-circuit/uluti/hero.jpg",
       "gallery": [
         "assets/images/southern-circuit/uluti/gallery-1.jpg",

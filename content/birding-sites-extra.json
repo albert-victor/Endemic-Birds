@@ -206,8 +206,22 @@
         "Montane forest birds of the Mbeya highlands"
       ],
       "packageSlugs": [],
-      "heroImage": "assets/images/southern-circuit/ruaha/hero.jpg",
-      "imageStatus": "placeholder",
+      "heroImage": "destinations/mount-rungwe/images.jpg",
+      "imageStatus": "complete",
+      "gallery": [
+        "destinations/mount-rungwe/images.jpg",
+        "destinations/mount-rungwe/images (1).jpg",
+        "destinations/mount-rungwe/images (2).jpg",
+        "destinations/mount-rungwe/images (3).jpg"
+      ],
+      "heroImagePosition": "center 45%",
+      "wildlifeHeroImage": "destinations/mount-rungwe/images (1).jpg",
+      "wildlifeGallery": [
+        "destinations/mount-rungwe/images (1).jpg",
+        "destinations/mount-rungwe/images (2).jpg",
+        "destinations/mount-rungwe/images (3).jpg",
+        "destinations/mount-rungwe/images.jpg"
+      ],
       "generalNotes": "Offered on customised southern highland routes – confirm with us."
     },
     {

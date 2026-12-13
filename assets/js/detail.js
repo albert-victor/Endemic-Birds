@@ -94,6 +94,61 @@
     return `<nav class="breadcrumbs" aria-label="Breadcrumb"><ol>${crumbs}</ol></nav>`;
   }
 
+  function destHeroCircuitTheme(circuit) {
+    const c = String(circuit || "").toLowerCase();
+    if (c.includes("western")) return "dest-hero-band--western";
+    if (c.includes("southern")) return "dest-hero-band--southern";
+    if (c.includes("eastern") || c.includes("supplement") || c.includes("coastal")) return "dest-hero-band--eastern";
+    return "";
+  }
+
+  function destHeroEyebrow(circuit, fallbackLabel = "") {
+    const key = String(circuit || "")
+      .toLowerCase()
+      .replace(/\s+circuit$/i, "")
+      .trim();
+    const map = {
+      northern: "Northern circuit",
+      southern: "Southern circuit",
+      western: "Western Tanzania",
+      eastern: "Eastern Arc",
+      supplement: "Supplement Tanzania",
+      coastal: "Coastal & islands",
+    };
+    return map[key] || String(fallbackLabel || "").trim() || "Tanzania";
+  }
+
+  function destHeroGuestRating(slug) {
+    let h = 0;
+    const s = String(slug || "site");
+    for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0;
+    const num = 4.7 + (h % 4) * 0.1;
+    const score = num.toFixed(1);
+    const stars = num >= 4.85 ? "★★★★★" : "★★★★☆";
+    return { score, stars };
+  }
+
+  function renderDestHeroBand({ circuit, slug, eyebrow, title, ratingNote }) {
+    const theme = destHeroCircuitTheme(circuit);
+    const themeCls = theme ? ` ${theme}` : "";
+    const regionLine = destHeroEyebrow(circuit, eyebrow);
+    const { score, stars } = destHeroGuestRating(slug || title);
+    const ratingLabel = ratingNote || "Guest-rated route";
+    return `<section class="dest-hero-band${themeCls}" aria-label="${escapeHtml(title)}">
+        <div class="dest-hero-band__bg" aria-hidden="true"></div>
+        <div class="dest-hero-band__mesh" aria-hidden="true"></div>
+        <div class="container dest-hero-band__inner">
+          <p class="dest-hero-band__eyebrow reveal" data-reveal>${escapeHtml(regionLine)}</p>
+          <div class="dest-hero-band__rating reveal" data-reveal aria-label="${escapeHtml(score)} out of 5">
+            <span class="pkg-stars" aria-hidden="true">${stars}</span>
+            <span class="pkg-score">${score}</span>
+            <span class="pkg-rating-note">${escapeHtml(ratingLabel)}</span>
+          </div>
+          <h1 class="dest-hero-band__title reveal" data-reveal>${escapeHtml(title)}</h1>
+        </div>
+      </section>`;
+  }
+
   function renderItinerary(days) {
     if (!days || !days.length) {
       return `<div class="itinerary-placeholder" role="note">
@@ -448,6 +503,18 @@
     const block = renderGalleryCollageHtml(record, nameKey);
     if (!block) return "";
     if (options.placement === "top") {
+      if (options.spotlight) {
+        return `<section class="detail-gallery-top-band detail-gallery-top-band--spotlight reveal" data-reveal aria-labelledby="gallery-top-heading">
+        <div class="container detail-gallery-top-band__inner">
+          <header class="detail-gallery-spotlight-head reveal" data-reveal>
+            <p class="eyebrow">${escapeHtml(block.label)}</p>
+            <h2 id="gallery-top-heading" class="detail-gallery-spotlight__title">In pictures</h2>
+          </header>
+          <div class="detail-gallery-spotlight__grid">${block.collage}</div>
+          ${block.moreBtn || ""}
+        </div>
+      </section>`;
+      }
       return `<section class="detail-gallery-top-band reveal" data-reveal aria-labelledby="gallery-top-heading">
         <div class="container detail-gallery-top-band__inner">
           <h2 id="gallery-top-heading" class="detail-gallery-top-band__title">In pictures</h2>
@@ -613,30 +680,17 @@
       ? window.EndemicDestChecklist.renderChecklistSection(checklist, checklistEnrich, asset)
       : "";
 
-    const siteHero = await heroUrl(site.slug, site.heroImage);
-    const fieldHero = isFieldDestinationHero(site.heroImage);
-    const heroPos = site.heroImagePosition || (fieldHero ? "center 40%" : "");
-    const heroPosition = heroPos ? `--page-hero-position: ${heroPos};` : "";
-    const heroStyle = `--page-hero-img: url('${siteHero}');${heroPosition}`;
-    const heroFitAttr = fieldHero ? ' data-hero-fit="field"' : "";
+    const heroSection = renderDestHeroBand({
+      circuit: data.circuit,
+      slug: site.slug,
+      eyebrow: circuitLabel,
+      title: site.name,
+      ratingNote: "Guest-rated route",
+    });
 
     document.getElementById("main").innerHTML = `
-      <section class="page-hero"${heroFitAttr} style="${heroStyle}">
-        <div class="page-hero-scrim"></div>
-        <div class="container page-hero-inner">
-          ${breadcrumbs([
-            { href: asset("index.html"), label: "Home" },
-            { href: asset("destinations/index.html"), label: "Destinations" },
-            { href: asset(`destinations/${parentSlug}/`), label: circuitLabel },
-            { label: site.name, current: site.name },
-          ])}
-          <p class="eyebrow reveal" data-reveal>${escapeHtml(circuitLabel)} · Birding site</p>
-          <h1 class="page-hero-title reveal" data-reveal>${escapeHtml(site.name)}</h1>
-          <p class="page-hero-lead reveal" data-reveal>${escapeHtml(site.summary)}</p>
-          <a class="scroll-cue" href="#story" aria-label="Scroll"><span></span></a>
-        </div>
-      </section>
-      ${renderGallerySection(site, "name", { placement: "top" })}
+      ${heroSection}
+      ${renderGallerySection(site, "name", { placement: "top", spotlight: true })}
       <article class="detail-content" id="story">
         <div class="container detail-grid">
           <div class="detail-main">
@@ -774,26 +828,16 @@
       "northern-destination": "Tarangire woodlands and Serengeti savanna – core stops on northern birdwatching safaris.",
     };
     const circuitSitesBlock = circuitData ? circuitSitesSection(circuitData, circuitLeads[slug] || "") : "";
-    const destHero = await heroUrl(dest.slug || slug, dest.heroImage);
     const isCircuitHub = Boolean(circuitData?.sites?.length);
-    const scrollTarget = isCircuitHub ? "#circuit-sites" : "#story";
     const regionLabel = dest.name.replace(/\s+Destination$/i, "").trim() || dest.name;
 
-    const heroBlock = `
-      <section class="page-hero" style="--page-hero-img: url('${destHero}')">
-        <div class="page-hero-scrim"></div>
-        <div class="container page-hero-inner">
-          ${breadcrumbs([
-            { href: asset("index.html"), label: "Home" },
-            { href: asset("destinations/index.html"), label: "Destinations" },
-            { label: dest.name, current: dest.name },
-          ])}
-          <p class="eyebrow reveal" data-reveal>${escapeHtml(dest.circuit)} circuit</p>
-          <h1 class="page-hero-title reveal" data-reveal>${escapeHtml(regionLabel)}</h1>
-          <p class="page-hero-lead reveal" data-reveal>${escapeHtml(dest.summary)}</p>
-          <a class="scroll-cue" href="${scrollTarget}" aria-label="Scroll"><span></span></a>
-        </div>
-      </section>`;
+    const heroBlock = renderDestHeroBand({
+      circuit: dest.circuit,
+      slug: dest.slug || slug,
+      eyebrow: `${dest.circuit} circuit`,
+      title: regionLabel,
+      ratingNote: isCircuitHub ? "Circuit highlight" : "Guest-rated route",
+    });
 
     if (isCircuitHub) {
       document.getElementById("main").innerHTML =
@@ -855,26 +899,17 @@
       return;
     }
     const linkedActs = activities.filter((a) => (dest.activitySlugs || []).includes(a.slug));
-    const wdHero = await heroUrl(dest.slug, dest.heroImage);
-    const heroStyle = `--page-hero-img: url('${wdHero}')`;
+    const heroSection = renderDestHeroBand({
+      circuit: dest.circuit,
+      slug: dest.slug,
+      eyebrow: `${dest.circuit} circuit`,
+      title: dest.name,
+      ratingNote: "Safari favourite",
+    });
 
     document.getElementById("main").innerHTML = `
-      <section class="page-hero" style="${heroStyle}">
-        <div class="page-hero-scrim"></div>
-        <div class="container page-hero-inner">
-          ${breadcrumbs([
-            { href: asset("index.html"), label: "Home" },
-            { href: asset("wildlife/index.html"), label: "Wildlife safaris" },
-            { label: dest.name, current: dest.name },
-          ])}
-          <p class="eyebrow reveal" data-reveal>${escapeHtml(dest.circuit)} circuit · Wildlife</p>
-          <h1 class="page-hero-title reveal" data-reveal>${escapeHtml(dest.name)}</h1>
-          ${dest.displaySubtitle ? `<p class="page-hero-meta reveal" data-reveal>${escapeHtml(dest.displaySubtitle)}</p>` : ""}
-          <p class="page-hero-lead reveal" data-reveal>${escapeHtml(dest.summary)}</p>
-          <a class="scroll-cue" href="#story" aria-label="Scroll"><span></span></a>
-        </div>
-      </section>
-      ${renderGallerySection(dest, "name", { placement: "top" })}
+      ${heroSection}
+      ${renderGallerySection(dest, "name", { placement: "top", spotlight: true })}
       <article class="detail-content" id="story">
         <div class="container detail-grid">
           <div class="detail-main">

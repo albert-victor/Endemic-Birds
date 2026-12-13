@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.1.0",
-  "updatedAt": "2026-12-08",
+  "updatedAt": "2026-12-13",
   "folderConvention": "assets/images/species/{slug}/, catalogue/{label}/, and species-named files under destinations/{site}/",
   "namingHints": [
     "Folder name must match species slug from content/bird-species-index.json",
@@ -109,37 +109,6 @@
           "imageRole": "species",
           "srcCard": "catalogue/_opt/black-loard babbler/_MG_8395.webp",
           "srcLarge": "catalogue/_opt/black-loard babbler/_MG_8395-lg.webp"
-        }
-      ]
-    },
-    "ardeotis-kori": {
-      "images": [
-        {
-          "src": "catalogue/Bustard/_MG_6152.JPG",
-          "alt": "Kori Bustard",
-          "verifiedPhoto": true,
-          "primary": true,
-          "imageRole": "species",
-          "srcCard": "catalogue/_opt/Bustard/_MG_6152.webp",
-          "srcLarge": "catalogue/_opt/Bustard/_MG_6152-lg.webp"
-        },
-        {
-          "src": "catalogue/Bustard/_MG_6165.JPG",
-          "alt": "Kori Bustard",
-          "verifiedPhoto": true,
-          "primary": false,
-          "imageRole": "species",
-          "srcCard": "catalogue/_opt/Bustard/_MG_6165.webp",
-          "srcLarge": "catalogue/_opt/Bustard/_MG_6165-lg.webp"
-        },
-        {
-          "src": "catalogue/Bustard/_MG_6702.JPG",
-          "alt": "Kori Bustard",
-          "verifiedPhoto": true,
-          "primary": false,
-          "imageRole": "species",
-          "srcCard": "catalogue/_opt/Bustard/_MG_6702.webp",
-          "srcLarge": "catalogue/_opt/Bustard/_MG_6702-lg.webp"
         }
       ]
     },
@@ -337,96 +306,47 @@
         }
       ]
     },
-    "laniarius-funebris": {
-      "images": [
-        {
-          "src": "catalogue/Gonolek/_MG_8480.JPG",
-          "alt": "Slate-colored Boubou",
-          "verifiedPhoto": true,
-          "primary": true,
-          "imageRole": "species",
-          "srcCard": "catalogue/_opt/Gonolek/_MG_8480.webp",
-          "srcLarge": "catalogue/_opt/Gonolek/_MG_8480-lg.webp"
-        },
-        {
-          "src": "catalogue/Gonolek/_MG_8488.JPG",
-          "alt": "Slate-colored Boubou",
-          "verifiedPhoto": true,
-          "primary": false,
-          "imageRole": "species",
-          "srcCard": "catalogue/_opt/Gonolek/_MG_8488.webp",
-          "srcLarge": "catalogue/_opt/Gonolek/_MG_8488-lg.webp"
-        },
-        {
-          "src": "catalogue/Gonolek/_MG_8501.JPG",
-          "alt": "Slate-colored Boubou",
-          "verifiedPhoto": true,
-          "primary": false,
-          "imageRole": "species",
-          "srcCard": "catalogue/_opt/Gonolek/_MG_8501.webp",
-          "srcLarge": "catalogue/_opt/Gonolek/_MG_8501-lg.webp"
-        },
-        {
-          "src": "catalogue/Gonolek/_MG_8516.JPG",
-          "alt": "Slate-colored Boubou",
-          "verifiedPhoto": true,
-          "primary": false,
-          "imageRole": "species",
-          "srcCard": "catalogue/_opt/Gonolek/_MG_8516.webp",
-          "srcLarge": "catalogue/_opt/Gonolek/_MG_8516-lg.webp"
-        },
-        {
-          "src": "catalogue/Gonolek/_MG_8541.JPG",
-          "alt": "Slate-colored Boubou",
-          "verifiedPhoto": true,
-          "primary": false,
-          "imageRole": "species",
-          "srcCard": "catalogue/_opt/Gonolek/_MG_8541.webp",
-          "srcLarge": "catalogue/_opt/Gonolek/_MG_8541-lg.webp"
-        }
-      ]
-    },
     "falco-rupicoloides": {
       "images": [
-        {
-          "src": "catalogue/greater kestrel/_MG_8244.JPG",
-          "alt": "Greater Kestrel",
-          "verifiedPhoto": true,
-          "primary": true,
-          "imageRole": "species",
-          "srcCard": "catalogue/_opt/greater kestrel/_MG_8244.webp",
-          "srcLarge": "catalogue/_opt/greater kestrel/_MG_8244-lg.webp"
-        },
         {
           "src": "catalogue/greater kestrel/_MG_8245.JPG",
           "alt": "Greater Kestrel",
           "verifiedPhoto": true,
-          "primary": false,
+          "primary": true,
           "imageRole": "species",
           "srcCard": "catalogue/_opt/greater kestrel/_MG_8245.webp",
           "srcLarge": "catalogue/_opt/greater kestrel/_MG_8245-lg.webp"
+        },
+        {
+          "src": "catalogue/greater kestrel/_MG_8244.JPG",
+          "alt": "Greater Kestrel",
+          "verifiedPhoto": true,
+          "primary": false,
+          "imageRole": "species",
+          "srcCard": "catalogue/_opt/greater kestrel/_MG_8244.webp",
+          "srcLarge": "catalogue/_opt/greater kestrel/_MG_8244-lg.webp"
         }
       ]
     },
     "balearica-regulorum": {
       "images": [
         {
-          "src": "catalogue/grey-crowned crane/_MG_5437.JPG",
+          "src": "catalogue/grey-crowned crane/_MG_5445.JPG",
           "alt": "Grey Crowned Crane",
           "verifiedPhoto": true,
           "primary": true,
           "imageRole": "species",
-          "srcCard": "catalogue/_opt/grey-crowned crane/_MG_5437.webp",
-          "srcLarge": "catalogue/_opt/grey-crowned crane/_MG_5437-lg.webp"
+          "srcCard": "catalogue/_opt/grey-crowned crane/_MG_5445.webp",
+          "srcLarge": "catalogue/_opt/grey-crowned crane/_MG_5445-lg.webp"
         },
         {
-          "src": "catalogue/grey-crowned crane/_MG_5445.JPG",
+          "src": "catalogue/grey-crowned crane/_MG_5437.JPG",
           "alt": "Grey Crowned Crane",
           "verifiedPhoto": true,
           "primary": false,
           "imageRole": "species",
-          "srcCard": "catalogue/_opt/grey-crowned crane/_MG_5445.webp",
-          "srcLarge": "catalogue/_opt/grey-crowned crane/_MG_5445-lg.webp"
+          "srcCard": "catalogue/_opt/grey-crowned crane/_MG_5437.webp",
+          "srcLarge": "catalogue/_opt/grey-crowned crane/_MG_5437-lg.webp"
         }
       ]
     },
@@ -814,6 +734,86 @@
           "imageRole": "species"
         }
       ]
+    },
+    "lissotis-melanogaster": {
+      "images": [
+        {
+          "src": "catalogue/Bustard/_MG_6152.JPG",
+          "srcCard": "catalogue/_opt/Bustard/_MG_6152.webp",
+          "srcLarge": "catalogue/_opt/Bustard/_MG_6152-lg.webp",
+          "alt": "Black-bellied Bustard",
+          "verifiedPhoto": true,
+          "primary": true,
+          "imageRole": "species"
+        },
+        {
+          "src": "catalogue/Bustard/_MG_6165.JPG",
+          "srcCard": "catalogue/_opt/Bustard/_MG_6165.webp",
+          "srcLarge": "catalogue/_opt/Bustard/_MG_6165-lg.webp",
+          "alt": "Black-bellied Bustard",
+          "verifiedPhoto": true,
+          "primary": false,
+          "imageRole": "species"
+        },
+        {
+          "src": "catalogue/Bustard/_MG_6702.JPG",
+          "srcCard": "catalogue/_opt/Bustard/_MG_6702.webp",
+          "srcLarge": "catalogue/_opt/Bustard/_MG_6702-lg.webp",
+          "alt": "Black-bellied Bustard",
+          "verifiedPhoto": true,
+          "primary": false,
+          "imageRole": "species"
+        }
+      ]
+    },
+    "laniarius-mufumbiri": {
+      "images": [
+        {
+          "src": "catalogue/Gonolek/_MG_8480.JPG",
+          "srcCard": "catalogue/_opt/Gonolek/_MG_8480.webp",
+          "srcLarge": "catalogue/_opt/Gonolek/_MG_8480-lg.webp",
+          "alt": "Papyrus gonolek – laniarius mufumbiri",
+          "verifiedPhoto": true,
+          "primary": true,
+          "imageRole": "species"
+        },
+        {
+          "src": "catalogue/Gonolek/_MG_8488.JPG",
+          "srcCard": "catalogue/_opt/Gonolek/_MG_8488.webp",
+          "srcLarge": "catalogue/_opt/Gonolek/_MG_8488-lg.webp",
+          "alt": "Papyrus gonolek – laniarius mufumbiri",
+          "verifiedPhoto": true,
+          "primary": false,
+          "imageRole": "species"
+        },
+        {
+          "src": "catalogue/Gonolek/_MG_8501.JPG",
+          "srcCard": "catalogue/_opt/Gonolek/_MG_8501.webp",
+          "srcLarge": "catalogue/_opt/Gonolek/_MG_8501-lg.webp",
+          "alt": "Papyrus gonolek – laniarius mufumbiri",
+          "verifiedPhoto": true,
+          "primary": false,
+          "imageRole": "species"
+        },
+        {
+          "src": "catalogue/Gonolek/_MG_8516.JPG",
+          "srcCard": "catalogue/_opt/Gonolek/_MG_8516.webp",
+          "srcLarge": "catalogue/_opt/Gonolek/_MG_8516-lg.webp",
+          "alt": "Papyrus gonolek – laniarius mufumbiri",
+          "verifiedPhoto": true,
+          "primary": false,
+          "imageRole": "species"
+        },
+        {
+          "src": "catalogue/Gonolek/_MG_8541.JPG",
+          "srcCard": "catalogue/_opt/Gonolek/_MG_8541.webp",
+          "srcLarge": "catalogue/_opt/Gonolek/_MG_8541-lg.webp",
+          "alt": "Papyrus gonolek – laniarius mufumbiri",
+          "verifiedPhoto": true,
+          "primary": false,
+          "imageRole": "species"
+        }
+      ]
     }
   },
   "scan": {
@@ -839,6 +839,10 @@
       "destinations/minziro-forest-reserve/Masked Apalis (Apalis binotata).jpg",
       "destinations/minziro-forest-reserve/White-chinned Prinia (Schistolais leucopogon)..jpg",
       "destinations/minziro-forest-reserve/Yellow-crested Woodpecker (Dendropicos xantholophus).jpg",
+      "destinations/mount-rungwe/images (1).jpg",
+      "destinations/mount-rungwe/images (2).jpg",
+      "destinations/mount-rungwe/images (3).jpg",
+      "destinations/mount-rungwe/images.jpg",
       "destinations/mufindi-forest/main image.jpg",
       "destinations/nyerere-national-park(birding)/nyerere-wild.jpg",
       "destinations/rondo-plateau/Reichenow's batis.jpg",

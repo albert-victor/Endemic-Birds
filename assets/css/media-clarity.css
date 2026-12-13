@@ -196,6 +196,30 @@
   }
 }
 
+/* –– Home: special birds slideshow (match front hero sharpness) –– */
+.birds-showcase__slide-scrim {
+  background: linear-gradient(
+    0deg,
+    rgba(12, 28, 22, 0.48) 0%,
+    rgba(12, 28, 22, 0.1) 30%,
+    transparent 50%
+  );
+}
+
+.birds-showcase__slide.is-fallback-img .birds-showcase__slide-scrim {
+  background: linear-gradient(
+    0deg,
+    rgba(12, 28, 22, 0.55) 0%,
+    rgba(12, 28, 22, 0.22) 42%,
+    rgba(12, 28, 22, 0.08) 100%
+  );
+}
+
+.birds-showcase__slide-bg img,
+.birds-showcase__daily-slide {
+  filter: brightness(1) saturate(1.08) contrast(1.05);
+}
+
 /* Site search – never show the sitewide gold rectangular focus ring on the field */
 input[data-site-search-input],
 input[data-site-search-input]:focus,

@@ -78,6 +78,27 @@
     return String(slug).replace(/-/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
   }
 
+  const SHOWCASE_CAPTION_OVERRIDES = {
+    "laniarius-mufumbiri": {
+      title: "Papyrus gonolek – laniarius mufumbiri",
+      hideSci: true,
+    },
+  };
+
+  const SHOWCASE_MOBILE_CONTAIN_SLUGS = new Set(["sheppardia-gunningi"]);
+
+  function showcaseCaption(sp) {
+    const ov = SHOWCASE_CAPTION_OVERRIDES[sp.slug];
+    if (ov) {
+      return {
+        title: ov.title,
+        sci: "",
+        hideSci: Boolean(ov.hideSci),
+      };
+    }
+    return { title: sp.commonName, sci: sp.scientificName || "", hideSci: false };
+  }
+
   /** Species that sit too low in frame with default top-bias – nudge anchor down slightly. */
   const SHOWCASE_FRAME_LIFT_SLUGS = new Set([
     "usambara-akalat",
@@ -101,6 +122,18 @@
   /** Prefer showing the bird's head; crop empty space or feet at the bottom when using cover. */
   function tuneShowcaseBirdFraming(img, speciesSlug) {
     if (!img?.naturalWidth) return;
+    const mobile = window.matchMedia("(max-width: 899px)").matches;
+    if (speciesSlug === "sheppardia-gunningi") {
+      if (mobile) {
+        img.style.setProperty("object-fit", "contain", "important");
+        img.style.setProperty("object-position", "center center", "important");
+        img.style.transform = "none";
+        return;
+      }
+      img.style.objectFit = "";
+      img.style.objectPosition = "30% 40%";
+      return;
+    }
     const ratio = img.naturalWidth / img.naturalHeight;
     let y;
     if (ratio < 0.95) {
@@ -118,12 +151,17 @@
     img.style.objectPosition = `center ${y}%`;
   }
 
-  function bindShowcaseImageFraming(img) {
-    const slug =
-      img.closest(".birds-showcase__slide")?.dataset.speciesSlug ||
+  function speciesSlugFromShowcaseImg(img) {
+    const slide = img.closest(".birds-showcase__slide");
+    if (slide) return slide.getAttribute("data-species-slug") || slide.dataset.speciesSlug || "";
+    return (
       img.closest("[data-showcase-daily]")?.querySelector("[data-showcase-info]")?.getAttribute("data-showcase-info") ||
-      "";
-    const onReady = () => tuneShowcaseBirdFraming(img, slug);
+      ""
+    );
+  }
+
+  function bindShowcaseImageFraming(img) {
+    const onReady = () => tuneShowcaseBirdFraming(img, speciesSlugFromShowcaseImg(img));
     if (img.complete && img.naturalWidth) onReady();
     else img.addEventListener("load", onReady, { once: true });
   }
@@ -205,15 +243,17 @@
           const im = sp._photo || pickSpeciesPhoto(sp.slug, sp, mediaBySlug);
           const imgSrc = im ? assetEncoded(speciesDisplaySrc(im, "large")) : "";
           const isDailySlide = sp.slug === dailySlug;
-          return `<article class="birds-showcase__slide${i === 0 ? " is-active" : ""}${isDailySlide ? " birds-showcase__slide--matches-daily" : ""}" data-slide-index="${i}" data-species-slug="${escapeHtml(sp.slug)}" aria-hidden="${i === 0 ? "false" : "true"}">
+          const caption = showcaseCaption(sp);
+          const mobileContain = SHOWCASE_MOBILE_CONTAIN_SLUGS.has(sp.slug) ? " birds-showcase__slide--mobile-contain" : "";
+          return `<article class="birds-showcase__slide${i === 0 ? " is-active" : ""}${isDailySlide ? " birds-showcase__slide--matches-daily" : ""}${mobileContain}" data-slide-index="${i}" data-species-slug="${escapeHtml(sp.slug)}" aria-hidden="${i === 0 ? "false" : "true"}">
             <div class="birds-showcase__slide-bg">
               ${imgSrc ? `<img src="${imgSrc}" alt="${escapeHtml(im.alt || sp.commonName)}" loading="${i < 2 ? "eager" : "lazy"}" decoding="async" data-showcase-slide-img />` : ""}
             </div>
             <div class="birds-showcase__slide-scrim" aria-hidden="true"></div>
             <div class="birds-showcase__slide-caption">
-              <h3 class="birds-showcase__slide-title">${escapeHtml(sp.commonName)}</h3>
-              <p class="birds-showcase__slide-sci"><em>${escapeHtml(sp.scientificName)}</em></p>
-              <button type="button" class="birds-showcase__info" data-showcase-info="${escapeHtml(sp.slug)}" aria-label="Details for ${escapeHtml(sp.commonName)}">
+              <h3 class="birds-showcase__slide-title">${escapeHtml(caption.title)}</h3>
+              ${caption.hideSci ? "" : `<p class="birds-showcase__slide-sci"><em>${escapeHtml(caption.sci)}</em></p>`}
+              <button type="button" class="birds-showcase__info" data-showcase-info="${escapeHtml(sp.slug)}" aria-label="Details for ${escapeHtml(caption.title)}">
                 <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
               </button>
             </div>
@@ -296,6 +336,8 @@
         });
         const activeSlug = slides[index]?.dataset.speciesSlug;
         root.querySelector(".birds-showcase__daily")?.classList.toggle("birds-showcase__daily--synced", activeSlug === dailySlug);
+        const activeImg = slides[index]?.querySelector("[data-showcase-slide-img]");
+        if (activeImg) bindShowcaseImageFraming(activeImg);
       }
 
       function openDetail(slug, isDaily) {
@@ -340,6 +382,13 @@
       });
 
       goTo(carouselSpecies.findIndex((s) => s.slug === dailySlug) >= 0 ? carouselSpecies.findIndex((s) => s.slug === dailySlug) : 0);
+      let resizeTimer = null;
+      window.addEventListener("resize", () => {
+        if (resizeTimer) clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(() => {
+          root.querySelectorAll("[data-showcase-slide-img]").forEach((img) => bindShowcaseImageFraming(img));
+        }, 120);
+      });
       document.dispatchEvent(new CustomEvent("site:content-rendered"));
     })
     .catch(console.error);

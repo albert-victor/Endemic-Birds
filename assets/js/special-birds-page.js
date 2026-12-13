@@ -64,6 +64,14 @@
 
   const SPECIALTY_LABEL = "Specialty";
 
+  const CATALOG_DISPLAY_NAMES = {
+    "laniarius-mufumbiri": "Papyrus gonolek – laniarius mufumbiri",
+  };
+
+  function catalogDisplayName(meta) {
+    return CATALOG_DISPLAY_NAMES[meta.slug] || meta.commonName;
+  }
+
   function galleryImagesForPack(pack) {
     return (pack?.images || []).filter((im) => im.imageRole !== "habitat");
   }
@@ -147,6 +155,7 @@
     const revealStyle = typeof revealIndex === "number" ? ` style="--reveal-i:${revealIndex}"` : "";
 
     const cardSrc = displaySrc(photo, "card");
+    const displayName = catalogDisplayName(meta);
     const frameLift = CARD_FRAME_LIFT_HIGH_SLUGS.has(meta.slug)
       ? ' data-frame-lift="2"'
       : CARD_FRAME_LIFT_SLUGS.has(meta.slug)
@@ -154,12 +163,12 @@
         : "";
     return `<article class="special-bird-card special-bird-card--catalog"${revealStyle}>
       <button type="button" class="special-bird-card__media special-bird-card__media--btn" data-species-open="${escapeHtml(meta.slug)}">
-        <img src="${assetEncoded(cardSrc)}" alt="${escapeHtml(photo.alt || meta.commonName)}" loading="lazy" decoding="async" width="400" height="300"${frameLift} />
+        <img src="${assetEncoded(cardSrc)}" alt="${escapeHtml(photo.alt || displayName)}" loading="lazy" decoding="async" width="400" height="300"${frameLift} />
       </button>
       <div class="special-bird-card__caption">
-        <h2 class="special-bird-card__title">${escapeHtml(meta.commonName)}</h2>
+        <h2 class="special-bird-card__title">${escapeHtml(displayName)}</h2>
         ${
-          meta.scientificName
+          meta.scientificName && !CATALOG_DISPLAY_NAMES[meta.slug]
             ? `<p class="special-bird-card__sci"><em>${escapeHtml(meta.scientificName)}</em></p>`
             : ""
         }

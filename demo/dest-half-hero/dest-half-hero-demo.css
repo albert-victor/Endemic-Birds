@@ -1,0 +1,133 @@
+/* Demo page chrome only – hero styles in assets/css/dest-hero-band.css */
+
+.dest-half-demo-banner {
+  margin: 0;
+  padding: 0.65rem 1rem;
+  font-size: 0.82rem;
+  line-height: 1.45;
+  text-align: center;
+  background: #f4f0e6;
+  border-bottom: 1px solid rgba(28, 74, 58, 0.14);
+  color: #3c3935;
+}
+
+.dest-half-demo-banner code {
+  font-size: 0.9em;
+}
+
+.dest-half-compare {
+  padding: clamp(1.5rem, 4vw, 2.75rem) 0 3rem;
+  background: var(--color-paper, #fdfdfc);
+}
+
+.dest-half-compare__head {
+  max-width: 40rem;
+  margin: 0 auto 1.75rem;
+  text-align: center;
+}
+
+.dest-half-compare__head h1 {
+  margin: 0 0 0.5rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.65rem, 4vw, 2.1rem);
+  font-weight: 500;
+  line-height: 1.15;
+  color: var(--color-forest-deep, #0f261e);
+}
+
+.dest-half-compare__head p {
+  margin: 0;
+  color: var(--color-text-soft, #5c5146);
+  line-height: 1.6;
+}
+
+.dest-half-panels {
+  display: grid;
+  gap: 2rem;
+}
+
+@media (min-width: 960px) {
+  .dest-half-panels {
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+  }
+}
+
+.dest-half-panel h2 {
+  margin: 0 0 0.35rem;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(28, 74, 58, 0.72);
+}
+
+.dest-half-panel > p {
+  margin: 0 0 0.85rem;
+  font-size: 0.88rem;
+  color: var(--color-text-soft, #5c5146);
+}
+
+.dest-half-frame {
+  border-radius: 0.65rem;
+  overflow: hidden;
+  border: 1px solid rgba(28, 74, 58, 0.12);
+  box-shadow: 0 12px 36px rgba(15, 38, 30, 0.08);
+}
+
+.dest-half-frame .dest-hero-band {
+  min-height: min(88svh, 26rem);
+  margin-top: 0;
+  padding-bottom: 1.5rem;
+}
+
+.dest-half-frame--before .page-hero {
+  min-height: min(72svh, 520px);
+  pointer-events: none;
+}
+
+.dest-half-frame--before .page-hero::before {
+  transform: scale(1);
+}
+
+.dest-half-samples {
+  margin-top: 2.5rem;
+  padding-top: 2rem;
+  border-top: 1px solid rgba(28, 74, 58, 0.1);
+  text-align: center;
+}
+
+.dest-half-samples h2 {
+  margin: 0 0 0.35rem;
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 500;
+}
+
+.dest-half-samples > p {
+  margin: 0 0 1.25rem;
+  font-size: 0.92rem;
+  color: var(--color-text-soft, #5c5146);
+}
+
+.dest-half-sample-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+}
+
+.dest-half-notes {
+  margin-top: 2rem;
+  padding: 1rem 1.15rem;
+  border-radius: 0.5rem;
+  background: rgba(28, 74, 58, 0.06);
+  font-size: 0.88rem;
+  line-height: 1.55;
+  color: #3c3935;
+  text-align: left;
+}
+
+.dest-half-notes ul {
+  margin: 0.5rem 0 0;
+  padding-left: 1.15rem;
+}

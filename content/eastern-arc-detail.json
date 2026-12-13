@@ -8,13 +8,13 @@
       "name": "Udzungwa & Kilombero block",
       "habitats": "Montane rainforest, escarpment, floodplain edge",
       "routeNote": "Strongest southern arc module – links Iringa, Udzungwa, Kilombero and miombo legs.",
-      "destinationSlugs": ["udzungwa-mountains", "kilombero-plains"]
+      "destinationSlugs": ["udzungwa-mountains", "uluti-mountain", "kilombero-plains"]
     },
     {
       "name": "Uluguru & Ukaguru",
       "habitats": "Montane forest, steep escarpments",
-      "routeNote": "Often approached from Morogoro–Iringa corridors; trail mud and fitness shape daily pace.",
-      "destinationSlugs": ["uluti-mountain", "ukaguru-mountains"]
+      "routeNote": "Uluguru days are usually staged from Morogoro; Ukaguru extensions need route-specific access – trail mud and fitness shape daily pace.",
+      "destinationSlugs": ["ukaguru-mountains"]
     },
     {
       "name": "Rubeho & Rondo",

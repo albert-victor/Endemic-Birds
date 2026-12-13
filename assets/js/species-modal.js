@@ -58,6 +58,14 @@
     return { ...species, images: [...fromFolder, ...habitat] };
   }
 
+  const SPECIES_DISPLAY_NAMES = {
+    "laniarius-mufumbiri": "Papyrus gonolek – laniarius mufumbiri",
+  };
+
+  function speciesDisplayName(sp) {
+    return SPECIES_DISPLAY_NAMES[sp.slug] || sp.commonName;
+  }
+
   function minimalFromIndex(meta, mediaBySlug) {
     const merged = mergeMedia(
       {
@@ -253,8 +261,12 @@
       <article class="species-modal__card">
         <header class="species-modal__head">
           <p class="species-modal__category">${escapeHtml(categoryLabel(sp.category, labels))}</p>
-          <h2 id="species-modal-title">${escapeHtml(sp.commonName)}</h2>
-          ${sp.scientificName ? `<p class="species-modal__sci"><em>${escapeHtml(sp.scientificName)}</em></p>` : ""}
+          <h2 id="species-modal-title">${escapeHtml(speciesDisplayName(sp))}</h2>
+          ${
+            sp.scientificName && !SPECIES_DISPLAY_NAMES[sp.slug]
+              ? `<p class="species-modal__sci"><em>${escapeHtml(sp.scientificName)}</em></p>`
+              : ""
+          }
           <button type="button" class="species-modal__close" data-species-close aria-label="Close">×</button>
         </header>
         ${speciesGalleryBlock(sp)}

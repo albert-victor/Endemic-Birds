@@ -1,0 +1,149 @@
+/* Destination landing – centred “In pictures” gallery (full frames, minimal crop) */
+
+.detail-gallery-top-band--spotlight {
+  padding: clamp(2rem, 5vw, 3.5rem) 0 clamp(2.25rem, 5vw, 3.75rem);
+  background: linear-gradient(180deg, var(--color-paper, #fdfdfc) 0%, var(--surface-muted, #eceae6) 100%);
+  border-bottom: 1px solid rgba(28, 74, 58, 0.08);
+}
+
+body:has(.dest-hero-band) .detail-gallery-top-band--spotlight {
+  padding-top: clamp(1.75rem, 4.5vw, 3rem);
+}
+
+.detail-gallery-spotlight-head {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  max-width: 36rem;
+  margin: 0 auto clamp(1.35rem, 3.5vw, 2rem);
+}
+
+.detail-gallery-spotlight-head .eyebrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.85rem;
+  width: 100%;
+  margin: 0;
+  color: #9a7324;
+}
+
+.detail-gallery-spotlight-head .eyebrow::before,
+.detail-gallery-spotlight-head .eyebrow::after {
+  content: "";
+  flex: 0 1 3rem;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(196, 145, 42, 0.55), transparent);
+}
+
+.detail-gallery-spotlight__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.85rem, 5vw, 2.65rem);
+  font-weight: 500;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  color: var(--color-forest-deep, #0f261e);
+  text-wrap: balance;
+}
+
+.detail-gallery-spotlight__grid {
+  width: 100%;
+  max-width: min(72rem, 96vw);
+  margin: 0 auto;
+}
+
+.detail-gallery-top-band--spotlight .gallery-collage {
+  margin-top: 0;
+  gap: clamp(0.85rem, 2vw, 1.25rem);
+}
+
+.detail-gallery-top-band--spotlight .gallery-collage--1 {
+  max-width: min(56rem, 100%);
+  margin-inline: auto;
+}
+
+.detail-gallery-top-band--spotlight .gallery-item {
+  aspect-ratio: auto;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(0.35rem, 1vw, 0.55rem);
+  background: rgba(253, 253, 252, 0.95);
+  border: 1px solid rgba(28, 74, 58, 0.1);
+  box-shadow: 0 8px 28px rgba(15, 38, 30, 0.06);
+}
+
+.detail-gallery-top-band--spotlight .gallery-item img {
+  position: relative;
+  inset: auto;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: min(68vh, 640px);
+  object-fit: contain;
+  object-position: center;
+  border-radius: 0.45rem;
+}
+
+.detail-gallery-top-band--spotlight .gallery-collage--multi .gallery-item--lead {
+  grid-column: 1 / -1;
+  grid-row: auto;
+  aspect-ratio: auto;
+  min-height: 0;
+}
+
+.detail-gallery-top-band--spotlight .gallery-collage--multi .gallery-item--lead img {
+  max-height: min(72vh, 700px);
+}
+
+@media (min-width: 900px) {
+  .detail-gallery-top-band--spotlight .gallery-collage--multi {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .detail-gallery-top-band--spotlight .gallery-collage--multi[data-gallery-count="3"] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .detail-gallery-top-band--spotlight .gallery-collage--multi .gallery-item--lead {
+    grid-column: 1 / -1;
+  }
+
+  .detail-gallery-top-band--spotlight .gallery-item img {
+    max-height: min(52vh, 520px);
+  }
+}
+
+.detail-gallery-top-band--spotlight .gallery-collage-more {
+  margin-top: clamp(1.25rem, 3vw, 1.75rem);
+}
+
+.detail-gallery-top-band--spotlight .gallery-collage-more .btn {
+  margin-inline: auto;
+}
+
+/* Override destination cover crops from styles.css */
+body[data-detail="circuit-site"] .detail-gallery-top-band--spotlight .gallery-item img,
+body[data-detail="southern-site"] .detail-gallery-top-band--spotlight .gallery-item img,
+body[data-detail="destination"] .detail-gallery-top-band--spotlight .gallery-item img,
+body[data-detail="wildlife-destination"] .detail-gallery-top-band--spotlight .gallery-item img {
+  position: relative;
+  inset: auto;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  object-fit: contain;
+  object-position: center;
+}
+
+body[data-detail="circuit-site"] .detail-gallery-top-band--spotlight .gallery-item,
+body[data-detail="southern-site"] .detail-gallery-top-band--spotlight .gallery-item,
+body[data-detail="destination"] .detail-gallery-top-band--spotlight .gallery-item,
+body[data-detail="wildlife-destination"] .detail-gallery-top-band--spotlight .gallery-item {
+  aspect-ratio: auto;
+  min-height: 0;
+}

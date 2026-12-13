@@ -11,6 +11,20 @@ const indexPath = path.join(root, "content", "bird-species-index.json");
 
 const IMAGE_EXT = new Set([".jpg", ".jpeg", ".png", ".webp", ".avif"]);
 
+/** Prefer this catalogue filename as primary showcase hero (full bird in frame). */
+const CATALOGUE_PRIMARY_FILE = {
+  "balearica-regulorum": "_MG_5445.JPG",
+  "falco-rupicoloides": "_MG_8245.JPG",
+};
+
+const CATALOGUE_DISPLAY_LABEL = {
+  "laniarius-mufumbiri": "Papyrus gonolek – laniarius mufumbiri",
+  "lissotis-melanogaster": "Black-bellied Bustard",
+};
+
+/** Old catalogue aliases – drop so showcase names match the folder mapping. */
+const STALE_MEDIA_SLUGS = new Set(["ardeotis-kori", "laniarius-funebris"]);
+
 const CATALOGUE_SLUG_ALIASES = {
   "ruaha chat": "myrmecocichla-collaris",
   "arnot's chat": "myrmecocichla-arnotti",
@@ -26,10 +40,10 @@ const CATALOGUE_SLUG_ALIASES = {
   "chested banded plover": "charadrius-tricollaris",
   "chunting goshawk": "melierax-gabar",
   cormoant: "phalacrocorax-carbo",
-  bustard: "ardeotis-kori",
+  bustard: "lissotis-melanogaster",
   flamingo: "phoenicopterus-minor",
   hornbill: "tockus-alboterminatus",
-  gonolek: "laniarius-funebris",
+  gonolek: "laniarius-mufumbiri",
   courser: "cursorius-rufus",
   "buff-bellied warbler": "phyllolais-pulchella",
 };
@@ -91,7 +105,7 @@ function optCataloguePaths(src) {
   return extra;
 }
 
-function imagesFromDir(baseRel, folderPath, commonName) {
+function imagesFromDir(baseRel, folderPath, commonName, speciesSlug = "") {
   const files = fs
     .readdirSync(folderPath)
     .filter((f) => IMAGE_EXT.has(path.extname(f).toLowerCase()))
@@ -99,6 +113,14 @@ function imagesFromDir(baseRel, folderPath, commonName) {
       const score = (name) => (name.startsWith("hero") ? 0 : name.startsWith("01") ? 1 : 2);
       return score(a) - score(b) || a.localeCompare(b);
     });
+  const preferred = CATALOGUE_PRIMARY_FILE[speciesSlug];
+  if (preferred) {
+    const pi = files.findIndex((f) => f.toLowerCase() === preferred.toLowerCase());
+    if (pi > 0) {
+      const [hit] = files.splice(pi, 1);
+      files.unshift(hit);
+    }
+  }
   if (!files.length) return [];
   return files.map((file, i) => {
     const rel = assetSrc(path.join(baseRel, file));
@@ -163,6 +185,7 @@ function mergeImages(existing, incoming) {
     if (prev) {
       if (im.srcCard) prev.srcCard = im.srcCard;
       if (im.srcLarge) prev.srcLarge = im.srcLarge;
+      if (im.alt) prev.alt = im.alt;
       continue;
     }
     out.push(im);
@@ -170,6 +193,28 @@ function mergeImages(existing, incoming) {
   }
   if (out.length && !out.some((im) => im.primary)) out[0].primary = true;
   return out;
+}
+
+function normalizeCataloguePrimary(images, slug) {
+  if (!images?.length) return images;
+  const want = CATALOGUE_PRIMARY_FILE[slug];
+  let pick = 0;
+  if (want) {
+    const stem = want.replace(/\.(jpe?g|png|webp|avif)$/i, "").toLowerCase();
+    const hit = images.findIndex((im) => String(im.src || "").toLowerCase().includes(stem));
+    if (hit >= 0) pick = hit;
+  } else {
+    const flagged = images.findIndex((im) => im.primary);
+    if (flagged >= 0) pick = flagged;
+  }
+  if (pick > 0) {
+    const [hero] = images.splice(pick, 1);
+    images.unshift(hero);
+  }
+  images.forEach((im, i) => {
+    im.primary = i === 0;
+  });
+  return images;
 }
 
 const bySlug = {};
@@ -198,9 +243,9 @@ if (fs.existsSync(catalogueDir)) {
       continue;
     }
     const meta = indexBySlug[slug];
-    const commonName = meta?.commonName || titleCase(slug);
+    const commonName = CATALOGUE_DISPLAY_LABEL[slug] || meta?.commonName || titleCase(slug);
     const folderPath = path.join(catalogueDir, folder.name);
-    const images = imagesFromDir(path.join("catalogue", folder.name), folderPath, commonName);
+    const images = imagesFromDir(path.join("catalogue", folder.name), folderPath, commonName, slug);
     if (!images.length) continue;
     const prev = bySlug[slug]?.images || [];
     bySlug[slug] = { images: mergeImages(prev, images) };
@@ -250,10 +295,12 @@ if (fs.existsSync(mediaPath)) {
 }
 
 const mergedBySlug = { ...(prior.bySlug || {}) };
+for (const slug of STALE_MEDIA_SLUGS) {
+  delete mergedBySlug[slug];
+}
 for (const [slug, pack] of Object.entries(bySlug)) {
-  mergedBySlug[slug] = {
-    images: mergeImages(mergedBySlug[slug]?.images, pack.images),
-  };
+  const images = normalizeCataloguePrimary(mergeImages(mergedBySlug[slug]?.images, pack.images), slug);
+  mergedBySlug[slug] = { images };
 }
 
 const out = {
