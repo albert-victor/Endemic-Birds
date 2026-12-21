@@ -1,0 +1,25 @@
+.plan-safari-demo__ribbon {
+  position: fixed;
+  top: 0.65rem;
+  left: 0.65rem;
+  z-index: 200;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.45rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-decoration: none;
+  color: #1a2820;
+  background: rgba(253, 251, 247, 0.95);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.12);
+}
+
+.plan-safari-demo__notes {
+  padding: 3rem var(--gutter, 1.25rem) 4rem;
+}
+
+.plan-safari-demo .hero-push {
+  min-height: 100svh;
+}

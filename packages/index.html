@@ -11,9 +11,10 @@
     <link rel="icon" href="../assets/images/from-live-site/brand/bird-logo.png" />
     <link rel="stylesheet" href="../assets/css/styles.css" />
     <link rel="stylesheet" href="../assets/css/site-enhancements.css" />
+    <link rel="stylesheet" href="../assets/css/home-v2.css" />
     <link rel="stylesheet" href="../assets/css/site-loader-dots.css" />
   </head>
-  <body class="has-grain" data-nav="birding">
+  <body class="has-grain has-hero-nav destinations-mode-birding" data-nav="birding">
 <script src="../assets/js/site-loader-boot.js"></script>
     <div class="site-loader" data-site-loader data-loader-scope="auto" aria-hidden="true">
       <div class="site-loader-inner"></div>
@@ -24,11 +25,29 @@
     <a class="skip-link" href="#main">Skip to main content</a>
     <div id="site-header"></div>
     <main id="main">
-      <section class="section" style="padding-top: 7rem">
+      <section class="hero hero--landing" aria-label="Specialist birding safaris">
+        <div class="hero-media" aria-hidden="true" data-interval="9000">
+          <div
+            class="hero-slide is-active"
+            style="--hero-img: url('/assets/images/main%20images/front-images.jpg')"
+          ></div>
+          <div class="hero-slide" style="--hero-img: url('/assets/images/main%20images/front-images2.jpg')"></div>
+        </div>
+        <div class="hero-scrim"></div>
+        <div class="container page-hero-inner hero-inner">
+          <h1 class="page-hero-title reveal" data-reveal>Specialist birding across Tanzania</h1>
+          <p class="page-hero-lead reveal" data-reveal>
+            Ready-made and tailor-made journeys – filter by circuit, duration and season. Wildlife-only safaris sit on our wildlife page.
+          </p>
+          <div class="hero-actions reveal" data-reveal>
+            <a class="btn btn-solid" href="#catalog-filters">Browse journeys</a>
+            <a class="btn btn-ghost" href="../birding/index.html#destinations">Explore destinations</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section--pkg-catalog" id="catalog-filters">
         <div class="container">
-          <p class="eyebrow">All journeys</p>
-          <h1 class="section-title">Safari &amp; birding journeys</h1>
-          <p class="section-lead">Refine by interest, circuit, duration and season. Comfort, field intensity and accommodation are separate – camping is not always budget, and birding trips vary from relaxed to expedition pace.</p>
           <form class="filters-bar filters-bar--discover" data-filters>
             <div class="filters-bar__primary">
               <label>Safari interest
@@ -78,8 +97,8 @@
             </div>
             <details class="filters-bar__advanced">
               <summary>More filters</summary>
-              <h2 class="visually-hidden">Advanced package filters</h2>
-              <p class="filters-bar__season-note">Travel month suggests typical season only – not live availability or guaranteed departures.</p>
+              <h2 class="visually-hidden">Advanced safari filters</h2>
+              <p class="filters-bar__season-note">Travel month suggests typical season only – not live availability.</p>
               <div class="filters-bar__advanced-grid">
                 <label>Region hub
                   <select name="destination">
@@ -130,6 +149,7 @@
       </section>
     </main>
     <div id="site-footer"></div>
+    <script src="../assets/js/endemic-media.js" defer></script>
     <script src="../assets/js/package-visits.js" defer></script>
     <script src="../assets/js/ui-cards.js" defer></script>
     <script src="../assets/js/layout.js" defer></script>
@@ -138,6 +158,7 @@
     <script src="../assets/js/scroll-gallery.js" defer></script>
     <script src="../assets/js/package-filters.js" defer></script>
     <script src="../assets/js/catalog.js" defer></script>
+    <script src="../assets/js/carousels.js" defer></script>
     <script src="../assets/js/main.js" defer></script>
   </body>
 </html>

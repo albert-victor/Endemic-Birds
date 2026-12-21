@@ -4,6 +4,8 @@
   --photo-brightness: 1;
   --photo-saturate: 1.05;
   --photo-contrast: 1.02;
+  /* Package card thumbnails: anchor high on frame so bird/animal heads stay visible */
+  --pkg-card-photo-pos: center 26%;
 }
 
 /* –– Hero (home push) –– */
@@ -67,6 +69,17 @@
 
 .theme-rec-card__noise {
   opacity: 0.04;
+}
+
+.pkg-ind-sheet__frame img,
+.pkg-corp-media img,
+.pkg-list-side img,
+.pkg-bento-main img,
+.pkg-bento-side img,
+.tour-card-media img,
+.pkg-card-editorial-media img {
+  object-position: var(--pkg-card-photo-pos);
+  transform-origin: 50% 26%;
 }
 
 .pkg-ind-sheet__warm-scrim {

@@ -106,8 +106,6 @@
   "team": {
     "staffLabel": "Company leadership",
     "associatesLabel": "Associate guides",
-    "associateNote": "We work with associate guides on larger departures and specialist modules. Profiles are published here only when bios and photos are owner-verified.",
-    "driversNote": "Safari drivers and camp liaison staff support every departure. Named driver profiles will be added when approved for the website.",
     "members": [
       {
         "id": "leons-mlawila",
@@ -116,11 +114,21 @@
         "role": "Lead birding guide & tour operator",
         "specialty": "Eastern Arc forest endemics · Southern miombo & wetlands",
         "bio": "Field career spanning decades – from Tanzania Bird Atlas work to guiding specialist birding safaris. Full profile includes a documented chronology of research, surveys and field support.",
-        "photo": "endemics/leons.jpg",
+        "photo": "assets/images/about-page/leons-team.jpg",
         "photoAlt": "Leons J. Mlawila, birding guide",
         "languages": null,
         "regions": "Tanzania – Southern circuits, Eastern Arc massifs; northern and western parks on combined itineraries",
         "profileHref": "about/leons-mlawila/index.html"
+      },
+      {
+        "id": "albert-victor",
+        "category": "staff",
+        "name": "Albert Victor",
+        "role": "Tourism & Digital Experience Consultant",
+        "specialty": "Media · Tourism consultancy · Visual communication",
+        "bio": "Responsible for tourism destination insights, visual communication, digital presentation, and enhancing how tourism products and experiences are showcased and promoted.",
+        "photo": "assets/images/about-page/albert-victor-team.jpg",
+        "photoAlt": "Albert Victor, Tourism & Digital Experience Consultant"
       }
     ],
     "associates": []
@@ -209,11 +217,11 @@
       "layout": "team",
       "seo": {
         "title": "Our Team | Endemic Birds Tanzania",
-        "description": "Meet the Endemic Birds team – lead guiding with Leons J. Mlawila and room for verified associate guides as routes grow."
+        "description": "Meet the Endemic Birds team – field leadership, media and tourism consultancy behind your safari route."
       },
       "eyebrow": "Our team",
       "title": "People behind your route",
-      "lead": "Published profiles show who we can introduce by name. Core leadership is on the ground today; associate guides are added only with owner-verified bios and photos.",
+      "lead": "The guides and specialists who shape how your journey is planned, led in the field and presented to the world.",
       "related": [
         { "label": "Why choose us", "href": "about/why-choose-us/index.html" },
         { "label": "Leons J. Mlawila", "href": "about/leons-mlawila/index.html" },
@@ -337,6 +345,83 @@
         { "label": "Why choose us", "href": "about/why-choose-us/index.html" },
         { "label": "Plan your trip", "href": "plan-your-trip/index.html" }
       ]
+    },
+    "trip-considerations": {
+      "seo": {
+        "title": "Trip Considerations | Endemic Birds Tanzania",
+        "description": "Pace, physical level, climate, accommodation, photography and practical travel notes for birding and wildlife safaris in Tanzania."
+      },
+      "eyebrow": "Trip considerations",
+      "title": "What to expect in the field",
+      "lead": "A clear picture of daily rhythm, comfort and logistics before you commit to dates – drawn from how we actually run birding and wildlife journeys across Tanzania.",
+      "sections": [
+        {
+          "heading": "Pace",
+          "body": "Moderate. We are usually in the field from around dawn until late afternoon, with rest or travel in the middle of the day where the route allows. Some full days are spent entirely on the track. Optional short evening outings for owls and nightjars typically run for about an hour before dinner (often between 6–7 pm). Tanzania is vast and drives can feel slow because there is so much to see along the way – we plan for that, not just motorway time. Most transfers stay under four hours; longer drives are called out in your written itinerary before you travel."
+        },
+        {
+          "heading": "Physical difficulty",
+          "body": "Easy for most guests. Nearly all birding is from flat roads, viewpoints and the safari vehicle. Forest and arc sites may add short walks; on a typical route you might walk up to about 3 km (2 miles) on a few days. Extension modules with more montane forest can ask a little more on foot – we say so in advance."
+        },
+        {
+          "heading": "Climate",
+          "body": "Generally pleasant on the plateau and in main Rift Valley localities (often about 18–27°C / 65–80°F). The Ngorongoro rim and Eastern Arc highlands are cooler, with rain possible – pack layers and a light rain shell for montane mornings."
+        },
+        {
+          "heading": "Accommodation",
+          "body": "On main circuits, lodges and camps are comfortable to excellent for a specialist birding safari: private en-suite bathrooms and reliable hot water. Most properties have power day and night; where generators switch off overnight, alternate lighting is provided. Rustic options exist on some southern or arc extensions – we describe standards honestly in your proposal."
+        },
+        {
+          "heading": "Photography",
+          "body": "Casual photographers love Tanzania – birds are often approachable and mammals are visible. We build time for stops when you want them, but this remains a birding-led journey first. Dedicated photo safaris with different pacing are available on enquiry."
+        },
+        {
+          "heading": "When to go",
+          "body": "Many set departures target months when birds are vocal and in breeding dress (for example around April on some northern routes). Custom tours can run through most of the year; boreal winter (October–March) brings migrants and can lengthen a list. Great Migration river crossings peak June–August; calving-season drama often aligns with spring departures. We match timing to your targets in the proposal."
+        },
+        {
+          "heading": "Travel requirements",
+          "body": "A passport valid at least six months beyond your stay. Most nationalities need a visa; many can obtain one on arrival, but rules change – re-check requirements about six weeks before travel and we confirm what applies to your nationality when you enquire."
+        },
+        {
+          "heading": "What's included",
+          "body": "Inclusions are confirmed in writing per journey. Typically they cover:",
+          "bullets": [
+            "Accommodation for the nights stated in your itinerary",
+            "Meals from the arrival meal on day one through departure as listed",
+            "Reasonable non-alcoholic drinks with meals and safe drinking water between meals",
+            "Tips to drivers, local guides and lodge restaurant staff where our proposal lists them",
+            "Ground transport in suitable safari vehicle(s) for the group size",
+            "Park and site entry fees named in the itinerary",
+            "Specialist birding guide or guides for the dates agreed",
+            "Printed or electronic species checklist when provided on tour"
+          ],
+          "note": "Internal flights, extensions and one-off charters appear only when explicitly listed in your proposal."
+        },
+        {
+          "heading": "What's not included",
+          "bullets": [
+            "International flights unless stated",
+            "Optional gratuities to your lead guide beyond what is listed",
+            "Alcoholic drinks, snacks and extras at lodges (laundry, minibar, room service, phone)",
+            "Travel insurance, visas and personal medical costs",
+            "Excursions or lodges not in your confirmed itinerary"
+          ]
+        },
+        {
+          "heading": "Departing Tanzania",
+          "body": "On the final day of many northern itineraries, plan an international departure from Kilimanjaro (Arusha area) no earlier than about 8 pm unless we advise otherwise – most long-haul flights leave late evening. If you need a hotel night after the tour, we can arrange it."
+        }
+      ],
+      "related": [
+        { "label": "Plan your trip", "href": "plan-your-trip/index.html" },
+        { "label": "Tour calendar", "href": "about/tour-calendar/index.html" },
+        { "label": "Why choose us", "href": "about/why-choose-us/index.html" }
+      ],
+      "cta": {
+        "label": "Ask about dates and pace",
+        "href": "plan-your-trip/index.html"
+      }
     },
     "tour-training": {
       "seo": {

@@ -50,6 +50,22 @@
       "ctaStyle": "gold"
     },
     {
+      "image": "assets/images/main images/front-images.jpg",
+      "alt": "Woodpecker on a trunk – close-up birding in Tanzania",
+      "objectPosition": "50% 68%",
+      "objectPositionMobile": "50% 64%",
+      "durationMs": 12000,
+      "eyebrow": "In the field",
+      "titleLines": [
+        "Calls &",
+        "colour"
+      ],
+      "lead": "Forest specialties and woodland edge birds – paced days for photographers and listers alike.",
+      "ctaText": "Explore birding safaris",
+      "ctaHref": "birding/index.html",
+      "ctaStyle": "gold"
+    },
+    {
       "image": "assets/images/home/hero/slide-wildlife-hero.jpg",
       "alt": "Impala on the savanna – wildlife safari in Tanzania",
       "objectPosition": "52% 58%",

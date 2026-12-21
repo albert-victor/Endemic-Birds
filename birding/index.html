@@ -25,10 +25,19 @@
     <div id="site-header"></div>
     <main id="main">
       <section class="hero hero--landing" aria-label="Birding safaris">
-        <div class="hero-media" aria-hidden="true">
-          <div class="hero-slide is-active" style="--hero-img: url('/assets/images/home/hero/slide-birding-1.jpg')"></div>
-          <div class="hero-slide" style="--hero-img: url('/assets/images/home/hero/slide-birding-2.jpg')"></div>
-          <div class="hero-slide" style="--hero-img: url('/assets/images/home/hero/slide-birding-3.jpg')"></div>
+        <div class="hero-media" aria-hidden="true" data-interval="9000">
+          <div
+            class="hero-slide is-active"
+            style="--hero-img: url('/assets/images/home/hero/slide-birding-1.jpg'); --hero-bg-pos: center 48%"
+          ></div>
+          <div
+            class="hero-slide"
+            style="--hero-img: url('/assets/images/home/hero/slide-birding-3.jpg'); --hero-bg-pos: center 42%"
+          ></div>
+          <div
+            class="hero-slide"
+            style="--hero-img: url('/assets/images/main-images-opt/slideshow3.jpg'); --hero-bg-pos: center 45%"
+          ></div>
         </div>
         <div class="hero-scrim"></div>
         <div class="container page-hero-inner hero-inner">
@@ -203,6 +212,7 @@
     <script>window.__ASSET_PREFIX__ = "../";</script>
     <script src="../assets/js/endemic-media.js" defer></script>
     <script src="../assets/js/package-visits.js" defer></script>
+    <script src="../assets/js/gradient-themes.js" defer></script>
     <script src="../assets/js/ui-cards.js" defer></script>
     <script src="../assets/js/layout.js" defer></script>
     <script src="../assets/js/site-search.js" defer></script>

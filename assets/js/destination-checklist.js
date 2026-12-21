@@ -1,5 +1,5 @@
 (function () {
-  const INITIAL_VISIBLE = 50;
+  const INITIAL_VISIBLE = 8;
 
   const CATEGORY_SORT_RANK = {
     "tanzania-endemic": 0,
@@ -160,10 +160,11 @@
       })
       .join("");
 
+    const hiddenCount = Math.max(0, count - INITIAL_VISIBLE);
     const moreBtn =
-      count > INITIAL_VISIBLE
+      hiddenCount > 0
         ? `<div class="dest-checklist__more-wrap">
-          <button type="button" class="btn btn-outline btn-sm" data-checklist-show-all>Show all ${count} species</button>
+          <button type="button" class="btn btn-outline btn-sm" data-checklist-show-all aria-expanded="false">View more<span class="visually-hidden"> – show all ${count} species</span> (${hiddenCount} more)</button>
         </div>`
         : "";
 
@@ -200,7 +201,7 @@
           </div>
         </div>
 
-        <p class="dest-checklist__results" data-checklist-results aria-live="polite">Showing ${count} of ${count}</p>
+        <p class="dest-checklist__results" data-checklist-results aria-live="polite">Showing ${Math.min(count, INITIAL_VISIBLE)} of ${count}</p>
 
         <div class="dest-checklist__table-wrap">
           <table class="dest-checklist__table">
@@ -264,6 +265,7 @@
           tr.removeAttribute("data-initial-hidden");
         });
         showAllClicked = true;
+        showAll.setAttribute("aria-expanded", "true");
         showAll.closest(".dest-checklist__more-wrap")?.remove();
         applyFilters();
       });

@@ -129,11 +129,27 @@
   }
 
   function renderDestHeroBand({ circuit, slug, eyebrow, title, ratingNote }) {
-    const theme = destHeroCircuitTheme(circuit);
-    const themeCls = theme ? ` ${theme}` : "";
     const regionLine = destHeroEyebrow(circuit, eyebrow);
     const { score, stars } = destHeroGuestRating(slug || title);
     const ratingLabel = ratingNote || "Guest-rated route";
+    const G = window.EndemicGradients;
+    if (G?.paletteForKey && G?.renderHeroMarkup) {
+      const palette = G.paletteForKey(slug || title, "destination");
+      const innerHtml = `<p class="dest-hero-band__eyebrow pkg-grad-hero__eyebrow reveal" data-reveal>${escapeHtml(regionLine)}</p>
+          <div class="dest-hero-band__rating reveal" data-reveal aria-label="${escapeHtml(score)} out of 5">
+            <span class="pkg-stars" aria-hidden="true">${stars}</span>
+            <span class="pkg-score">${score}</span>
+            <span class="pkg-rating-note">${escapeHtml(ratingLabel)}</span>
+          </div>`;
+      return G.renderHeroMarkup(palette, {
+        size: "detail",
+        title: escapeHtml(title),
+        innerHtml,
+        ariaLabel: title,
+      });
+    }
+    const theme = destHeroCircuitTheme(circuit);
+    const themeCls = theme ? ` ${theme}` : "";
     return `<section class="dest-hero-band${themeCls}" aria-label="${escapeHtml(title)}">
         <div class="dest-hero-band__bg" aria-hidden="true"></div>
         <div class="dest-hero-band__mesh" aria-hidden="true"></div>
@@ -358,13 +374,33 @@
     const visits = window.PackageVisits?.resolvePackageVisits(pkg, { ...visitCtx, wDestMap }) || [];
     const destLinks = window.PackageVisits?.formatVisitLine(visits, 4) || "";
     document.body.dataset.nav = pkg.category === "wildlife" ? "wildlife" : "birding";
+    document.body.classList.add("has-hero-nav");
 
     const canonical = asset(`packages/${pkg.slug}/`);
     const canonEl = document.querySelector("[data-canonical]");
     if (canonEl) canonEl.setAttribute("href", new URL(canonical, location.origin).href);
 
-    const pkgHero = await heroUrl(pkg.slug, pkg.heroImage);
     const pkgGalleryBand = renderGallerySection(pkg, "title", { placement: "top" });
+    const gradPalette =
+      window.EndemicGradients?.paletteForKey?.(`${pkg.slug}:${pkg.id || pkg.category}`, "package") ||
+      null;
+    const gradThemeAttr = gradPalette?.id ? ` data-gradient-theme="${escapeHtml(gradPalette.id)}"` : "";
+    const pkgHeroSection = gradPalette
+      ? `<section class="pkg-grad-hero pkg-grad-hero--package-detail pkg-grad-hero--colored" style="${gradPalette.style}"${gradThemeAttr} aria-label="${escapeHtml(shortTitle(pkg.title) || pkg.title)}">
+        <div class="pkg-grad-hero__bg" aria-hidden="true"></div>
+        <div class="pkg-grad-hero__wave" aria-hidden="true"></div>
+        <div class="pkg-grad-hero__mesh" aria-hidden="true"></div>
+        <div class="container pkg-grad-hero__inner">
+          <p class="pkg-grad-hero__eyebrow reveal" data-reveal>${escapeHtml(categoryLabels[pkg.category])}</p>
+          <h1 class="pkg-grad-hero__title pkg-grad-hero__title--detail reveal" data-reveal>${escapeHtml(shortTitle(pkg.title) || pkg.title)}</h1>
+          <p class="pkg-grad-hero__sub pkg-grad-hero__meta-row reveal" data-reveal>${pkg.durationDays} days${destLinks ? ` · ${escapeHtml(destLinks)}` : ""}</p>
+          <div class="hero-actions reveal" data-reveal>
+            <a class="btn btn-solid" href="${asset("plan-your-trip/index.html")}?journey=${encodeURIComponent(pkg.slug)}&interest=${encodeURIComponent(pkg.category === "wildlife" ? "wildlife" : "birding")}">Plan this journey</a>
+            <a class="btn btn-outline" href="#pkg-itinerary-heading">View itinerary</a>
+          </div>
+        </div>
+      </section>`
+      : "";
     const { introColumn, prelude, afterVisits } = await window.PackageDetail.buildPackageMain(pkg, {
       details,
       asset,
@@ -374,8 +410,10 @@
     });
     const visitsBand = renderPackageVisitsSection(pkg, visitCtx, wDestMap);
 
-    document.getElementById("main").innerHTML = `
-      <section class="page-hero" style="--page-hero-img: url('${pkgHero}')">
+    const pkgHeroFallback = !pkgHeroSection
+      ? await (async () => {
+          const pkgHero = await heroUrl(pkg.slug, pkg.heroImage);
+          return `<section class="page-hero" style="--page-hero-img: url('${pkgHero}')">
         <div class="page-hero-scrim"></div>
         <div class="container page-hero-inner">
           ${breadcrumbs([
@@ -394,7 +432,12 @@
           </div>
           <a class="scroll-cue" href="#overview" aria-label="Scroll to overview"><span></span></a>
         </div>
-      </section>
+      </section>`;
+        })()
+      : "";
+
+    document.getElementById("main").innerHTML = `
+      ${pkgHeroSection || pkgHeroFallback}
       ${pkgGalleryBand}
       <article class="detail-content pkg-detail" id="overview" data-package-slug="${escapeHtml(pkg.slug)}">
         <div class="container">
@@ -456,17 +499,59 @@
     </section>`;
   }
 
-  function gatherGallerySources(record) {
-    const items = (record.gallery || []).filter(Boolean);
-    if (items.length) {
-      const seen = new Set();
-      return items.filter((src) => {
-        if (seen.has(src)) return false;
-        seen.add(src);
-        return true;
-      });
+  function normalizeGallerySourceKey(value) {
+    return String(value || "")
+      .replace(/-\d+x\d+/gi, "")
+      .replace(/-scaled/gi, "")
+      .split("?")[0]
+      .toLowerCase();
+  }
+
+  function galleryAssetSourceKey(record, src) {
+    const sources = record.imageSources || {};
+    const base = String(src || "").split("/").pop() || "";
+    if (/^hero\./i.test(base) && sources.hero) return normalizeGallerySourceKey(sources.hero);
+    const galleryMatch = base.match(/^gallery-(\d+)/i);
+    if (galleryMatch) {
+      const srcKey = `gallery-${galleryMatch[1]}`;
+      if (sources[srcKey]) return normalizeGallerySourceKey(sources[srcKey]);
     }
-    return record.heroImage ? [record.heroImage] : [];
+    return normalizeGallerySourceKey(src);
+  }
+
+  function gatherGallerySources(record) {
+    const hero = record.heroImage || "";
+    const items = (record.gallery || []).filter(Boolean);
+    const seenPath = new Set();
+    const seenSource = new Set();
+    const out = [];
+
+    function tryPush(src) {
+      if (!src || seenPath.has(src)) return;
+      const sourceKey = galleryAssetSourceKey(record, src);
+      if (seenSource.has(sourceKey)) return;
+      seenPath.add(src);
+      seenSource.add(sourceKey);
+      out.push(src);
+    }
+
+    for (const src of items) {
+      if (hero && src === hero) continue;
+      if (hero && /\/gallery-1\./i.test(src)) {
+        const siblingHero = src.replace(/gallery-1\./i, "hero.");
+        if (siblingHero === hero) continue;
+      }
+      tryPush(src);
+    }
+
+    if (hero) {
+      const heroKey = galleryAssetSourceKey(record, hero);
+      const heroAlready =
+        seenPath.has(hero) || seenSource.has(heroKey);
+      if (!heroAlready) out.unshift(hero);
+    }
+
+    return out;
   }
 
   function galleryCollageClass(count) {

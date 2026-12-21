@@ -29,12 +29,19 @@
   function renderSections(sections) {
     if (!sections?.length) return "";
     return sections
-      .map(
-        (s) => `<section class="about-sub-block">
+      .map((s) => {
+        const body = s.body ? `<p>${escapeHtml(s.body)}</p>` : "";
+        const bullets = s.bullets?.length
+          ? `<ul class="about-prep-list">${s.bullets.map((pt) => `<li>${escapeHtml(pt)}</li>`).join("")}</ul>`
+          : "";
+        const note = s.note ? `<p class="about-sub-note">${escapeHtml(s.note)}</p>` : "";
+        return `<section class="about-sub-block">
           <h2>${escapeHtml(s.heading)}</h2>
-          <p>${escapeHtml(s.body)}</p>
-        </section>`
-      )
+          ${body}
+          ${bullets}
+          ${note}
+        </section>`;
+      })
       .join("");
   }
 
@@ -115,6 +122,8 @@
   function renderTeam(page, team) {
     const staff = (team.members || []).filter((m) => m.category === "staff").map(renderTeamCard).join("");
     const associates = (team.associates || []).map(renderTeamCard).join("");
+    const associateNote = String(team.associateNote || "").trim();
+    const driversNote = String(team.driversNote || "").trim();
     return `<header class="about-sub-head">
         <p class="eyebrow">${escapeHtml(page.eyebrow)}</p>
         <h1 class="about-sub-title">${escapeHtml(page.title)}</h1>
@@ -130,9 +139,11 @@
         <h2 id="team-assoc-heading" class="about-section-heading">${escapeHtml(team.associatesLabel || "Associate guides")}</h2>
         <div class="about-team-grid">${associates}</div>
       </section>`
-          : `<p class="about-sub-note">${escapeHtml(team.associateNote || "")}</p>`
+          : associateNote
+            ? `<p class="about-sub-note">${escapeHtml(associateNote)}</p>`
+            : ""
       }
-      <p class="about-sub-note about-sub-note--soft">${escapeHtml(team.driversNote || "")}</p>
+      ${driversNote ? `<p class="about-sub-note about-sub-note--soft">${escapeHtml(driversNote)}</p>` : ""}
       ${renderRelated(page.related)}
       <p class="about-sub-actions">
         <a class="btn btn-solid" href="${asset("about/leons-mlawila/index.html")}">Leons J. Mlawila</a>
@@ -493,6 +504,7 @@
           <p class="about-sub-lead">${escapeHtml(page.lead)}</p>
         </header>
         ${renderSections(page.sections)}
+        ${renderRelated(page.related)}
         ${cta}`;
       }
 

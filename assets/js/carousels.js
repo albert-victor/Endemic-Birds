@@ -240,11 +240,30 @@
 
   }
 
+  function initLandingHeroSlideshow() {
+    document.querySelectorAll(".hero--landing .hero-media").forEach((media) => {
+      if (media.dataset.slideshowInit) return;
+      const slides = [...media.querySelectorAll(".hero-slide")];
+      if (slides.length < 2) return;
+      media.dataset.slideshowInit = "true";
+      let index = slides.findIndex((s) => s.classList.contains("is-active"));
+      if (index < 0) index = 0;
+      const intervalMs = parseInt(media.dataset.interval || "9000", 10);
+      if (reduceMotion) return;
+      window.setInterval(() => {
+        slides[index].classList.remove("is-active");
+        index = (index + 1) % slides.length;
+        slides[index].classList.add("is-active");
+      }, intervalMs);
+    });
+  }
+
   window.initCarousels = function () {
     document.querySelectorAll("[data-carousel]").forEach(initTrackCarousel);
     document.querySelectorAll("[data-dest-carousel]").forEach(initDestRowCarousel);
     document.querySelectorAll("[data-reviews-slider], [data-home-reviews]").forEach(initReviews);
     document.querySelectorAll("[data-partners-flow]").forEach(initPartnersFlow);
+    initLandingHeroSlideshow();
   };
 
   document.addEventListener("DOMContentLoaded", window.initCarousels);

@@ -164,7 +164,7 @@
       if (err) {
         err.hidden = false;
         err.textContent =
-          "Could not load live JSON – open this page via npm start (http://localhost:3000/demo/destination-cards/).";
+          "Could not load live JSON – open this page via npm run dev:quick (http://127.0.0.1:8080/demo/destination-cards/).";
       }
     }
   }

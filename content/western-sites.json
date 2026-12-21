@@ -212,15 +212,16 @@
       "packageSlugs": [
         "9-days-mahale-gombe-burigi-minziro"
       ],
-      "heroImage": "assets/images/western-circuit/burigi-chato/hero.jpg",
+      "heroImage": "destinations/burigi-chato-national-park/71a5c555-7ace-4b00-95b4-7f4aaa7da0e6.jpg",
       "gallery": [
-        "assets/images/western-circuit/burigi-chato/gallery-1.jpg",
-        "assets/images/western-circuit/burigi-chato/gallery-2.jpg",
-        "assets/images/western-circuit/burigi-chato/gallery-3.jpg",
-        "assets/images/western-circuit/burigi-chato/gallery-4.jpg",
-        "assets/images/western-circuit/burigi-chato/gallery-5.jpg"
+        "destinations/burigi-chato-national-park/71a5c555-7ace-4b00-95b4-7f4aaa7da0e6.jpg"
       ],
-      "imageStatus": "complete"
+      "imageStatus": "complete",
+      "heroImagePosition": "center 40%",
+      "wildlifeHeroImage": "destinations/burigi-chato-national-park/71a5c555-7ace-4b00-95b4-7f4aaa7da0e6.jpg",
+      "wildlifeGallery": [
+        "destinations/burigi-chato-national-park/71a5c555-7ace-4b00-95b4-7f4aaa7da0e6.jpg"
+      ]
     },
     {
       "id": "minziro",

@@ -324,7 +324,7 @@
           ],
         },
         {
-          title: "Field and planning",
+          title: "Field & planning",
           links: [
             {
               href: "about/tour-training/index.html",
@@ -334,17 +334,32 @@
             {
               href: "about/trip-reports/index.html",
               label: "Trip Reports",
-              desc: "Field notes, published when they are ready",
+              desc: "Field notes when routes are published",
             },
+            {
+              href: "about/trip-considerations/index.html",
+              label: "Trip Considerations",
+              desc: "Pace, climate, lodging and what to expect",
+            },
+          ],
+        },
+        {
+          title: "Stories & media",
+          links: [
             {
               href: "about/gallery/index.html",
               label: "Gallery",
-              desc: "Field, habitat and wildlife moments from our routes",
+              desc: "Habitat and wildlife moments from our routes",
             },
             {
               href: "about/photographers/index.html",
               label: "Photographers",
-              desc: "Thanks to photographers who share work on our routes",
+              desc: "Thanks to contributors on our routes",
+            },
+            {
+              href: "about/tour-calendar/index.html",
+              label: "Tour Calendar",
+              desc: "Seasonal habitat notes and departures",
             },
           ],
         },
@@ -359,7 +374,7 @@
             {
               href: "about/policies/index.html",
               label: "Terms & Policies",
-              desc: "Published privacy, draft booking terms, owner checklist",
+              desc: "Privacy, booking terms and policies",
             },
           ],
         },
@@ -368,12 +383,7 @@
         {
           href: "about/leons-mlawila/index.html",
           label: "Leons J. Mlawila",
-          desc: "Guide and tour operator",
-        },
-        {
-          href: "about/tour-calendar/index.html",
-          label: "Tour Calendar",
-          desc: "When forests, woodland and plains are at their best",
+          desc: "Lead guide and tour operator",
         },
       ],
     },
@@ -417,8 +427,14 @@
         return `<div class="nav-about-group"><h3>${group.title}</h3><ul>${links}</ul></div>`;
       })
       .join("");
-    const secondary = (item.secondary || []).map((link) => renderAboutLink(link)).join("");
-    return `<div class="nav-about-groups">${groups}</div><div class="nav-about-secondary">${secondary}</div>`;
+    const secondary = item.secondary || [];
+    const footer =
+      secondary.length > 0
+        ? `<div class="nav-about-footer"><ul class="nav-about-footer-list">${secondary
+            .map((link) => `<li>${renderAboutLink(link)}</li>`)
+            .join("")}</ul></div>`
+        : "";
+    return `<div class="nav-about-panel-body"><div class="nav-about-strip">${groups}</div>${footer}</div>`;
   }
 
   function renderDrawerAbout(item, index) {
@@ -587,7 +603,11 @@
             <span class="nav-book-label">Book a safari</span>
           </a>
           <button type="button" class="nav-menu-btn" aria-expanded="false" aria-controls="nav-drawer" data-nav-menu-btn aria-label="Open menu">
-            <span class="nav-menu-btn-lines" aria-hidden="true"></span>
+            <span class="nav-menu-btn-bars" aria-hidden="true">
+              <span class="nav-menu-btn-bar nav-menu-btn-bar--1"></span>
+              <span class="nav-menu-btn-bar nav-menu-btn-bar--2"></span>
+              <span class="nav-menu-btn-bar nav-menu-btn-bar--3"></span>
+            </span>
           </button>
         </div>
       </nav>

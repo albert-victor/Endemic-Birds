@@ -57,6 +57,23 @@
 
   window.EndemicBirdingDests = { loadBirdingDestinationSites, sortBirdingSitesByHighlights };
 
+  function renderPackagesCatalogHero() {
+    const slot = document.querySelector("[data-pkg-catalog-hero]");
+    if (!slot || slot.dataset.catalogHero === "skip") return;
+    const G = window.EndemicGradients;
+    if (!G?.renderHeroMarkup || !G?.paletteForKey) return;
+    const palette = G.paletteForKey("packages-catalog", "hub");
+    slot.outerHTML = G.renderHeroMarkup(palette, {
+      size: "hub",
+      eyebrow: "All journeys",
+      title: "Safari &amp; birding journeys",
+      subtitle:
+        "Refine by interest, circuit, duration and season. Comfort, field intensity and accommodation are separate – camping is not always budget, and birding trips vary from relaxed to expedition pace.",
+    });
+  }
+
+  renderPackagesCatalogHero();
+
   const roots = document.querySelectorAll("[data-catalog]");
   if (!roots.length) return;
 

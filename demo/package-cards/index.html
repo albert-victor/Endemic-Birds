@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Demo – Package card P1 (chosen)</title>
+    <meta name="robots" content="noindex" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Marck+Script&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../../assets/css/styles.css" />
+    <link rel="stylesheet" href="../../assets/css/home-v2.css" />
+    <link rel="stylesheet" href="../../assets/css/card-alts.css" />
+    <link rel="stylesheet" href="package-cards-demo.css" />
+  </head>
+  <body class="pkg-demo-page has-grain">
+    <p class="pkg-demo-ribbon" role="status">
+      <strong>P1 imechaguliwa</strong> – hii ndiyo card ya production (home + packages). Rating 4.6–5.0, bullets 2, CTA animated.
+      <a href="../../packages/index.html">← Live packages</a> · <a href="../../index.html">Home</a>
+    </p>
+
+    <header class="pkg-demo-intro">
+      <h1>Package card – Field journal (P1)</h1>
+      <p>
+        Preview hii inatumia <code>renderIndividualPackageCard</code> halisi kutoka <code>ui-cards.js</code> – sawa na unavyoiona kwenye site baada ya hard refresh.
+      </p>
+      <p class="pkg-demo-block-title" data-pkg-demo-error hidden style="color: #a33; margin-top: 0.75rem"></p>
+    </header>
+
+    <section class="pkg-demo-block pkg-demo-block--chosen" id="live">
+      <header class="pkg-demo-block-head">
+        <span class="pkg-demo-tag pkg-demo-tag--chosen">Live P1</span>
+        <span class="pkg-demo-block-title">Sticker ya siku · tags · rating · bullets · View itinerary button</span>
+      </header>
+      <div class="alt-card-grid alt-card-grid--pkg-ind pkg-demo-grid" data-pkg-live></div>
+    </section>
+
+    <p class="pkg-demo-intro" style="text-align: center; margin: 2rem auto 3rem; max-width: 36rem">
+      Onyesha upya ukurasa (<kbd>Ctrl+F5</kbd>). Ratings kwa kila safari: 4.6 hadi 5.0 – bullets mbili za maelezo.
+    </p>
+
+    <script src="../../assets/js/gradient-themes.js" defer></script>
+    <script src="../../assets/js/ui-cards.js" defer></script>
+    <script src="package-cards-demo.js" defer></script>
+  </body>
+</html>

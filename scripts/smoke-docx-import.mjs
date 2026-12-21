@@ -9,7 +9,7 @@ import { fileURLToPath } from "url";
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const report = JSON.parse(fs.readFileSync(path.join(root, "content", "docx-import-report.json"), "utf8"));
 const packages = JSON.parse(fs.readFileSync(path.join(root, "content", "packages.json"), "utf8"));
-const port = Number(process.env.PORT || 3000);
+const port = Number(process.env.PORT || 8080);
 
 const slugs = report.results.map((r) => r.slug);
 const failures = [];

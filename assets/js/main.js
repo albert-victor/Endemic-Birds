@@ -25,7 +25,9 @@
 
     function setHeaderState() {
       if (!header) return;
-      const hero = document.querySelector(".hero-push, .hero--landing, .hero, .page-hero, .dest-hero-band");
+      const hero = document.querySelector(
+        ".hero-push, .hero--landing, .hero, .page-hero, .dest-hero-band, .pkg-grad-hero--package-detail, .pkg-grad-hero--hub"
+      );
       const heroEnd = hero ? hero.offsetTop + hero.offsetHeight : 0;
       const y = window.scrollY;
       const desktop = window.matchMedia("(min-width: 900px)").matches;
@@ -101,7 +103,9 @@
 
     function syncHeroNavClass() {
       if (
-        document.querySelector(".hero--landing, .hero:not(.hero-push), .page-hero, .hero-push, .dest-hero-band")
+        document.querySelector(
+          ".hero--landing, .hero:not(.hero-push), .page-hero, .hero-push, .dest-hero-band, .pkg-grad-hero--package-detail, .pkg-grad-hero--hub"
+        )
       ) {
         document.body.classList.add("has-hero-nav");
       }

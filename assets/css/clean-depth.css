@@ -121,7 +121,7 @@ body,
 }
 
 .site-header.nav-is-open .nav-menu-btn {
-  transform: rotate(-90deg) !important;
+  transform: none !important;
 }
 
 .btn-solid,
@@ -382,7 +382,6 @@ input:focus-visible:not([data-site-search-input]),
 .pkg-corp-card:hover,
 .dest-script-card:hover,
 .card-v1:hover,
-.pkg-ind-sheet:hover,
 .pkg-bento-tile:hover,
 .review-card:hover,
 .theme-rec-card:hover,

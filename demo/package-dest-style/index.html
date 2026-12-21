@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Demo – Safari packages (destination gradient heroes)</title>
+    <meta name="robots" content="noindex,nofollow" />
+    <meta
+      name="description"
+      content="Preview: packages hub + rows styled like destination landing – typography-only gradient heroes, per-journey colour, tidy subdetails."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Marck+Script&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../../assets/css/styles.css" />
+    <link rel="stylesheet" href="../../assets/css/site-enhancements.css" />
+    <link rel="stylesheet" href="../../assets/css/dest-hero-band.css" />
+    <link rel="stylesheet" href="package-dest-demo.css" />
+    <script>
+      window.__ASSET_PREFIX__ = "../../";
+    </script>
+  </head>
+  <body class="pkg-dest-demo has-grain">
+    <p class="pkg-dest-demo-banner" role="status">
+      <strong>Demo only</strong> – safari packages kwa mtindo wa destination: hero ya <em>typography pekee</em> (gradient, hakuna picha fullscreen), kila safari
+      gradient yake, metadata imepangwa chini. Baada ya kuidhinisha tunaapply kwenye
+      <code>packages/index.html</code> na kurasa za package. <a href="../../packages/index.html">← Live packages</a>
+    </p>
+
+    <header class="pkg-dest-demo-hub" data-pkg-dest-hub aria-busy="true"></header>
+
+    <main id="main" class="pkg-dest-demo-main">
+      <div class="container">
+        <section class="pkg-dest-showcase" aria-labelledby="pkg-dest-showcase-heading">
+          <header class="pkg-dest-showcase__head">
+            <h2 id="pkg-dest-showcase-heading">3 packages – light vs colored (sample)</h2>
+            <p>
+              Kila moja gradient tofauti: <strong>light sage</strong>, <strong>colored forest gold</strong>,
+              <strong>colored sunset amber</strong>. Orodha chini ina rangi nyingi zaidi (auto kutoka slug).
+            </p>
+          </header>
+          <div class="pkg-dest-showcase__grid" data-pkg-dest-showcase aria-busy="true"></div>
+        </section>
+
+        <section class="pkg-dest-demo-filters" aria-label="Filter preview (static)">
+          <p class="pkg-dest-demo-filters__label">Filters (placeholder – live site inabaki)</p>
+          <div class="pkg-dest-demo-filters__row">
+            <span class="pkg-dest-chip">Birding</span>
+            <span class="pkg-dest-chip">Northern</span>
+            <span class="pkg-dest-chip">10–14 days</span>
+          </div>
+        </section>
+
+        <p class="pkg-dest-demo-note" data-pkg-dest-error hidden></p>
+        <p class="pkg-dest-list-head">More journeys – mixed palette (12)</p>
+        <div class="pkg-dest-list" data-pkg-dest-list aria-busy="true">
+          <p>Loading journeys…</p>
+        </div>
+
+        <p class="pkg-dest-demo-foot">
+          Idhinisha layout hii (au mabadiliko) kisha tutaunganisha na catalog halisi na optional package detail hero.
+        </p>
+      </div>
+    </main>
+
+    <script src="package-dest-demo.js" defer></script>
+  </body>
+</html>

@@ -1,7 +1,7 @@
 /**
  * Site smoke test – links, detail/JSON integrity, HTTP sanity on local server.
  * Usage: node scripts/smoke-site.mjs [baseUrl]
- * Default: http://127.0.0.1:3000
+ * Default: http://127.0.0.1:8080
  */
 import { spawn } from "child_process";
 import { fileURLToPath } from "url";
@@ -9,7 +9,7 @@ import path from "path";
 import fs from "fs";
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
-const base = (process.argv[2] || process.env.SMOKE_BASE_URL || "http://127.0.0.1:3000").replace(/\/$/, "");
+const base = (process.argv[2] || process.env.SMOKE_BASE_URL || "http://127.0.0.1:8080").replace(/\/$/, "");
 
 function runNodeScript(rel) {
   return new Promise((resolve, reject) => {

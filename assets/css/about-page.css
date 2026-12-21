@@ -1012,7 +1012,9 @@
   height: 120px;
   border-radius: 50%;
   object-fit: cover;
+  object-position: center;
   border: 2px solid rgba(196, 160, 98, 0.45);
+  image-rendering: auto;
 }
 
 .about-team-card__role {

@@ -103,6 +103,16 @@
       "title": "Serengeti plains",
       "images": [
         {
+          "src": "assets/images/main-images-opt/greater Kudu.jpg",
+          "alt": "Greater kudu on safari – Serengeti region, Tanzania",
+          "srcWebp": "assets/images/main-images-opt/greater Kudu.webp"
+        },
+        {
+          "src": "assets/images/main-images-opt/impala(baby).jpg",
+          "alt": "Impala on the plains – Tanzania safari",
+          "srcWebp": "assets/images/main-images-opt/impala(baby).webp"
+        },
+        {
           "src": "assets/images/main-images-opt/serenget8.jpg",
           "alt": "Tanzania birding and safari – Endemic Birds Tanzania",
           "srcWebp": "assets/images/main-images-opt/serenget8.webp"
@@ -615,23 +625,6 @@
           "src": "assets/images/main-images-opt/IMG_8741.jpg",
           "alt": "Tanzania birding and safari – Endemic Birds Tanzania",
           "srcWebp": "assets/images/main-images-opt/IMG_8741.webp"
-        }
-      ]
-    },
-    {
-      "id": "wildlife",
-      "eyebrow": "Wildlife",
-      "title": "Wildlife on safari",
-      "images": [
-        {
-          "src": "assets/images/main-images-opt/greater Kudu.jpg",
-          "alt": "Tanzania birding and safari – Endemic Birds Tanzania",
-          "srcWebp": "assets/images/main-images-opt/greater Kudu.webp"
-        },
-        {
-          "src": "assets/images/main-images-opt/impala(baby).jpg",
-          "alt": "Tanzania birding and safari – Endemic Birds Tanzania",
-          "srcWebp": "assets/images/main-images-opt/impala(baby).webp"
         }
       ]
     },

@@ -9,11 +9,12 @@
       "assets/images/home/hero/slide-hero-01.jpg",
       "assets/images/home/hero/slide-hero-02.jpg",
       "assets/images/home/hero/slide-birding-2.jpg",
+      "assets/images/main images/front-images.jpg",
       "assets/images/home/hero/slide-wildlife-hero.jpg",
       "assets/images/home/hero/slide-hero-04.jpg"
     ],
     "footerBackground": "assets/images/main images/_MG_6189.JPG",
-    "aboutHero": "endemics/about-page.jpg",
+    "aboutHero": "assets/images/main images/front-images.jpg",
     "aboutInline": "assets/images/main images/in-field1.jpg"
   },
   "contact": {

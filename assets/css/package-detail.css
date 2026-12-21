@@ -1,4 +1,5 @@
 @import url("./dest-hero-band.css");
+@import url("./pkg-grad-hero.css");
 @import url("./dest-gallery-spotlight.css");
 
 body[data-detail="package"] .page-hero-title {
@@ -225,6 +226,28 @@ body[data-detail="package"] .page-hero-title {
 .pkg-detail .inquiry-panel .btn {
   font-weight: 600;
   font-size: 0.9rem;
+}
+
+/* clean-depth.css loads after package-detail – hero CTAs on gradient need !important */
+.pkg-grad-hero--package-detail .hero-actions .btn-outline {
+  border-color: rgba(255, 255, 255, 0.72) !important;
+  color: #fff !important;
+  background: rgba(255, 255, 255, 0.14) !important;
+}
+
+.pkg-grad-hero--package-detail .hero-actions .btn-outline::before {
+  display: none !important;
+}
+
+.pkg-grad-hero--package-detail .hero-actions .btn-outline:hover {
+  border-color: #fff !important;
+  background: #fff !important;
+  color: var(--color-forest-deep, #0f261e) !important;
+  transform: none !important;
+}
+
+body[data-detail="package"] .pkg-grad-hero--package-detail .hero-actions .btn-solid:hover {
+  color: #1a1408 !important;
 }
 
 /* clean-depth.css loads after this file – need !important for readable CTAs on dark panel */
