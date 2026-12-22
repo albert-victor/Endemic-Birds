@@ -120,7 +120,7 @@
   max-width: 42rem;
 }
 
-/* Destination detail – keep tall centered drama */
+/* Destination detail – same nav offset as .pkg-grad-hero--package-detail */
 
 .dest-hero-band.pkg-grad-hero {
   align-items: center;
@@ -133,12 +133,12 @@
   justify-content: center;
   text-align: center;
   gap: clamp(0.65rem, 1.8vh, 1.25rem);
-  padding: max(5rem, calc(3.35rem + env(safe-area-inset-top, 0px))) 1rem clamp(1.75rem, 4vh, 2.5rem);
+  padding: 0.85rem 1rem clamp(1.75rem, 4vh, 2.5rem);
 }
 
 @media (min-width: 900px) {
   .dest-hero-band.pkg-grad-hero .pkg-grad-hero__inner {
-    padding: max(6.5rem, calc(4.75rem + env(safe-area-inset-top, 0px))) 1rem clamp(2rem, 5vh, 3rem);
+    padding: 1rem 1rem clamp(2rem, 5vh, 3rem);
   }
 }
 
