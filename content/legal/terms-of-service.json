@@ -1,0 +1,96 @@
+{
+  "id": "terms-of-service",
+  "dir": "about/policies/terms-of-service",
+  "depth": 3,
+  "meta": {
+    "title": "Website terms of use | Endemic Birds Tanzania",
+    "description": "Using endemicbirds.co.tz – planning trips online, enquiries, photos, and how that differs from a booked safari."
+  },
+  "lastUpdated": "22 December 2026",
+  "h1": "Website terms of use",
+  "lead": "This site is where you browse routes, birds and sample prices. It is not the contract for your safari – that happens when we send your personal quote and confirm your booking. These rules are about using the website fairly; further down there is also travel insurance information for Tanzania entry.",
+  "summary": {
+    "title": "The short version",
+    "items": [
+      {
+        "label": "Browsing vs booking",
+        "value": "What you see here helps you <strong>plan</strong>. The real price and dates are on the <strong>proposal we email you</strong> after you enquire."
+      },
+      {
+        "label": "Getting in touch",
+        "value": "Forms and email are fine. Please do <strong>not</strong> paste card numbers in a form – we send payment details on invoice only."
+      },
+      {
+        "label": "Your information",
+        "value": "Explained in our <a href=\"../../../privacy/index.html\">privacy policy</a> – what the enquiry form sends, WhatsApp, and so on."
+      },
+      {
+        "label": "Photos and text",
+        "value": "Ours or our photographers'. Link to our pages freely; do not lift whole itineraries or images to sell your own tours without asking."
+      },
+      {
+        "label": "Once you book a safari",
+        "value": "See <a href=\"booking-terms/index.html\">booking terms</a> and <a href=\"cancellation-refund/index.html\">cancellation policy</a> instead of this page."
+      },
+      {
+        "label": "Law",
+        "value": "Tanzania law applies to use of this website."
+      }
+    ]
+  },
+  "intro": [
+    "If you keep using endemicbirds.co.tz after we update this page, that counts as acceptance of the current version."
+  ],
+  "sections": [
+    {
+      "heading": "1. What this website is for",
+      "paragraphs": [
+        "We share itineraries, habitat notes, seasonal tips and ballpark costs so you can decide if a route fits you. Fees and lodge space change; the site is not a live booking engine with guaranteed availability.",
+        "Bird and mammal lists are what teams usually see on that route in that season – nature still surprises."
+      ]
+    },
+    {
+      "heading": "2. Enquiries",
+      "paragraphs": [
+        "Use the forms or email to start a conversation. Payment card details belong on secure channels we give you with the invoice, not in an open enquiry.",
+        "Personal data is handled as in our <a href=\"../../../privacy/index.html\">privacy policy</a>."
+      ]
+    },
+    {
+      "heading": "3. Please do not",
+      "list": [
+        "Use the site for anything illegal or unrelated to planning travel with us",
+        "Hammer the server, scrape every page, or run bots without asking",
+        "Pretend to be someone else or spam us",
+        "Resell our itineraries or photos commercially without permission"
+      ]
+    },
+    {
+      "heading": "4. Copyright",
+      "paragraphs": [
+        "Words, pictures, logos and design on endemicbirds.co.tz belong to Endemic Birds Tanzania or people we license from. Share links, print a page for your own trip notes – that is fine.",
+        "Other brands and images are their owners'."
+      ]
+    },
+    {
+      "heading": "5. Links to other sites",
+      "paragraphs": [
+        "WhatsApp, Google Maps, lodge sites, government tourism pages and our form provider have their own rules. We are not responsible for what happens when you leave our site."
+      ]
+    },
+    {
+      "heading": "6. Updates",
+      "paragraphs": [
+        "We change content and these terms occasionally. The date at the top shows when this version was last edited."
+      ]
+    },
+    {
+      "heading": "7. Law",
+      "paragraphs": [
+        "Use of this website is governed by the laws of <strong>Tanzania</strong>."
+      ]
+    }
+  ],
+  "travelInsuranceEmbed": true,
+  "hubLink": "../../../about/policies/index.html"
+}

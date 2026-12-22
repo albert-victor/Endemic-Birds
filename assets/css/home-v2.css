@@ -502,9 +502,9 @@ body.nav-dropdown-open .hero-push-arrow {
   left: 0;
   top: 0;
   height: 100%;
-  width: 0;
+  width: 72%;
   background: var(--color-gold, #e4b84a);
-  animation: hero-bar-fill var(--bar-duration, 7s) linear forwards;
+  animation: none;
 }
 
 @keyframes hero-bar-fill {
@@ -973,6 +973,26 @@ body.nav-dropdown-open .hero-push-arrow {
   filter: brightness(0.94) saturate(1.04) contrast(1.02);
 }
 
+/* Main diamond – hero raptor: match cluster fill + lifted brightness */
+.why-split-section .why-diamond-grid--cluster .why-diamond--main .why-diamond-shape::after {
+  opacity: 0.62;
+}
+
+.why-split-section .why-diamond-grid--cluster .why-diamond--main .why-diamond-shape img {
+  --why-main-photo-x: 48%;
+  --why-main-photo-y: 44%;
+  --why-main-photo-shift-x: -50%;
+  --why-main-photo-scale: 1;
+  width: 142% !important;
+  height: 142% !important;
+  min-width: 142%;
+  min-height: 142%;
+  object-fit: cover;
+  object-position: var(--why-main-photo-x) var(--why-main-photo-y);
+  transform: translate(var(--why-main-photo-shift-x), -50%) rotate(-45deg) scale(var(--why-main-photo-scale));
+  filter: brightness(1.12) saturate(1.15) contrast(1.06);
+}
+
 .why-diamond:hover {
   z-index: 4;
 }
@@ -989,6 +1009,11 @@ body.nav-dropdown-open .hero-push-arrow {
 .why-split-section .why-diamond-grid--cluster .why-diamond:hover .why-diamond-shape img {
   transform: translate(-50%, -50%) rotate(-45deg);
   filter: brightness(1) saturate(1.06);
+}
+
+.why-split-section .why-diamond-grid--cluster .why-diamond--main:hover .why-diamond-shape img {
+  transform: translate(var(--why-main-photo-shift-x), -50%) rotate(-45deg) scale(calc(var(--why-main-photo-scale) + 0.02));
+  filter: brightness(1.16) saturate(1.18) contrast(1.06);
 }
 
 .why-diamond-grid:not(.why-diamond-grid--cluster) .why-diamond:hover .why-diamond-shape {
@@ -1038,6 +1063,15 @@ body.nav-dropdown-open .hero-push-arrow {
     width: min(100%, 94vw);
     max-width: 520px;
     aspect-ratio: 1.32 / 1;
+  }
+
+  .why-split-section .why-diamond-grid--cluster .why-diamond--main {
+    --gem-x: 51%;
+  }
+
+  .why-split-section .why-diamond-grid--cluster .why-diamond--main .why-diamond-shape img {
+    --why-main-photo-x: 48%;
+    --why-main-photo-y: 43%;
   }
 }
 
@@ -2547,9 +2581,11 @@ body.nav-dropdown-open .hero-push-arrow {
   padding: 0.52rem 0.85rem;
   border: none;
   border-radius: 4px;
+  font-family: "Outfit", var(--font-body), system-ui, sans-serif !important;
   font-size: 0.62rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
+  font-weight: 800;
+  font-style: normal;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   color: #fff;
   cursor: pointer;
@@ -2589,6 +2625,20 @@ body.nav-dropdown-open .hero-push-arrow {
     padding: 0.58rem 1rem;
     font-size: 0.82rem;
   }
+}
+
+.hero-plan-card__cta span {
+  font-family: inherit;
+  font-weight: 800;
+  letter-spacing: inherit;
+}
+
+.hero-plan-card__cta i,
+.hero-plan-card__cta .fa-solid {
+  font-family: "Font Awesome 6 Free", "Font Awesome 6 Pro", sans-serif;
+  font-weight: 900;
+  letter-spacing: 0;
+  text-transform: none;
 }
 
 .hero-plan-card__cta:hover {
@@ -3015,6 +3065,7 @@ body.nav-dropdown-open .hero-push-arrow {
 .home-moments-scroll__sticky {
   position: sticky;
   top: 0;
+  z-index: 0;
   height: 100vh;
   min-height: 28rem;
   background-image: var(--moment-img);
@@ -3139,6 +3190,11 @@ body.nav-dropdown-open .hero-push-arrow {
 
   .why-split-section .why-diamond-grid--cluster {
     min-height: clamp(380px, 42vw, 520px);
+  }
+
+  .why-split-section .why-diamond-grid--cluster .why-diamond--main .why-diamond-shape img {
+    --why-main-photo-x: 48%;
+    --why-main-photo-y: 44%;
   }
 }
 

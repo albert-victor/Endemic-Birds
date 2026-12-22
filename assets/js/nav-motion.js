@@ -44,8 +44,7 @@
     const header = document.querySelector("[data-header]");
     if (!header) return;
 
-    header.classList.add("nav-is-ready");
-    requestAnimationFrame(() => header.classList.add("nav-is-visible"));
+    header.classList.add("nav-is-ready", "nav-is-visible");
 
     document.querySelectorAll(".nav-links > li > a, .nav-dropdown-trigger, .nav-book").forEach((el) => {
       el.classList.add("nav-link-animated");

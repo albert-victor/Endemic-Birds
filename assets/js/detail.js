@@ -355,6 +355,7 @@
       console.error("PackageDetail module missing");
       return;
     }
+    await ensureGradientThemes().catch((e) => console.warn(e));
     const [packages, destinations, wildlifeDests, details] = await Promise.all([
       loadJson("packages.json"),
       loadJson("destinations.json"),
@@ -374,7 +375,7 @@
     const visits = window.PackageVisits?.resolvePackageVisits(pkg, { ...visitCtx, wDestMap }) || [];
     const destLinks = window.PackageVisits?.formatVisitLine(visits, 4) || "";
     document.body.dataset.nav = pkg.category === "wildlife" ? "wildlife" : "birding";
-    document.body.classList.add("has-hero-nav");
+    document.body.classList.add("has-hero-nav", "has-reveal-nav");
 
     const canonical = asset(`packages/${pkg.slug}/`);
     const canonEl = document.querySelector("[data-canonical]");
@@ -537,10 +538,6 @@
 
     for (const src of items) {
       if (hero && src === hero) continue;
-      if (hero && /\/gallery-1\./i.test(src)) {
-        const siblingHero = src.replace(/gallery-1\./i, "hero.");
-        if (siblingHero === hero) continue;
-      }
       tryPush(src);
     }
 
@@ -690,6 +687,26 @@
     };
   }
 
+  async function ensureGradientThemes() {
+    if (window.EndemicGradients?.paletteForKey) return;
+    const href = asset("assets/js/gradient-themes.js");
+    const already = [...document.scripts].some(
+      (s) => s.src && (s.getAttribute("src") === href || s.src.endsWith("gradient-themes.js"))
+    );
+    if (already && window.EndemicGradients?.paletteForKey) return;
+    if (already) {
+      await new Promise((r) => setTimeout(r, 0));
+      if (window.EndemicGradients?.paletteForKey) return;
+    }
+    await new Promise((resolve, reject) => {
+      const s = document.createElement("script");
+      s.src = href;
+      s.onload = () => resolve();
+      s.onerror = () => reject(new Error("gradient-themes.js"));
+      document.head.appendChild(s);
+    });
+  }
+
   async function ensureDestChecklistModule() {
     if (window.EndemicDestChecklist) return;
     const href = asset("assets/js/destination-checklist.js");
@@ -724,6 +741,7 @@
   }
 
   async function renderCircuitSite() {
+    await ensureGradientThemes().catch((e) => console.warn(e));
     const circuitKey = document.body.dataset.circuit || "southern";
     const resolved = await resolveBirdingSite(slug, circuitKey);
     if (!resolved) {
@@ -765,6 +783,7 @@
       ? window.EndemicDestChecklist.renderChecklistSection(checklist, checklistEnrich, asset)
       : "";
 
+    document.body.classList.add("has-hero-nav", "has-reveal-nav");
     const heroSection = renderDestHeroBand({
       circuit: data.circuit,
       slug: site.slug,
@@ -885,6 +904,7 @@
   }
 
   async function renderDestination() {
+    await ensureGradientThemes().catch((e) => console.warn(e));
     const circuitFile =
       slug === "southern-destination"
         ? "southern-sites.json"
@@ -916,6 +936,7 @@
     const isCircuitHub = Boolean(circuitData?.sites?.length);
     const regionLabel = dest.name.replace(/\s+Destination$/i, "").trim() || dest.name;
 
+    document.body.classList.add("has-hero-nav", "has-reveal-nav");
     const heroBlock = renderDestHeroBand({
       circuit: dest.circuit,
       slug: dest.slug || slug,
@@ -972,6 +993,7 @@
   }
 
   async function renderWildlifeDestination() {
+    await ensureGradientThemes().catch((e) => console.warn(e));
     const [dests, packages, activities, siteCatalog] = await Promise.all([
       loadJson("wildlife-destinations.json"),
       loadJson("packages.json"),
@@ -984,6 +1006,7 @@
       return;
     }
     const linkedActs = activities.filter((a) => (dest.activitySlugs || []).includes(a.slug));
+    document.body.classList.add("has-hero-nav", "has-reveal-nav");
     const heroSection = renderDestHeroBand({
       circuit: dest.circuit,
       slug: dest.slug,

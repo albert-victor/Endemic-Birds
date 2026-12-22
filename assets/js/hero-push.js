@@ -133,7 +133,6 @@
       return btn;
     });
 
-    let timer = null;
     let busy = false;
 
     function updateCounter() {
@@ -200,7 +199,6 @@
       window.setTimeout(done, 850);
     }
 
-    root._heroTimer = timer;
     if (!multi) {
       prevBtn?.setAttribute("disabled", "true");
       nextBtn?.setAttribute("disabled", "true");

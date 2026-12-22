@@ -3,6 +3,7 @@ import path from "path";
 import { fileURLToPath } from "url";
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
+const legalDir = path.join(root, "content", "legal");
 
 function escapeHtml(str) {
   return String(str)
@@ -12,9 +13,74 @@ function escapeHtml(str) {
     .replace(/"/g, "&quot;");
 }
 
-function legalShell({ title, description, depth, bodyHtml, robots, extraScripts = [] }) {
+function renderTable(table) {
+  if (!table?.rows?.length) return "";
+  const col1 = table.col1 || "Item";
+  const col2 = table.col2 || "Detail";
+  const head = `<thead><tr><th scope="col">${escapeHtml(col1)}</th><th scope="col">${escapeHtml(col2)}</th></tr></thead>`;
+  const body = table.rows
+    .map((r) => `<tr><td>${escapeHtml(r.col1)}</td><td>${escapeHtml(r.col2)}</td></tr>`)
+    .join("");
+  return `<div class="legal-table-wrap"><table class="legal-table">${head}<tbody>${body}</tbody></table></div>`;
+}
+
+function renderSection(sec) {
+  let html = `<h2>${sec.heading}</h2>`;
+  for (const p of sec.paragraphs || []) {
+    html += `<p>${p}</p>`;
+  }
+  if (sec.list?.length) {
+    html += `<ul>${sec.list.map((li) => `<li>${li}</li>`).join("")}</ul>`;
+  }
+  if (sec.table) html += renderTable(sec.table);
+  for (const p of sec.after || []) {
+    html += `<p>${p}</p>`;
+  }
+  return html;
+}
+
+function renderSummary(summary) {
+  if (!summary?.items?.length) return "";
+  const rows = summary.items
+    .map(
+      (row) =>
+        `<div class="legal-summary__row"><dt>${row.label}</dt><dd>${row.value}</dd></div>`
+    )
+    .join("");
+  return `<aside class="legal-summary" aria-labelledby="legal-summary-heading">
+      <h2 class="legal-summary__title" id="legal-summary-heading">${summary.title || "The short version"}</h2>
+      <dl class="legal-summary__list">${rows}</dl>
+    </aside>`;
+}
+
+function renderPolicyBody(policy) {
+  const lead = policy.lead ? `<p class="legal-lead">${policy.lead}</p>` : "";
+  const intro = (policy.intro || []).map((p) => `<p>${p}</p>`).join("");
+  const sections = (policy.sections || []).map(renderSection).join("\n");
+  const hub = policy.hubLink
+    ? `<p><a href="${policy.hubLink}">← Terms &amp; policies</a></p>`
+    : "";
+  const travelBlock = policy.travelInsuranceEmbed
+    ? `<hr class="legal-travel-insurance-divider" aria-hidden="true" />
+      <div data-travel-insurance-mount class="legal-travel-insurance-mount" aria-busy="true" aria-labelledby="travel-insurance-heading"></div>`
+    : "";
+
+  return `<p class="legal-updated"><strong>Last updated:</strong> ${escapeHtml(policy.lastUpdated)}</p>
+      <h1>${policy.h1}</h1>
+      ${lead}
+      ${renderSummary(policy.summary)}
+      ${intro}
+      <h2 class="legal-prose__full-heading">More detail</h2>
+      ${sections}
+      ${travelBlock}
+      ${hub}`;
+}
+
+function legalShell({ title, description, depth, bodyHtml, canonical, extraScripts = [] }) {
   const prefix = "../".repeat(depth);
-  const robotsMeta = robots ? `    <meta name="robots" content="${robots}" />\n` : "";
+  const canonicalTag = canonical
+    ? `    <link rel="canonical" href="${escapeHtml(canonical)}" />\n`
+    : "";
   return `<!DOCTYPE html>
 <html lang="en">
   <head>
@@ -22,7 +88,7 @@ function legalShell({ title, description, depth, bodyHtml, robots, extraScripts 
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>${escapeHtml(title)}</title>
     <meta name="description" content="${escapeHtml(description)}" />
-${robotsMeta}    <link rel="preconnect" href="https://fonts.googleapis.com" />
+${canonicalTag}    <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Marck+Script&display=swap" rel="stylesheet" />
     <link rel="icon" href="${prefix}assets/images/from-live-site/brand/bird-logo.png" />
@@ -49,90 +115,28 @@ ${extraScripts.map((s) => `    <script src="${prefix}${s}" defer></script>`).joi
 </html>`;
 }
 
-const drafts = [
-  {
-    dir: "about/policies/booking-terms",
-    depth: 3,
-    title: "Booking & payment terms (draft) | Endemic Birds",
-    description: "Owner draft – booking and payment terms for Endemic Birds Tanzania safaris; not final legal text.",
-    body: `<div class="legal-draft-banner" role="alert">
-        <strong>Internal draft – not final policy.</strong> Do not rely on this page for contractual terms. Booking rules are confirmed in writing on your itinerary.
-      </div>
-      <p class="legal-updated"><strong>Status:</strong> Awaiting owner / legal approval</p>
-      <h1>Booking &amp; payment terms</h1>
-      <p>Placeholder sections for owner completion:</p>
-      <h2>1. How a booking is formed</h2>
-      <p>[Owner: describe when an enquiry becomes a confirmed booking – written proposal, signed agreement, deposit received.]</p>
-      <h2>2. Deposits</h2>
-      <p>[Owner: deposit amount or formula – do not publish until approved.]</p>
-      <h2>3. Balance payments</h2>
-      <p>[Owner: due dates, currencies accepted, bank details reference in private documents only.]</p>
-      <h2>4. Changes before travel</h2>
-      <p>[Owner: how itinerary changes are agreed and priced.]</p>
-      <h2>5. Third-party costs</h2>
-      <p>Park fees, permits, flights and lodge charges may pass through from suppliers – itemise on the confirmed proposal.</p>
-      <p><a href="../../../about/policies/index.html">← Terms &amp; policies hub</a></p>`,
-  },
-  {
-    dir: "about/policies/cancellation-refund",
-    depth: 3,
-    title: "Cancellation & refunds (draft) | Endemic Birds",
-    description: "Owner draft – cancellation and refund policy; not final legal text.",
-    body: `<div class="legal-draft-banner" role="alert">
-        <strong>Internal draft – not final policy.</strong> No cancellation percentages or refund promises appear here until the owner approves final text.
-      </div>
-      <p class="legal-updated"><strong>Status:</strong> Awaiting owner / legal approval</p>
-      <h1>Cancellation &amp; refund policy</h1>
-      <h2>1. Guest-initiated cancellation</h2>
-      <p>[Owner: tiered notice periods and any non-refundable components.]</p>
-      <h2>2. Changes by Endemic Birds</h2>
-      <p>[Owner: force majeure, park closures, safety – alternatives offered.]</p>
-      <h2>3. Refunds</h2>
-      <p>[Owner: method and timing of refunds when due.]</p>
-      <h2>4. Insurance</h2>
-      <p>Guests are advised to carry travel insurance covering cancellation and medical evacuation – policy selection is the traveller's responsibility.</p>
-      <p><a href="../../../about/policies/index.html">← Terms &amp; policies hub</a></p>`,
-  },
-  {
-    dir: "about/policies/terms-of-service",
-    depth: 3,
-    title: "Website terms of service (draft) | Endemic Birds",
-    description: "Owner draft – website terms of service for endemicbirds.co.tz; not final legal text.",
-    body: `<div class="legal-draft-banner" role="alert">
-        <strong>Internal draft – not final policy.</strong> For use of the website and enquiries only – safari contracts are separate confirmed documents.
-      </div>
-      <p class="legal-updated"><strong>Status:</strong> Awaiting owner / legal approval</p>
-      <h1>Terms of service (website)</h1>
-      <h2>1. About this site</h2>
-      <p>Information on journeys, destinations and species is for planning – availability and pricing are confirmed when you enquire.</p>
-      <h2>2. Acceptable use</h2>
-      <p>[Owner: prohibited conduct, scraping, misuse of enquiry forms.]</p>
-      <h2>3. Intellectual property</h2>
-      <p>Text, photos and branding belong to Endemic Birds or licensors – do not reuse without permission.</p>
-      <h2>4. Third-party links</h2>
-      <p>WhatsApp, map tiles, form processors and lodge sites have their own terms.</p>
-      <h2>5. Limitation of liability</h2>
-      <p>[Owner: lawyer-reviewed limitation for website content accuracy – especially calendar and species information.]</p>
-      <h2>6. Governing law</h2>
-      <p>[Owner: specify jurisdiction – not stated until legal review.]</p>
-      <hr class="legal-travel-insurance-divider" aria-hidden="true" />
-      <div data-travel-insurance-mount class="legal-travel-insurance-mount" aria-busy="true" aria-labelledby="travel-insurance-heading"></div>
-      <p><a href="../../../about/policies/index.html">← Terms &amp; policies hub</a></p>`,
-  },
-];
+const company = JSON.parse(fs.readFileSync(path.join(legalDir, "company.json"), "utf8"));
+const baseUrl = company.website || "https://endemicbirds.co.tz";
 
-for (const d of drafts) {
-  const dir = path.join(root, d.dir);
-  fs.mkdirSync(dir, { recursive: true });
+const policyFiles = ["booking-terms.json", "cancellation-refund.json", "terms-of-service.json"];
+let generated = 0;
+
+for (const file of policyFiles) {
+  const policy = JSON.parse(fs.readFileSync(path.join(legalDir, file), "utf8"));
+  const outDir = path.join(root, policy.dir);
+  fs.mkdirSync(outDir, { recursive: true });
+  const canonical = `${baseUrl}/${policy.dir}/index.html`;
+  const extraScripts = policy.travelInsuranceEmbed ? ["assets/js/travel-insurance-section.js"] : [];
   const html = legalShell({
-    title: d.title,
-    description: d.description,
-    depth: d.depth,
-    bodyHtml: d.body,
-    robots: "noindex, follow",
-    extraScripts: d.dir.includes("terms-of-service") ? ["assets/js/travel-insurance-section.js"] : [],
+    title: policy.meta.title,
+    description: policy.meta.description,
+    depth: policy.depth,
+    bodyHtml: renderPolicyBody(policy),
+    canonical,
+    extraScripts,
   });
-  fs.writeFileSync(path.join(dir, "index.html"), html, "utf8");
+  fs.writeFileSync(path.join(outDir, "index.html"), html, "utf8");
+  generated += 1;
 }
 
-console.log(`Generated ${drafts.length} draft policy pages.`);
+console.log(`Generated ${generated} policy pages from content/legal/*.json.`);

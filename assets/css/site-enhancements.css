@@ -1351,6 +1351,91 @@ body.has-hero-nav.is-past-home-hero .fab-whatsapp--enriched {
   margin-top: 1.5rem;
 }
 
+.legal-lead {
+  font-size: 1.12rem;
+  line-height: 1.6;
+  color: var(--color-forest-deep);
+  margin: 0.75rem 0 1.25rem;
+}
+
+.legal-summary {
+  margin: 0 0 1.75rem;
+  padding: 1.1rem 1.15rem 1rem;
+  border-radius: 0.5rem;
+  background: rgba(28, 74, 58, 0.06);
+  border: 1px solid rgba(28, 74, 58, 0.14);
+}
+
+.legal-summary__title {
+  margin: 0 0 0.85rem;
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-forest);
+}
+
+.legal-summary__list {
+  margin: 0;
+  display: grid;
+  gap: 0.65rem;
+}
+
+.legal-summary__row {
+  display: grid;
+  grid-template-columns: minmax(7.5rem, 38%) 1fr;
+  gap: 0.5rem 1rem;
+  font-size: 0.94rem;
+  line-height: 1.5;
+}
+
+.legal-summary__row dt {
+  margin: 0;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.legal-summary__row dd {
+  margin: 0;
+  color: var(--color-text-soft);
+}
+
+.legal-summary__row dd strong {
+  color: var(--color-forest-deep);
+}
+
+.legal-prose__full-heading {
+  margin: 0 0 1rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid rgba(58, 52, 46, 0.12);
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-text-soft);
+}
+
+.about-policy-card__highlights {
+  margin: 0.65rem 0 0;
+  padding-left: 1.1rem;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: var(--color-text-soft);
+}
+
+.about-policy-card__highlights li {
+  margin-bottom: 0.35rem;
+}
+
+@media (max-width: 520px) {
+  .legal-summary__row {
+    grid-template-columns: 1fr;
+    gap: 0.15rem;
+  }
+}
+
 .legal-table-wrap {
   overflow-x: auto;
   margin: 1rem 0;

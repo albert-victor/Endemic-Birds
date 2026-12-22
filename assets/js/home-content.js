@@ -4,6 +4,10 @@
 
   const prefix = window.__ASSET_PREFIX__ || "/";
   const asset = (p) => prefix + String(p).replace(/^\//, "");
+  const assetEncoded = (p) => {
+    const raw = String(p || "").replace(/^\//, "");
+    return prefix + raw.split("/").map((seg) => encodeURIComponent(seg)).join("/");
+  };
 
   function mediaAsset(path) {
     if (window.EndemicMedia?.mediaUrl && path) {
@@ -74,7 +78,7 @@
         (item, i) =>
           `<figure class="why-diamond ${slotClass[item.slot]} reveal-fade-up" data-reveal style="--gem-i:${i}">
           <div class="why-diamond-shape">
-            <img src="${asset(item.src)}" alt="${escapeHtml(item.alt || "")}" loading="lazy" decoding="async"${
+            <img src="${assetEncoded(item.src)}" alt="${escapeHtml(item.alt || "")}" loading="lazy" decoding="async"${
             item.objectPosition ? ` style="object-position:${item.objectPosition}"` : ""
           } />
           </div>

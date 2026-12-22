@@ -288,8 +288,8 @@ body,
 }
 
 .site-header.nav-is-ready:not(.nav-is-visible) .nav-pill {
-  opacity: 0;
-  transform: translateY(-8px);
+  opacity: 1;
+  transform: none;
 }
 
 .site-header.nav-is-visible .nav-pill {

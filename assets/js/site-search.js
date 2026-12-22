@@ -348,6 +348,10 @@
       if (e.target.closest("[data-site-search-open]")) {
         e.preventDefault();
         openSearch();
+        return;
+      }
+      if (e.target.closest("[data-header] a, [data-header] .nav-menu-btn")) {
+        closeSearch();
       }
     });
 

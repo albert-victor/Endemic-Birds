@@ -46,24 +46,6 @@
     { once: true }
   );
 
-  function pinLanding() {
-    if (userScrolled || (location.hash && location.hash.length > 1)) return;
-    if (window.scrollY > 2) scrollTopInstant();
-  }
-
-  window.addEventListener("load", () => {
-    const stopAt = performance.now() + 900;
-    const onScroll = () => {
-      if (userScrolled || performance.now() > stopAt) {
-        window.removeEventListener("scroll", onScroll);
-        return;
-      }
-      pinLanding();
-    };
-    window.addEventListener("scroll", onScroll, { passive: true });
-    pinLanding();
-  });
-
   document.addEventListener(
     "click",
     (e) => {
@@ -759,7 +741,8 @@
       footerLink(`${asset("index.html")}#packages`, "Featured packages"),
       footerLink(`${asset("index.html")}#reviews`, "Guest reviews"),
       footerLink(asset("privacy/index.html"), "Privacy policy"),
-      footerLink(asset("about/policies/booking-terms/index.html"), "Booking terms"),
+      footerLink(asset("about/policies/booking-terms/index.html"), "Terms & conditions"),
+      footerLink(asset("about/policies/cancellation-refund/index.html"), "Cancellation policy"),
     ].join("");
 
     return `<footer class="site-footer site-footer--photo" style="--footer-photo: url('${footerPhoto}')">
@@ -837,7 +820,8 @@
           <a href="${asset("about/index.html")}">About</a>
           <a href="${asset("about/index.html#contact")}">Contact</a>
           <a href="${asset("privacy/index.html")}">Privacy</a>
-          <a href="${asset("about/policies/booking-terms/index.html")}">Booking terms</a>
+          <a href="${asset("about/policies/booking-terms/index.html")}">Terms &amp; conditions</a>
+          <a href="${asset("about/policies/cancellation-refund/index.html")}">Cancellation</a>
           <a href="${plan}">Enquire</a>
         </nav>
         <p class="site-footer-compact__copy">© ${year} Endemic Birds &amp; Wildlife Experiences Ltd.</p>
@@ -894,8 +878,7 @@
     if (header && !document.getElementById("site-search")) {
       header.insertAdjacentHTML("afterend", buildSearchPanel());
     }
-    header?.classList.add("nav-is-ready");
-    requestAnimationFrame(() => header?.classList.add("nav-is-visible"));
+    header?.classList.add("nav-is-ready", "nav-is-visible");
 
     mountWhatsAppFab();
 

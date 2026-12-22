@@ -2,35 +2,48 @@
   let headerBound = false;
 
   function bindHeader() {
-    const header = document.querySelector("[data-header]");
-    if (!header) return;
+    const headerEl = document.querySelector("[data-header]");
+    if (!headerEl) return;
     if (headerBound) {
       window.__refreshHeaderState?.();
       return;
     }
     headerBound = true;
-    const navPanel = document.getElementById("nav-panel");
-    const menuBtn = document.querySelector("[data-nav-menu-btn]");
-    const drawer = document.getElementById("nav-drawer");
-    const drawerBackdrop = document.querySelector("[data-nav-drawer-backdrop]");
     const mobileMq = window.matchMedia("(max-width: 899px)");
-    let lastScrollY = window.scrollY;
     let ticking = false;
 
+    function getHeader() {
+      return document.querySelector("[data-header]");
+    }
+
+    function getDrawer() {
+      return document.getElementById("nav-drawer");
+    }
+
+    function getDrawerBackdrop() {
+      return document.querySelector("[data-nav-drawer-backdrop]");
+    }
+
+    function getMenuBtn() {
+      return document.querySelector("[data-nav-menu-btn]");
+    }
+
     function isDrawerOpen() {
-      return Boolean(drawer?.classList.contains("is-open"));
+      return Boolean(getDrawer()?.classList.contains("is-open"));
     }
 
     let wasNavRevealVisible = false;
 
     function setHeaderState() {
+      const header = getHeader();
       if (!header) return;
+      header.classList.remove("is-hidden", "is-nav-reveal-hidden");
+      header.classList.add("nav-is-ready", "nav-is-visible");
       const hero = document.querySelector(
         ".hero-push, .hero--landing, .hero, .page-hero, .dest-hero-band, .pkg-grad-hero--package-detail, .pkg-grad-hero--hub"
       );
       const heroEnd = hero ? hero.offsetTop + hero.offsetHeight : 0;
       const y = window.scrollY;
-      const desktop = window.matchMedia("(min-width: 900px)").matches;
       const revealNav = Boolean(document.querySelector(".hero-push"));
 
       header.dataset.scrolled = y > 24 ? "true" : "false";
@@ -40,7 +53,6 @@
         document.body.classList.add("has-reveal-nav");
         const revealThreshold = Math.min(heroEnd * 0.08, 88);
         const showBar = y > revealThreshold;
-        header.classList.remove("is-nav-reveal-hidden");
         header.classList.toggle("is-nav-reveal-visible", showBar);
         if (showBar && !wasNavRevealVisible) {
           header.classList.remove("nav-rail-enter");
@@ -54,7 +66,7 @@
       } else {
         wasNavRevealVisible = false;
         document.body.classList.remove("has-reveal-nav");
-        header.classList.remove("is-nav-reveal-hidden", "is-nav-reveal-visible");
+        header.classList.remove("is-nav-reveal-visible");
       }
 
       const heroThreshold = Math.min(heroEnd * 0.35, 420);
@@ -80,16 +92,6 @@
       } else {
         document.body.classList.remove("is-past-home-hero");
       }
-
-      const navHiddenForReveal = header.classList.contains("is-nav-reveal-hidden");
-      if (navHiddenForReveal || isDrawerOpen()) {
-        header.classList.remove("is-hidden");
-      } else if (y > 120 && y > lastScrollY + 6) {
-        header.classList.add("is-hidden");
-      } else if (y < lastScrollY - 6 || y < 80) {
-        header.classList.remove("is-hidden");
-      }
-      lastScrollY = y;
     }
 
     function onScroll() {
@@ -131,7 +133,7 @@
       item.classList.add("is-open");
       item.querySelector(".nav-dropdown-trigger")?.setAttribute("aria-expanded", "true");
       document.body.classList.add("nav-dropdown-open");
-      header?.classList.remove("is-hidden");
+      getHeader()?.classList.remove("is-hidden");
     }
 
     document.querySelectorAll(".nav-dropdown-trigger").forEach((btn) => {
@@ -180,6 +182,10 @@
     });
 
     function setDrawer(open) {
+      const header = getHeader();
+      const drawer = getDrawer();
+      const drawerBackdrop = getDrawerBackdrop();
+      const menuBtn = getMenuBtn();
       drawer?.classList.toggle("is-open", open);
       drawerBackdrop?.classList.toggle("is-open", open);
       header?.classList.toggle("nav-is-open", open);
@@ -210,14 +216,20 @@
       if (hadOpen && current) current.querySelector(".nav-dropdown-trigger")?.focus();
     });
 
-    menuBtn?.addEventListener("click", (e) => {
-      e.stopPropagation();
-      setDrawer(!isDrawerOpen());
+    document.addEventListener("click", (e) => {
+      if (e.target.closest("[data-nav-menu-btn]")) {
+        e.stopPropagation();
+        setDrawer(!isDrawerOpen());
+        return;
+      }
+      if (e.target.closest("[data-nav-drawer-backdrop], [data-nav-drawer-close]")) {
+        setDrawer(false);
+        return;
+      }
+      if (e.target.closest("#nav-drawer a")) {
+        setDrawer(false);
+      }
     });
-
-    drawerBackdrop?.addEventListener("click", () => setDrawer(false));
-    document.querySelector("[data-nav-drawer-close]")?.addEventListener("click", () => setDrawer(false));
-    drawer?.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => setDrawer(false)));
 
     function clearSubReveal(sub) {
       sub?.querySelectorAll(".nav-drawer-sub-reveal").forEach((li) => li.classList.remove("nav-drawer-sub-reveal"));
@@ -235,14 +247,14 @@
     }
 
     function bindDrawerAccordions() {
-      drawer?.querySelectorAll("[data-drawer-accordion]").forEach((btn) => {
+      getDrawer()?.querySelectorAll("[data-drawer-accordion]").forEach((btn) => {
         if (btn.dataset.drawerAccBound) return;
         btn.dataset.drawerAccBound = "1";
         btn.addEventListener("click", () => {
           const group = btn.closest(".nav-drawer-group");
           if (!group) return;
           const open = !group.classList.contains("is-open");
-          drawer.querySelectorAll(".nav-drawer-group.is-open").forEach((g) => {
+          getDrawer()?.querySelectorAll(".nav-drawer-group.is-open").forEach((g) => {
             if (g === group) return;
             g.classList.remove("is-open");
             g.querySelector("[data-drawer-accordion]")?.setAttribute("aria-expanded", "false");
@@ -264,7 +276,7 @@
 
     bindDrawerAccordions();
 
-    navPanel?.querySelectorAll("a").forEach((link) => {
+    document.getElementById("nav-panel")?.querySelectorAll("a").forEach((link) => {
       link.addEventListener("click", () => closeDropdowns());
     });
 

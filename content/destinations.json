@@ -9,8 +9,8 @@
       "wildlife"
     ],
     "summary": "Tarangire woodlands, Serengeti plains and highland forests – classic northern birding with endemic lovebirds and savanna specialists.",
-    "heroImage": "assets/images/northern-circuit/serengeti/hero.jpg",
-    "thumbnail": "assets/images/northern-circuit/tarangire/hero.jpg",
+    "heroImage": "destinations/serengeti-national-park/main.jpg",
+    "thumbnail": "destinations/tarangire-national-park/main.jpg",
     "location": "Northern Tanzania",
     "birdingNotes": "Tarangire lovebirds and weavers, Serengeti raptors and grassland species; crater highlands on combined routes.",
     "wildlifeNotes": "Iconic plains wildlife circuits often combined with birding stops when requested on tailor-made routes.",
@@ -40,8 +40,8 @@
       "wildlife"
     ],
     "summary": "Udzungwa forests, Mikumi savanna, Ruaha miombo and Eastern Arc extensions – specialist southern endemic birding away from the crowds.",
-    "heroImage": "assets/images/southern-circuit/ruaha/hero.jpg",
-    "thumbnail": "assets/images/southern-circuit/mikumi/hero.jpg",
+    "heroImage": "destinations/ruaha-national-park/main.jpg",
+    "thumbnail": "destinations/mikumi-national-park/Arnots Chat.jpg",
     "location": "Southern Tanzania (Iringa, Morogoro & miombo wilds)",
     "birdingNotes": "Ruaha hornbill and miombo specialists, Nyerere riverine birding, Kilombero weaver/cisticola, Udzungwa forest partridge, Mikumi savanna and Eastern Arc forest blocks (Uluguru, Ukaguru, Rubeho, Rondo).",
     "wildlifeNotes": "Remote southern parks and reserves for unhurried wildlife viewing.",
@@ -102,8 +102,8 @@
       "wildlife"
     ],
     "summary": "Mahale and Gombe forests, Katavi wilderness, Rubondo island, Burigi-Chato lakes and Minziro lowland forest – western Tanzania birding.",
-    "heroImage": "assets/images/western-circuit/mahale/hero.jpg",
-    "thumbnail": "assets/images/western-circuit/katavi/hero.jpg",
+    "heroImage": "destinations/katavi-national-park/main.jpg",
+    "thumbnail": "destinations/rubondo-island-national-park/main.jpg",
     "location": "Western Tanzania & Lake Tanganyika / Victoria",
     "birdingNotes": "Lake Tanganyika forests, Katavi floodplains, Rubondo island birds, Burigi lakes and Minziro Congo-biome targets on published western itineraries.",
     "wildlifeNotes": "Wetland and lakeshore wildlife where included on combined routes.",

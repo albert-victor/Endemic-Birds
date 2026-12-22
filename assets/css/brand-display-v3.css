@@ -1,14 +1,14 @@
 /* Display font v3 – nav reveal, hero accent, dropdown polish (approved demo) */
 
 /* Nav clickability – always targetable through pass-through .site-header */
-.site-header[data-header]:not(.is-hidden) .nav-brand,
-.site-header[data-header]:not(.is-hidden) .nav-panel,
-.site-header[data-header]:not(.is-hidden) .nav-rail-actions,
-.site-header[data-header]:not(.is-hidden) .nav-rail-links a,
-.site-header[data-header]:not(.is-hidden) .nav-rail-links button,
-.site-header[data-header]:not(.is-hidden) .nav-search,
-.site-header[data-header]:not(.is-hidden) .nav-book,
-.site-header[data-header]:not(.is-hidden) .nav-menu-btn {
+.site-header[data-header] .nav-brand,
+.site-header[data-header] .nav-panel,
+.site-header[data-header] .nav-rail-actions,
+.site-header[data-header] .nav-rail-links a,
+.site-header[data-header] .nav-rail-links button,
+.site-header[data-header] .nav-search,
+.site-header[data-header] .nav-book,
+.site-header[data-header] .nav-menu-btn {
   position: relative;
   z-index: 1;
   pointer-events: auto;
@@ -19,9 +19,9 @@
   pointer-events: none;
 }
 
-.site-header[data-header]:not(.is-hidden) .nav-item.has-dropdown.is-open .nav-dropdown,
-.site-header[data-header]:not(.is-hidden) .nav-item.has-dropdown.is-hover .nav-dropdown,
-.site-header[data-header]:not(.is-hidden) .nav-item.has-dropdown:focus-within .nav-dropdown {
+.site-header[data-header] .nav-item.has-dropdown.is-open .nav-dropdown,
+.site-header[data-header] .nav-item.has-dropdown.is-hover .nav-dropdown,
+.site-header[data-header] .nav-item.has-dropdown:focus-within .nav-dropdown {
   pointer-events: auto;
 }
 
@@ -112,16 +112,16 @@
     animation: nav-rail-enter 0.72s cubic-bezier(0.22, 1, 0.36, 1) both;
   }
 
-  @keyframes nav-rail-enter {
-    0% {
-      transform: translateY(calc(-100% - 0.5rem)) scale(0.96);
-      opacity: 0.2;
-    }
-    100% {
-      transform: translateY(0) scale(1);
-      opacity: 1;
-    }
+@keyframes nav-rail-enter {
+  0% {
+    transform: translateY(-8px) scale(0.98);
+    opacity: 0.72;
   }
+  100% {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+}
 
   body.has-reveal-nav .site-header.is-nav-reveal-visible .nav-rail-links {
     gap: clamp(1.25rem, 2.8vw, 2.35rem) !important;

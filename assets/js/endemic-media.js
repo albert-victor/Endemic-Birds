@@ -85,9 +85,7 @@
     if (!rel || !String(rel).includes("main images/")) return rel;
     const mapped = mainOptBySrc.get(rel);
     if (mapped) return mapped;
-    return String(rel)
-      .replace("assets/images/main images/", "assets/images/main-images-opt/")
-      .replace(/\.(jpe?g|png|webp)$/i, ".jpg");
+    return rel;
   }
 
   function mediaUrl(path) {

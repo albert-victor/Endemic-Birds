@@ -104,6 +104,7 @@
   font-family: var(--font-display, "Figtree", sans-serif);
   font-size: clamp(1.45rem, 4.8vw, 2.1rem);
   font-weight: 700;
+  font-style: normal;
   line-height: 1.06;
   letter-spacing: -0.02em;
   max-width: 16ch;
@@ -148,11 +149,12 @@
 
 .dest-hero-band.pkg-grad-hero .pkg-grad-hero__title--detail {
   max-width: min(14ch, 94vw);
-  font-family: var(--font-display);
+  font-family: var(--font-display) !important;
   font-size: clamp(3.15rem, 11.5vw, 5.65rem);
   line-height: 0.92;
-  letter-spacing: -0.03em;
-  font-weight: 400;
+  letter-spacing: -0.03em !important;
+  font-weight: 400 !important;
+  font-style: normal !important;
   text-transform: uppercase;
 }
 
@@ -201,8 +203,9 @@
 }
 
 .pkg-grad-hero--package-detail .pkg-grad-hero__title--detail {
-  font-family: var(--font-display);
-  font-weight: 400;
+  font-family: var(--font-display) !important;
+  font-weight: 400 !important;
+  font-style: normal !important;
   font-size: clamp(1.75rem, 5.8vw, 3rem);
   line-height: 1.02;
   letter-spacing: -0.02em;

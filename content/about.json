@@ -476,12 +476,12 @@
     "policies": {
       "seo": {
         "title": "Terms & Policies | Endemic Birds Tanzania",
-        "description": "Privacy policy, draft booking terms and owner checklist. Published privacy; other policies marked draft until legal review."
+        "description": "Privacy policy, booking terms, cancellation policy and website terms for Endemic Birds Tanzania safaris."
       },
       "eyebrow": "Terms & policies",
       "title": "How we work with you",
-      "lead": "Contractual safari terms are agreed in writing when you book. Below: published privacy, draft legal pages and an owner checklist.",
-      "note": "Draft booking, cancellation and website terms require lawyer sign-off before removing DRAFT banners."
+      "lead": "Straight talk on how we confirm trips, handle cancellations, and use your enquiry details. Pick a topic below – every page starts short, then goes into detail.",
+      "note": ""
     },
     "tour-calendar": {
       "seo": {
@@ -494,7 +494,6 @@
     }
   },
   "ownerContentChecklist": [
-    "Final booking terms and cancellation policy page (legal text)",
     "Team member bios, photos and languages for associate guides",
     "Trip reports: titles, dates, routes and owner approval to publish",
     "Partner logos and permitted names for Our Partners page",

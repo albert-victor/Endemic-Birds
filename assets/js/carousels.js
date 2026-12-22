@@ -248,6 +248,7 @@
       media.dataset.slideshowInit = "true";
       let index = slides.findIndex((s) => s.classList.contains("is-active"));
       if (index < 0) index = 0;
+      if (media.dataset.autoSlide !== "true") return;
       const intervalMs = parseInt(media.dataset.interval || "9000", 10);
       if (reduceMotion) return;
       window.setInterval(() => {

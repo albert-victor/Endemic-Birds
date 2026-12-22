@@ -1,0 +1,137 @@
+{
+  "id": "cancellation-refund",
+  "dir": "about/policies/cancellation-refund",
+  "depth": 3,
+  "meta": {
+    "title": "Cancellation & refund policy | Endemic Birds Tanzania",
+    "description": "What happens if you need to cancel or move your safari dates – fees by how far ahead you tell us, and how refunds work."
+  },
+  "lastUpdated": "22 December 2026",
+  "h1": "Cancellation &amp; refund policy",
+  "lead": "We block out lodges, vehicles and park slots early. If life gets in the way, we need fair notice – otherwise those rooms sit empty and permits are wasted. Here is how we handle cancellations, date changes, and getting money back when we owe you.",
+  "summary": {
+    "title": "The short version",
+    "items": [
+      {
+        "label": "Tell us by email",
+        "value": "Write to <a href=\"mailto:info@endemicbirds.co.tz\">info@endemicbirds.co.tz</a> from the same person who made the booking. The date that counts is when we <strong>open</strong> your email (East Africa time)."
+      },
+      {
+        "label": "Count from arrival here",
+        "value": "We count days back from the <strong>arrival date in Tanzania</strong> on your confirmation – not from when you leave home."
+      },
+      {
+        "label": "Over 90 days out",
+        "value": "We keep the <strong>30% deposit</strong>. Anything you paid beyond that comes back to you."
+      },
+      {
+        "label": "61–90 days",
+        "value": "Fee is <strong>25%</strong> of the full trip price."
+      },
+      {
+        "label": "31–60 days",
+        "value": "Fee is <strong>50%</strong> of the full trip price."
+      },
+      {
+        "label": "15–30 days",
+        "value": "Fee is <strong>75%</strong> of the full trip price."
+      },
+      {
+        "label": "14 days or less, or no-show",
+        "value": "Fee is <strong>100%</strong> – we cannot resell the safari at that stage."
+      },
+      {
+        "label": "Lodges already paid",
+        "value": "Sometimes we have paid a lodge or permit that will not refund us. Then you pay either the percentage above <strong>or</strong> those sunk costs – whichever is higher, up to the full price."
+      },
+      {
+        "label": "Want new dates instead?",
+        "value": "More than <strong>60 days</strong> before arrival, we can often move the trip once if suppliers agree. You cover any price difference."
+      },
+      {
+        "label": "Getting money back",
+        "value": "We send refunds by <strong>bank transfer</strong>, usually within <strong>30 working days</strong> after we agree the cancellation, back to the account you paid from."
+      },
+      {
+        "label": "If we cancel",
+        "value": "You pick a <strong>full refund</strong> of what you paid us for that safari, or another trip we offer that matches what you booked."
+      }
+    ]
+  },
+  "intro": [
+    "The table in section 1 is the formal schedule. It only applies once your safari is <strong>confirmed</strong>, and it works together with our <a href=\"booking-terms/index.html\">booking terms</a>.",
+    "<strong>A real example:</strong> you are due to land on 1 June. On 15 March you email to cancel – that is 78 days before arrival, so the fee is <strong>25%</strong> of the trip total. If you had only paid the 30% deposit, we keep the deposit and nothing more is due. If you had already paid 50% of the trip, we keep 25% of the full price and refund the rest."
+  ],
+  "sections": [
+    {
+      "heading": "1. If you cancel – how the fee works",
+      "paragraphs": [
+        "Fees are based on the <strong>total safari price</strong> on your confirmation:"
+      ],
+      "table": {
+        "col1": "How far ahead you tell us",
+        "col2": "What you owe",
+        "rows": [
+          { "col1": "More than 90 days", "col2": "Deposit (30%) kept; refund anything paid above the deposit" },
+          { "col1": "61–90 days", "col2": "25% of total safari price" },
+          { "col1": "31–60 days", "col2": "50% of total safari price" },
+          { "col1": "15–30 days", "col2": "75% of total safari price" },
+          { "col1": "14 days or fewer, or you do not show up", "col2": "100% of total safari price" }
+        ]
+      },
+      "after": [
+        "If we are already out of pocket for lodge deposits, park permits or flights that will not be refunded to us, you pay the fee in the table <strong>or</strong> those actual costs – <strong>whichever is higher</strong>, up to the full trip price.",
+        "Cancel and rebook within a year? We may apply unused money to a new date, minus anything suppliers already penalised us for – ask us and we will be straight with you."
+      ]
+    },
+    {
+      "heading": "2. Moving dates instead of cancelling",
+      "paragraphs": [
+        "One shift, requested more than 60 days before arrival, can count as a postponement if lodges and parks can move without penalty. You pay any extra the suppliers charge.",
+        "Inside 60 days, postponement is only by mutual agreement. Otherwise section 1 applies."
+      ]
+    },
+    {
+      "heading": "3. Someone drops out of a group",
+      "paragraphs": [
+        "If the rest of the group still travels, the price may be recalculated for fewer people. The person who pulls out is treated as cancelling their place under section 1."
+      ]
+    },
+    {
+      "heading": "4. If we have to cancel or change the trip",
+      "paragraphs": [
+        "Rare, but it happens – too few guests on a fixed departure, a key lodge folds, parks shut by order. You can have your money back for what you paid us on that safari, or take a replacement itinerary we propose at a similar level.",
+        "If we must change something important after you have paid and you reasonably do not accept our alternative, you may cancel. We refund what you paid minus costs we already committed to suppliers that we cannot get back."
+      ]
+    },
+    {
+      "heading": "5. Things neither of us controls",
+      "paragraphs": [
+        "Wars, border closures ordered by government, natural disasters, epidemics with official travel bans, parks closed by authority – nobody is blamed, but the trip may not run as planned.",
+        "We will try to move your dates or refund what we have not already locked into non-refundable supplier payments, and we will chase supplier refunds where we can."
+      ]
+    },
+    {
+      "heading": "6. How refunds are paid",
+      "paragraphs": [
+        "By bank transfer to the account you used, unless we agree something else in writing.",
+        "Within <strong>30 working days</strong> after we confirm the cancellation in writing and know what suppliers are keeping.",
+        "Your bank may take a small fee on the way in – that is between you and your bank."
+      ]
+    },
+    {
+      "heading": "7. Insurance",
+      "paragraphs": [
+        "Many travel policies cover these cancellation fees. We can send paperwork to support your claim; the insurer pays you, not us.",
+        "Tanzania's entry insurance is not a substitute for full trip insurance. See <a href=\"terms-of-service/index.html#travel-insurance-heading\">travel insurance</a> on our site."
+      ]
+    },
+    {
+      "heading": "8. Questions",
+      "paragraphs": [
+        "Cancellation or refund queries: <a href=\"mailto:info@endemicbirds.co.tz\">info@endemicbirds.co.tz</a> or <a href=\"tel:+255627013348\">+255 627 013 348</a>."
+      ]
+    }
+  ],
+  "hubLink": "../../../about/policies/index.html"
+}

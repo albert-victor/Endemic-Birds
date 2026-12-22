@@ -460,16 +460,33 @@
                   l.status === "draft"
                     ? `<span class="policy-status policy-status--draft">Draft – not final</span>`
                     : `<span class="policy-status policy-status--published">Published</span>`;
+                const highlights = (l.highlights || [])
+                  .map((h) => `<li>${escapeHtml(h)}</li>`)
+                  .join("");
+                const highlightsBlock = highlights
+                  ? `<ul class="about-policy-card__highlights">${highlights}</ul>`
+                  : "";
                 return `<article class="about-policy-card">
               <h2><a href="${asset(l.href)}">${escapeHtml(l.title)}</a></h2>
               ${status}
               <p>${escapeHtml(l.desc)}</p>
+              ${highlightsBlock}
             </article>`;
               })
               .join("");
             const checklist = (hub.ownerChecklist || [])
               .map((c) => `<li>${escapeHtml(c)}</li>`)
               .join("");
+            const noteText = h.professionalReviewNote || page.note || "";
+            const noteBlock = noteText
+              ? `<p class="about-sub-note">${escapeHtml(noteText)}</p>`
+              : "";
+            const checklistBlock = checklist
+              ? `<section class="about-policy-checklist" aria-labelledby="policy-checklist-heading">
+          <h2 id="policy-checklist-heading" class="about-section-heading">Owner information checklist</h2>
+          <ul>${checklist}</ul>
+        </section>`
+              : "";
             const mount = document.querySelector("[data-about-sub-mount]");
             if (!mount) return;
             mount.innerHTML = `<header class="about-sub-head">
@@ -478,11 +495,8 @@
           <p class="about-sub-lead">${escapeHtml(h.lead || page.lead)}</p>
         </header>
         <div class="about-policy-grid">${links}</div>
-        <p class="about-sub-note">${escapeHtml(h.professionalReviewNote || page.note || "")}</p>
-        <section class="about-policy-checklist" aria-labelledby="policy-checklist-heading">
-          <h2 id="policy-checklist-heading" class="about-section-heading">Owner information checklist</h2>
-          <ul>${checklist}</ul>
-        </section>
+        ${noteBlock}
+        ${checklistBlock}
         <p class="about-sub-actions">
           <a class="text-link" href="${asset("about/index.html")}">← About overview</a>
         </p>`;
