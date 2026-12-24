@@ -1,5 +1,5 @@
 (function () {
-  const INITIAL_VISIBLE = 8;
+  const INITIAL_VISIBLE = 10;
 
   const CATEGORY_SORT_RANK = {
     "tanzania-endemic": 0,

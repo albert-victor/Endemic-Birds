@@ -923,15 +923,16 @@
   line-height: 1.45;
 }
 
-/* Species detail modal – compact text card (no photo; image stays on page) */
+/* Species detail modal – fits viewport; scroll inside card */
 .species-modal {
   border: none;
   border-radius: 0.75rem;
   padding: 0;
-  width: min(26.5rem, calc(100vw - 1.75rem));
-  max-width: 26.5rem;
-  max-height: none;
-  overflow: visible;
+  width: min(24rem, calc(100vw - 1.25rem));
+  max-width: 24rem;
+  max-height: min(92dvh, calc(100vh - 1.25rem));
+  margin: auto;
+  overflow: hidden;
   background: transparent;
   box-shadow: none;
 }
@@ -943,8 +944,11 @@
 
 .species-modal__inner {
   padding: 0;
-  overflow: visible;
-  max-height: none;
+  max-height: min(92dvh, calc(100vh - 1.25rem));
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
 }
 
 .species-modal__card {
@@ -954,7 +958,7 @@
   box-shadow:
     0 20px 50px rgba(12, 28, 22, 0.18),
     0 2px 0 rgba(228, 184, 74, 0.35) inset;
-  padding: 1rem 1.1rem 1.05rem;
+  padding: 0.85rem 0.95rem 0.95rem;
 }
 
 .species-modal__head {
@@ -1136,38 +1140,35 @@
   }
 }
 
-@media (max-height: 520px) {
-  .species-modal {
-    max-height: calc(100vh - 1.5rem);
-    overflow: auto;
-  }
-
-  .species-modal__inner {
-    overflow: auto;
-    max-height: calc(100vh - 1.5rem);
-  }
-}
-
 /* Species photo gallery (modal) */
 .species-modal__gallery {
-  margin: 0 0 1rem;
+  margin: 0 0 0.75rem;
   border-radius: var(--radius-md, 0.55rem);
   overflow: hidden;
-  border: 1px solid var(--color-border);
-  background: rgba(250, 249, 247, 0.6);
+  border: 1px solid rgba(28, 74, 58, 0.1);
+  background: var(--color-paper, #faf9f7);
 }
 
 .species-gallery__stage {
   position: relative;
-  background: #0d0f0e;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  max-height: min(36vh, 11.5rem);
+  background: linear-gradient(180deg, #f6f3ec 0%, #efe9dd 100%);
+  overflow: hidden;
 }
 
 .species-gallery__stage img {
   display: block;
   width: 100%;
-  max-height: 16rem;
-  object-fit: contain;
-  margin: 0 auto;
+  height: 100%;
+  max-height: none;
+  object-fit: cover;
+  object-position: center;
+  margin: 0;
 }
 
 .species-gallery__controls {
@@ -1827,22 +1828,20 @@
 }
 
 .species-modal__hero {
-  margin: 0 0 1rem;
+  margin: 0 0 0.75rem;
   border-radius: var(--radius-md, 0.55rem);
   overflow: hidden;
-  border: 1px solid var(--color-border);
+  border: 1px solid rgba(28, 74, 58, 0.1);
+  background: linear-gradient(180deg, #f6f3ec 0%, #efe9dd 100%);
 }
 
-.species-modal__hero img,
-.species-modal__gallery .species-gallery__stage img {
+.species-modal__hero img {
   display: block;
   width: 100%;
-  max-height: 16rem;
+  aspect-ratio: 4 / 3;
+  max-height: min(36vh, 11.5rem);
   object-fit: cover;
-}
-
-.species-modal__gallery .species-gallery__stage img {
-  object-fit: contain;
+  object-position: center;
 }
 
 .species-modal__hero figcaption {

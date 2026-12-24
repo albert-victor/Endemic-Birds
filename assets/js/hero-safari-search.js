@@ -3,7 +3,6 @@
   if (!root) return;
 
   const prefix = window.__ASSET_PREFIX__ || "/";
-  const packagesUrl = prefix + "packages/index.html";
 
   const CIRCUITS = [
     { value: "all", label: "All destinations" },
@@ -395,9 +394,12 @@
     window.setTimeout(() => btn.classList.remove("is-searching"), 520);
   }
 
+  const planTripUrl = prefix + "plan-your-trip/index.html";
+
   function persistTripPrefs() {
     try {
       sessionStorage.setItem("eb_safari_travelers", state.travelers);
+      sessionStorage.setItem("eb_safari_circuit", state.circuit);
       if (state.dateStart) {
         sessionStorage.setItem("eb_safari_arrival", state.dateStart);
         sessionStorage.setItem("eb_safari_departure", state.dateEnd || state.dateStart);
@@ -410,14 +412,26 @@
     }
   }
 
+  function buildPlanTripEnquiryUrl() {
+    const params = new URLSearchParams();
+    params.set("source", "find-my-safari");
+    params.set("interest", "birding");
+    if (state.circuit && state.circuit !== "all") params.set("circuit", state.circuit);
+    if (state.dateStart) {
+      params.set("arrival", state.dateStart);
+      params.set("departure", state.dateEnd || state.dateStart);
+    }
+    if (state.travelers) params.set("travelers", state.travelers);
+    return `${planTripUrl}?${params.toString()}`;
+  }
+
   form.addEventListener("submit", (e) => {
     e.preventDefault();
     applyDateFilterMonth();
     syncFormFields();
     pulseSubmit(form.querySelector(".hero-plan-card__cta"));
     persistTripPrefs();
-    const href =
-      window.EndemicPackageFilters?.buildPackagesQueryFromForm(form, packagesUrl) || packagesUrl;
+    const href = buildPlanTripEnquiryUrl();
     window.setTimeout(() => {
       location.href = href;
     }, 220);

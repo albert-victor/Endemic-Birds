@@ -7,7 +7,7 @@
     font-family: var(--font-body) !important;
     text-transform: uppercase !important;
     font-weight: 600 !important;
-    font-size: 0.7rem !important;
+    font-size: 0.75rem !important;
     letter-spacing: 0.16em !important;
   }
 
@@ -15,7 +15,7 @@
   body.has-reveal-nav .site-header.is-nav-reveal-visible .nav-dropdown-trigger.nav-rail-link {
     font-family: var(--font-display) !important;
     font-weight: 800 !important;
-    font-size: 0.73rem !important;
+    font-size: 0.78rem !important;
     letter-spacing: 0.14em !important;
   }
 }

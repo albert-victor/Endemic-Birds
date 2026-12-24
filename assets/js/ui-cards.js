@@ -622,7 +622,7 @@
           <span class="dest-ind-spot__tag">${escapeHtml(tag)}</span>
           <span class="dest-ind-spot__like" aria-hidden="true">${SPOT_LIKE_SVG}</span>
           <div class="dest-ind-spot__cap">
-            <h3 class="dest-ind-spot__title">${formatDestSpotTitleHtml(title)}</h3>
+            <h3 class="dest-ind-spot__title" data-split-line>${formatDestSpotTitleHtml(title)}</h3>
             <span class="dest-ind-spot__cta">Explore destination <span aria-hidden="true">→</span></span>
           </div>
         </div>
@@ -929,7 +929,7 @@
           <span class="pkg-ind-sheet__service">${escapeHtml(service)}</span>
           ${renderPackageStarRating(p)}
         </div>
-        <h3 class="pkg-ind-sheet__title">${escapeHtml(shortTitle(p.title))}</h3>
+        <h3 class="pkg-ind-sheet__title" data-split-line>${escapeHtml(shortTitle(p.title))}</h3>
         ${renderPackageDetailBullets(p)}
         <span class="pkg-ind-sheet__cta pkg-ind-sheet__cta--btn">
           <span class="pkg-ind-sheet__cta-label">View itinerary<span class="pkg-ind-sheet__cta-arrow" aria-hidden="true">→</span></span>
@@ -1067,7 +1067,7 @@
       <div class="acc-card-split__body">
         <div class="acc-card-split__meta-row">${renderAccommodationRating(item.slug, item)}</div>
         <p class="acc-card-split__eyebrow">${accommodationEyebrow(item, labels)}</p>
-        <h3 class="acc-card-split__title">${escapeHtml(name)}</h3>
+        <h3 class="acc-card-split__title" data-split-line>${escapeHtml(name)}</h3>
         <p class="acc-card-split__tagline"><em>${accommodationTagline(item)}</em></p>
         ${accommodationServicePills(item)}
         <ul class="acc-card-split__details">${accommodationDetailRows(item, labels)}</ul>
@@ -1076,9 +1076,12 @@
     </a>`;
   }
 
-  function renderAccommodationGrid(items, asset, labels, galleries) {
+  function renderAccommodationGrid(items, asset, labels, galleries, options = {}) {
     if (!items?.length) return "";
-    return `<div class="alt-card-grid alt-card-grid--acc reveal-stagger" data-reveal-stagger>${items
+    const fieldRise = options.fieldRise === true;
+    const staggerAttr = fieldRise ? "data-field-rise-stagger" : "data-reveal-stagger";
+    const staggerCls = fieldRise ? "alt-card-grid alt-card-grid--acc" : "alt-card-grid alt-card-grid--acc reveal-stagger";
+    return `<div class="${staggerCls}" ${staggerAttr}>${items
       .map((item) => renderAccommodationCard(item, asset, labels, galleries))
       .join("")}</div>`;
   }

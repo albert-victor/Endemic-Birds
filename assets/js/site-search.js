@@ -197,6 +197,7 @@
       { title: "Gallery", href: "about/gallery/index.html", type: "About", summary: "Safari, habitat and birding photography from our routes" },
       { title: "Tour Training", href: "about/tour-training/index.html", type: "About", summary: "Enquiry-led guide and operator familiarisation" },
       { title: "Trip Considerations", href: "about/trip-considerations/index.html", type: "About", summary: "Pace, climate, lodging and practical safari notes" },
+      { title: "Travel Insurance", href: "about/travel-insurance/index.html", type: "About", summary: "Cancellation, medical evacuation and insurance before your safari" },
       { title: "Our Partners", href: "about/partners/index.html", type: "About", summary: "Verified commercial partners only" },
       { title: "Terms and policies", href: "about/policies/index.html", type: "About", summary: "Privacy and how bookings are agreed" },
       { title: "Tour calendar", href: "about/tour-calendar/index.html", type: "About", summary: "Seasonal planning for forests, miombo and plains" },

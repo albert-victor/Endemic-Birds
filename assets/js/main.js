@@ -327,7 +327,12 @@
     if (arrivalField && arrival) arrivalField.value = arrival;
     if (departureField && departure) departureField.value = departure;
 
-    if (messageField && (journey || accommodation || destination || note || guide)) {
+    const fromFindSafari = params.get("source") === "find-my-safari";
+    if (
+      messageField &&
+      !fromFindSafari &&
+      (journey || accommodation || destination || note || guide)
+    ) {
       const parts = [];
       if (guide === "leons") parts.push("Request: Leons J. Mlawila as lead guide where possible.");
       if (guide === "alternate") parts.push("Request: A suitable local guide (Leons may be unavailable on these dates).");

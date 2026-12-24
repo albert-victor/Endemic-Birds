@@ -79,6 +79,114 @@
   color: #e4b84a;
 }
 
+/* Google + Tripadvisor – one centered row below the title */
+
+.hero-trust-badges {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  align-items: stretch;
+  justify-content: center;
+  gap: clamp(0.5rem, 2.5vw, 0.75rem);
+  width: 100%;
+  max-width: min(36rem, 96vw);
+  margin: 0.35rem auto 0;
+}
+
+.hero-trust-badge {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  flex: 1 1 0;
+  min-width: 0;
+  max-width: 17rem;
+  padding: 0.5rem 0.85rem 0.5rem 0.65rem;
+  border-radius: 999px;
+  background: rgba(18, 22, 28, 0.52);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  color: #f4f7f5;
+  text-decoration: none;
+  backdrop-filter: blur(8px);
+  transition:
+    border-color 0.2s ease,
+    background 0.2s ease;
+}
+
+.hero-trust-badge:hover {
+  border-color: rgba(255, 255, 255, 0.26);
+  background: rgba(18, 22, 28, 0.68);
+}
+
+.hero-trust-badge__brand {
+  flex-shrink: 0;
+  width: 1.5rem;
+  height: auto;
+}
+
+.hero-trust-badge__brand--google {
+  width: 1.4rem;
+}
+
+.hero-trust-badge__brand--ta {
+  width: 1.85rem;
+}
+
+.hero-trust-badge__text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.05rem;
+  min-width: 0;
+  flex: 1;
+}
+
+.hero-trust-badge__score-row {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex-wrap: nowrap;
+}
+
+.hero-trust-badge__score {
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.hero-trust-badge__stars {
+  font-size: 0.72rem;
+  line-height: 1;
+  color: #e4b84a;
+  letter-spacing: 0.04em;
+}
+
+.hero-trust-badge__count {
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.58);
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+.pkg-grad-hero--light .hero-trust-badge {
+  background: rgba(15, 38, 30, 0.06);
+  border-color: rgba(15, 38, 30, 0.14);
+  color: var(--pkg-grad-ink, #0f261e);
+}
+
+.pkg-grad-hero--light .hero-trust-badge:hover {
+  background: rgba(15, 38, 30, 0.1);
+  border-color: rgba(15, 38, 30, 0.22);
+}
+
+.pkg-grad-hero--light .hero-trust-badge__count {
+  color: rgba(15, 38, 30, 0.55);
+}
+
 .dest-hero-band__rating {
   display: inline-flex;
   flex-wrap: wrap;

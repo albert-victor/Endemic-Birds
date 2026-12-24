@@ -106,6 +106,28 @@
     return url;
   };
 
+  (function ensureFieldMotionAssets() {
+    if (window.__endemicFieldMotionAssets) return;
+    window.__endemicFieldMotionAssets = true;
+    if (!document.querySelector('link[href*="home-field-motion.css"]')) {
+      const link = document.createElement("link");
+      link.rel = "stylesheet";
+      link.href = asset("assets/css/home-field-motion.css");
+      document.head.appendChild(link);
+    }
+    if (!document.querySelector('script[src*="home-field-motion.js"]')) {
+      const script = document.createElement("script");
+      script.src = asset("assets/js/home-field-motion.js");
+      script.defer = true;
+      const motion = document.querySelector('script[src*="motion.js"]');
+      if (motion?.parentNode) {
+        motion.parentNode.insertBefore(script, motion);
+      } else {
+        document.body.appendChild(script);
+      }
+    }
+  })();
+
   function rootMediaUrl(path) {
     const raw = String(path || "").replace(/^\//, "");
     if (raw.startsWith("http://") || raw.startsWith("https://")) return raw;
@@ -352,6 +374,11 @@
               href: "about/partners/index.html",
               label: "Our Partners",
               desc: "Ground support for overseas operators",
+            },
+            {
+              href: "about/travel-insurance/index.html",
+              label: "Travel Insurance",
+              desc: "Cancellation, medical evacuation and cover before you fly",
             },
             {
               href: "about/policies/index.html",

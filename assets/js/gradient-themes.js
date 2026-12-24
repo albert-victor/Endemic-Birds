@@ -138,6 +138,7 @@
         ${opts.innerHtml || ""}
         ${opts.eyebrow ? `<p class="pkg-grad-hero__eyebrow reveal" data-reveal>${opts.eyebrow}</p>` : ""}
         <${titleTag} class="${titleClass} reveal" data-reveal>${opts.title}</${titleTag}>
+        ${opts.afterTitleHtml || ""}
         ${opts.subtitle ? `<p class="pkg-grad-hero__sub reveal" data-reveal>${opts.subtitle}</p>` : ""}
       </div>
     </${root}>`;

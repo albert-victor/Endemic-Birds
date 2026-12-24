@@ -103,15 +103,35 @@
     const profile = member.profileHref
       ? `<a class="about-team-card__link" href="${asset(member.profileHref)}">View profile</a>`
       : "";
-    return `<article class="about-team-card" data-team-id="${escapeHtml(member.id)}">
-      <div class="about-team-card__media">
+    const media = member.photoIcon
+      ? `<div class="about-team-card__media about-team-card__media--icon" role="img" aria-label="${escapeHtml(member.photoAlt || member.name)}">
+        <i class="${escapeHtml(member.photoIcon)}" aria-hidden="true"></i>
+      </div>`
+      : `<div class="about-team-card__media">
         <img src="${asset(member.photo)}" alt="${escapeHtml(member.photoAlt || member.name)}" width="160" height="160" loading="lazy" decoding="async" />
-      </div>
+      </div>`;
+    const moreParas = (member.bioParagraphs || []).filter((p) => String(p || "").trim());
+    const teaser = `<p class="about-team-card__bio">${escapeHtml(member.bio || "")}</p>`;
+    const moreBlock =
+      moreParas.length > 0
+        ? `<details class="about-team-card__more">
+        <summary class="about-team-card__more-summary">
+          <span class="about-team-card__more-label about-team-card__more-label--more">View more</span>
+          <span class="about-team-card__more-label about-team-card__more-label--less">View less</span>
+        </summary>
+        <div class="about-team-card__more-body">
+          ${moreParas.map((p) => `<p class="about-team-card__bio">${escapeHtml(p)}</p>`).join("")}
+        </div>
+      </details>`
+        : "";
+    return `<article class="about-team-card" data-team-id="${escapeHtml(member.id)}">
+      ${media}
       <div class="about-team-card__body">
         <p class="about-team-card__role">${escapeHtml(member.role)}</p>
         <h2 class="about-team-card__name">${escapeHtml(member.name)}</h2>
         <p class="about-team-card__specialty">${escapeHtml(member.specialty)}</p>
-        <p class="about-team-card__bio">${escapeHtml(member.bio)}</p>
+        ${teaser}
+        ${moreBlock}
         ${langs}
         ${regions}
         ${profile}

@@ -1,0 +1,138 @@
+/* Site – split words + field rise (section copy; home cards use extras below). Hero: hero-split-title.css */
+
+:root {
+  --field-motion-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --field-rise-step: 34ms;
+  --field-word-step: 32ms;
+}
+
+body.has-field-motion [data-split-section],
+body.has-field-motion [data-split-line] {
+  opacity: 1 !important;
+  transform: none !important;
+  filter: none !important;
+}
+
+body.has-field-motion [data-split-section] .kw,
+body.has-field-motion [data-split-line] .kw {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding: 0.04em 0.02em 0.1em;
+  margin: -0.04em -0.02em -0.1em;
+}
+
+body.has-field-motion [data-split-line] .kw {
+  padding: 0.02em 0.02em 0.08em;
+  margin: -0.02em -0.02em -0.08em;
+}
+
+body.has-field-motion .kw__i {
+  display: inline-block;
+  will-change: transform;
+}
+
+body.has-field-motion [data-split-section].is-split .kw__i,
+body.has-field-motion [data-split-line].is-split .kw__i {
+  transform: translate3d(0, 110%, 0) skewY(3deg);
+  transition: transform 0.62s var(--field-motion-ease);
+  transition-delay: calc(var(--i, 0) * var(--field-word-step));
+}
+
+body.has-field-motion [data-split-line].is-split .kw__i {
+  transition-duration: 0.52s;
+  transition-delay: calc(var(--i, 0) * 24ms);
+}
+
+body.has-field-motion .is-split.is-in .kw__i {
+  transform: none;
+}
+
+/* Blocks – cards, shells, copy (not section h2 split) */
+body.has-field-motion [data-field-rise] {
+  opacity: 0;
+  transform: translate3d(0, 28px, 0);
+  transition:
+    opacity 0.52s var(--field-motion-ease),
+    transform 0.58s var(--field-motion-ease);
+}
+
+body.has-field-motion [data-field-rise].is-in {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+body.has-field-motion [data-field-rise-stagger] > * {
+  opacity: 0;
+  transform: translate3d(0, 24px, 0);
+  transition:
+    opacity 0.5s var(--field-motion-ease),
+    transform 0.56s var(--field-motion-ease);
+  transition-delay: calc(var(--rise-i, 0) * var(--field-rise-step));
+}
+
+body.has-field-motion [data-field-rise-stagger] > *.is-in {
+  opacity: 1;
+  transform: none;
+}
+
+/* Card media – soft scale inside risen card */
+body.has-field-motion [data-field-rise].is-in .dest-ind-spot__img img,
+body.has-field-motion [data-field-rise].is-in .pkg-ind-sheet__frame img,
+body.has-field-motion [data-field-rise-stagger] > *.is-in .dest-ind-spot__img img,
+body.has-field-motion [data-field-rise-stagger] > *.is-in .pkg-ind-sheet__frame img {
+  transform: scale(1.02);
+  transition: transform 0.72s var(--field-motion-ease);
+}
+
+/* Carousel / dest rows – whole slot rises (no motion.js reveal-item) */
+body.has-field-motion .dest-row-track--scroll > .scroll-reveal-slot,
+body.has-field-motion .carousel-track > .scroll-reveal-slot {
+  opacity: 0;
+  transform: translate3d(0, 22px, 0);
+  transition:
+    opacity 0.48s var(--field-motion-ease),
+    transform 0.54s var(--field-motion-ease);
+  transition-delay: calc(var(--rise-i, 0) * var(--field-rise-step));
+}
+
+body.has-field-motion .dest-row-track--scroll > .scroll-reveal-slot.is-in,
+body.has-field-motion .carousel-track > .scroll-reveal-slot.is-in {
+  opacity: 1;
+  transform: none;
+}
+
+body.has-field-motion .dest-row-track--scroll > .scroll-reveal-slot .dest-ind-spot__img,
+body.has-field-motion .dest-row-track--scroll > .scroll-reveal-slot .dest-ind-spot__cap,
+body.has-field-motion .dest-row-track--scroll > .scroll-reveal-slot .dest-ind-spot__tag,
+body.has-field-motion .dest-row-track--scroll > .scroll-reveal-slot .dest-ind-spot__like,
+body.has-field-motion .carousel-track > .scroll-reveal-slot .pkg-ind-sheet__frame,
+body.has-field-motion .carousel-track > .scroll-reveal-slot .pkg-ind-sheet__body {
+  opacity: 1 !important;
+  transform: none !important;
+  filter: none !important;
+}
+
+body.has-field-motion .alt-card-grid--acc[data-field-rise-stagger] > .acc-card-split {
+  opacity: 0;
+  transform: translate3d(0, 24px, 0);
+  transition:
+    opacity 0.5s var(--field-motion-ease),
+    transform 0.56s var(--field-motion-ease);
+  transition-delay: calc(var(--rise-i, 0) * var(--field-rise-step));
+}
+
+body.has-field-motion .alt-card-grid--acc[data-field-rise-stagger] > .acc-card-split.is-in {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.has-field-motion [data-field-rise],
+  body.has-field-motion [data-field-rise-stagger] > *,
+  body.has-field-motion .kw__i {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}

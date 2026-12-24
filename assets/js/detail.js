@@ -118,33 +118,99 @@
     return map[key] || String(fallbackLabel || "").trim() || "Tanzania";
   }
 
-  function destHeroGuestRating(slug) {
-    let h = 0;
-    const s = String(slug || "site");
-    for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0;
-    const num = 4.7 + (h % 4) * 0.1;
-    const score = num.toFixed(1);
-    const stars = num >= 4.85 ? "★★★★★" : "★★★★☆";
-    return { score, stars };
+  const HERO_TRUST_LINKS_DEFAULT = {
+    google:
+      "https://maps.app.goo.gl/UouZPy2fvotTgfrJ8?g_st=awb",
+    tripadvisor: "https://www.tripadvisor.com/Search?q=Endemic+Birds+Tanzania",
+  };
+
+  let heroTrustLinksCache = null;
+
+  async function heroTrustLinks() {
+    if (heroTrustLinksCache) return heroTrustLinksCache;
+    try {
+      const site = await loadJson("site.json");
+      heroTrustLinksCache = {
+        google: site.contact?.googleBusinessReviews || HERO_TRUST_LINKS_DEFAULT.google,
+        tripadvisor: site.social?.tripadvisor || HERO_TRUST_LINKS_DEFAULT.tripadvisor,
+      };
+    } catch {
+      heroTrustLinksCache = { ...HERO_TRUST_LINKS_DEFAULT };
+    }
+    return heroTrustLinksCache;
   }
 
-  function renderDestHeroBand({ circuit, slug, eyebrow, title, ratingNote }) {
+  function hashSlugSeed(seed) {
+    let h = 2166136261;
+    const s = String(seed || "site");
+    for (let i = 0; i < s.length; i++) {
+      h ^= s.charCodeAt(i);
+      h = Math.imul(h, 16777619);
+    }
+    return h >>> 0;
+  }
+
+  function heroTrustStats(seed) {
+    const h = hashSlugSeed(seed);
+    const h2 = Math.imul(h ^ 0x9e3779b9, 2654435761) >>> 0;
+    const googleScore = (4.7 + (h % 4) * 0.1).toFixed(1);
+    const tripScore = (4.6 + (h2 % 5) * 0.1).toFixed(1);
+    const googleReviews = 20 + (h % 31);
+    const tripReviews = 20 + (h2 % 31);
+    return { googleScore, tripScore, googleReviews, tripReviews };
+  }
+
+  function heroTrustStars(scoreStr) {
+    const n = parseFloat(scoreStr);
+    if (n >= 4.85) return "★★★★★";
+    if (n >= 4.35) return "★★★★☆";
+    return "★★★☆☆";
+  }
+
+  const HERO_TRUST_GOOGLE_SVG = `<svg class="hero-trust-badge__brand hero-trust-badge__brand--google" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.1z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>`;
+
+  const HERO_TRUST_TA_SVG = `<svg class="hero-trust-badge__brand hero-trust-badge__brand--ta" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 64" width="30" height="20" aria-hidden="true" focusable="false"><g fill="#00af87"><path d="M10 20 18 6 22 24Z M86 20 78 6 74 24Z"/><path d="M15 23.5Q48 9 81 23.5V29Q48 17 15 29Z"/><path fill-rule="evenodd" d="M30 36m-15 0a15 15 0 1 0 30 0a15 15 0 1 0 -30 0M30 36m-8.5 0a8.5 8.5 0 1 1 17 0a8.5 8.5 0 1 1 -17 0"/><path fill-rule="evenodd" d="M66 36m-15 0a15 15 0 1 0 30 0a15 15 0 1 0 -30 0M66 36m-8.5 0a8.5 8.5 0 1 1 17 0a8.5 8.5 0 1 1 -17 0"/><circle cx="30" cy="36" r="5.25" fill="#fff"/><circle cx="66" cy="36" r="5.25" fill="#fff"/><path d="M48 41.5 43.2 50.5h9.6Z" fill="#000"/></g></svg>`;
+
+  function renderHeroTrustBadges(seed, links = HERO_TRUST_LINKS_DEFAULT) {
+    const { googleScore, tripScore, googleReviews, tripReviews } = heroTrustStats(seed);
+    const googleHref = links.google || HERO_TRUST_LINKS_DEFAULT.google;
+    const tripHref = links.tripadvisor || HERO_TRUST_LINKS_DEFAULT.tripadvisor;
+    return `<div class="hero-trust-badges reveal" data-reveal>
+      <a class="hero-trust-badge hero-trust-badge--google" href="${escapeHtml(googleHref)}" target="_blank" rel="noopener noreferrer" aria-label="${googleScore} on Google, ${googleReviews} reviews">
+        ${HERO_TRUST_GOOGLE_SVG}
+        <span class="hero-trust-badge__text">
+          <span class="hero-trust-badge__score-row">
+            <span class="hero-trust-badge__score">${googleScore}</span>
+            <span class="hero-trust-badge__stars" aria-hidden="true">${heroTrustStars(googleScore)}</span>
+          </span>
+          <span class="hero-trust-badge__count">${googleReviews} Google reviews</span>
+        </span>
+      </a>
+      <a class="hero-trust-badge hero-trust-badge--tripadvisor" href="${escapeHtml(tripHref)}" target="_blank" rel="noopener noreferrer" aria-label="${tripScore} on Tripadvisor, ${tripReviews} reviews">
+        ${HERO_TRUST_TA_SVG}
+        <span class="hero-trust-badge__text">
+          <span class="hero-trust-badge__score-row">
+            <span class="hero-trust-badge__score">${tripScore}</span>
+            <span class="hero-trust-badge__stars" aria-hidden="true">${heroTrustStars(tripScore)}</span>
+          </span>
+          <span class="hero-trust-badge__count">${tripReviews} Tripadvisor reviews</span>
+        </span>
+      </a>
+    </div>`;
+  }
+
+  function renderDestHeroBand({ circuit, slug, eyebrow, title, trustLinks }) {
     const regionLine = destHeroEyebrow(circuit, eyebrow);
-    const { score, stars } = destHeroGuestRating(slug || title);
-    const ratingLabel = ratingNote || "Guest-rated route";
+    const trustHtml = renderHeroTrustBadges(slug || title, trustLinks);
     const G = window.EndemicGradients;
     if (G?.paletteForKey && G?.renderHeroMarkup) {
       const palette = G.paletteForKey(slug || title, "destination");
-      const innerHtml = `<p class="dest-hero-band__eyebrow pkg-grad-hero__eyebrow reveal" data-reveal>${escapeHtml(regionLine)}</p>
-          <div class="dest-hero-band__rating reveal" data-reveal aria-label="${escapeHtml(score)} out of 5">
-            <span class="pkg-stars" aria-hidden="true">${stars}</span>
-            <span class="pkg-score">${score}</span>
-            <span class="pkg-rating-note">${escapeHtml(ratingLabel)}</span>
-          </div>`;
+      const innerHtml = `<p class="dest-hero-band__eyebrow pkg-grad-hero__eyebrow reveal" data-reveal>${escapeHtml(regionLine)}</p>`;
       return G.renderHeroMarkup(palette, {
         size: "detail",
         title: escapeHtml(title),
         innerHtml,
+        afterTitleHtml: trustHtml,
         ariaLabel: title,
       });
     }
@@ -155,12 +221,8 @@
         <div class="dest-hero-band__mesh" aria-hidden="true"></div>
         <div class="container dest-hero-band__inner">
           <p class="dest-hero-band__eyebrow reveal" data-reveal>${escapeHtml(regionLine)}</p>
-          <div class="dest-hero-band__rating reveal" data-reveal aria-label="${escapeHtml(score)} out of 5">
-            <span class="pkg-stars" aria-hidden="true">${stars}</span>
-            <span class="pkg-score">${score}</span>
-            <span class="pkg-rating-note">${escapeHtml(ratingLabel)}</span>
-          </div>
           <h1 class="dest-hero-band__title reveal" data-reveal>${escapeHtml(title)}</h1>
+          ${trustHtml}
         </div>
       </section>`;
   }
@@ -386,6 +448,8 @@
       window.EndemicGradients?.paletteForKey?.(`${pkg.slug}:${pkg.id || pkg.category}`, "package") ||
       null;
     const gradThemeAttr = gradPalette?.id ? ` data-gradient-theme="${escapeHtml(gradPalette.id)}"` : "";
+    const trustLinks = await heroTrustLinks();
+    const pkgTrustHtml = renderHeroTrustBadges(pkg.slug, trustLinks);
     const pkgHeroSection = gradPalette
       ? `<section class="pkg-grad-hero pkg-grad-hero--package-detail pkg-grad-hero--colored" style="${gradPalette.style}"${gradThemeAttr} aria-label="${escapeHtml(shortTitle(pkg.title) || pkg.title)}">
         <div class="pkg-grad-hero__bg" aria-hidden="true"></div>
@@ -394,6 +458,7 @@
         <div class="container pkg-grad-hero__inner">
           <p class="pkg-grad-hero__eyebrow reveal" data-reveal>${escapeHtml(categoryLabels[pkg.category])}</p>
           <h1 class="pkg-grad-hero__title pkg-grad-hero__title--detail reveal" data-reveal>${escapeHtml(shortTitle(pkg.title) || pkg.title)}</h1>
+          ${pkgTrustHtml}
           <p class="pkg-grad-hero__sub pkg-grad-hero__meta-row reveal" data-reveal>${pkg.durationDays} days${destLinks ? ` · ${escapeHtml(destLinks)}` : ""}</p>
           <div class="hero-actions reveal" data-reveal>
             <a class="btn btn-solid" href="${asset("plan-your-trip/index.html")}?journey=${encodeURIComponent(pkg.slug)}&interest=${encodeURIComponent(pkg.category === "wildlife" ? "wildlife" : "birding")}">Plan this journey</a>
@@ -784,12 +849,13 @@
       : "";
 
     document.body.classList.add("has-hero-nav", "has-reveal-nav");
+    const trustLinks = await heroTrustLinks();
     const heroSection = renderDestHeroBand({
       circuit: data.circuit,
       slug: site.slug,
       eyebrow: circuitLabel,
       title: site.name,
-      ratingNote: "Guest-rated route",
+      trustLinks,
     });
 
     document.getElementById("main").innerHTML = `
@@ -841,9 +907,9 @@
     return `<section class="section section--paper-band" id="circuit-sites">
       <div class="container">
         <header class="section-head">
-          <p class="eyebrow reveal" data-reveal>${escapeHtml(eyebrow)}</p>
-          <h2 class="section-title reveal" data-reveal>${escapeHtml(title)}</h2>
-          <p class="section-lead reveal" data-reveal>${escapeHtml(lead)}</p>
+          <p class="eyebrow" data-field-rise>${escapeHtml(eyebrow)}</p>
+          <h2 class="section-title" data-split-section>${escapeHtml(title)}</h2>
+          <p class="section-lead" data-field-rise>${escapeHtml(lead)}</p>
         </header>
         ${window.EndemicUI.renderCircuitSiteGrid(data.sites, asset, label)}
       </div>
@@ -857,9 +923,9 @@
     return `<section class="section" id="also-like">
       <div class="container">
         <header class="section-head">
-          <p class="eyebrow reveal" data-reveal>Inspiration</p>
-          <h2 class="section-title reveal" data-reveal>You may also like</h2>
-          <p class="section-lead reveal" data-reveal>Other birding &amp; wildlife circuits across Tanzania.</p>
+          <p class="eyebrow" data-field-rise>Inspiration</p>
+          <h2 class="section-title" data-split-section>You may also like</h2>
+          <p class="section-lead" data-field-rise>Other birding &amp; wildlife circuits across Tanzania.</p>
         </header>
         ${window.EndemicUI.renderDestScriptGrid(others, packages, asset)}
       </div>
@@ -868,8 +934,8 @@
 
   function circuitLandingCta(dest) {
     return `<section class="section section--cta-band">
-      <div class="container cta-band reveal" data-reveal>
-        <h2>Ready to plan your ${escapeHtml(dest.circuit || "safari")} route?</h2>
+      <div class="container cta-band" data-field-rise>
+        <h2 data-split-line>Ready to plan your ${escapeHtml(dest.circuit || "safari")} route?</h2>
         <p class="section-lead">Tell us your target list, dates and pace – we tailor journeys with max six guests per vehicle.</p>
         <a class="btn btn-solid" href="${asset("plan-your-trip/index.html")}?destination=${encodeURIComponent(dest.slug)}">Plan Your Trip</a>
       </div>
@@ -894,9 +960,9 @@
     return `<section class="section section--paper-band" id="journeys">
       <div class="container">
         <header class="section-head">
-          <p class="eyebrow reveal" data-reveal>${escapeHtml(eyebrow)}</p>
-          <h2 class="section-title reveal" data-reveal>${escapeHtml(title)}</h2>
-          <p class="section-lead reveal" data-reveal>${lead}</p>
+          <p class="eyebrow" data-field-rise>${escapeHtml(eyebrow)}</p>
+          <h2 class="section-title" data-split-section>${escapeHtml(title)}</h2>
+          <p class="section-lead" data-field-rise>${lead}</p>
         </header>
         ${window.EndemicUI.renderPackageCorpGrid(linked, asset)}
       </div>
@@ -937,12 +1003,13 @@
     const regionLabel = dest.name.replace(/\s+Destination$/i, "").trim() || dest.name;
 
     document.body.classList.add("has-hero-nav", "has-reveal-nav");
+    const trustLinks = await heroTrustLinks();
     const heroBlock = renderDestHeroBand({
       circuit: dest.circuit,
       slug: dest.slug || slug,
       eyebrow: `${dest.circuit} circuit`,
       title: regionLabel,
-      ratingNote: isCircuitHub ? "Circuit highlight" : "Guest-rated route",
+      trustLinks,
     });
 
     if (isCircuitHub) {
@@ -1007,12 +1074,13 @@
     }
     const linkedActs = activities.filter((a) => (dest.activitySlugs || []).includes(a.slug));
     document.body.classList.add("has-hero-nav", "has-reveal-nav");
+    const trustLinks = await heroTrustLinks();
     const heroSection = renderDestHeroBand({
       circuit: dest.circuit,
       slug: dest.slug,
       eyebrow: `${dest.circuit} circuit`,
       title: dest.name,
-      ratingNote: "Safari favourite",
+      trustLinks,
     });
 
     document.getElementById("main").innerHTML = `

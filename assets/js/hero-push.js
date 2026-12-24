@@ -83,6 +83,7 @@
       if (ctaText) ctaText.textContent = s.ctaText || "Explore birding safaris";
       applyHeroCtaStyle(cta, s.ctaStyle || (s.variant === "wildlife" ? "wildlife" : "outline"));
       root.dataset.heroSlideVariant = s.variant || "birding";
+      window.EndemicHeroSplit?.afterCopyPaint?.(titleHost, lead);
     };
 
     const heroRoot = document.querySelector("[data-hero-push]");

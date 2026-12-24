@@ -1,0 +1,37 @@
+/* Home section headings – word mask reveal (eyebrow/lead stay on reveal-fade-up) */
+
+body.has-split-section-motion [data-split-section] {
+  opacity: 1 !important;
+  transform: none !important;
+  filter: none !important;
+}
+
+body.has-split-section-motion [data-split-section] .kw {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding: 0.04em 0.02em 0.1em;
+  margin: -0.04em -0.02em -0.1em;
+}
+
+body.has-split-section-motion [data-split-section] .kw__i {
+  display: inline-block;
+  will-change: transform;
+}
+
+body.has-split-section-motion [data-split-section].is-split .kw__i {
+  transform: translate3d(0, 110%, 0) skewY(4deg);
+  transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: calc(var(--i, 0) * 50ms);
+}
+
+body.has-split-section-motion [data-split-section].is-split.is-in .kw__i {
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.has-split-section-motion [data-split-section] .kw__i {
+    transform: none !important;
+    transition: none !important;
+  }
+}

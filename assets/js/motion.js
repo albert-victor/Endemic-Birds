@@ -3,6 +3,21 @@
   let revealObserver = null;
   let heroKenBurnsTimer = null;
 
+  function isFieldMotionEl(el) {
+    if (!el?.getAttribute) return false;
+    if (
+      el.hasAttribute("data-field-rise") ||
+      el.hasAttribute("data-split-section") ||
+      el.hasAttribute("data-split-line") ||
+      el.hasAttribute("data-field-rise-stagger")
+    ) {
+      return true;
+    }
+    const par = el.parentElement;
+    if (par?.hasAttribute("data-field-rise-stagger")) return true;
+    return false;
+  }
+
   function isStaggerItem(el) {
     const parent = el.parentElement;
     return Boolean(parent?.hasAttribute("data-reveal-stagger"));
@@ -110,6 +125,7 @@
       .querySelectorAll("[data-reveal], [data-image-reveal], .reveal-fade-up, [data-reveal-stagger] > *")
       .forEach((el) => {
         if (el.hasAttribute("data-reveal-stagger")) return;
+        if (isFieldMotionEl(el)) return;
         syncRevealVisibility(el);
       });
   }
@@ -154,6 +170,7 @@
     document
       .querySelectorAll("[data-reveal], [data-image-reveal], .reveal-fade-up")
       .forEach((el) => {
+        if (isFieldMotionEl(el)) return;
         if (isStaggerItem(el)) return;
         if (el.dataset.revealObserved === "1" && el.classList.contains("is-visible") && el.hasAttribute("data-reveal-once")) {
           return;
@@ -208,6 +225,11 @@
   }
 
   window.initPageMotion = function () {
+    if (typeof window.initFieldMotion === "function") {
+      window.initFieldMotion();
+    } else if (typeof window.initHomeFieldMotion === "function") {
+      window.initHomeFieldMotion();
+    }
     initReveal();
     revealPackageDetailFlow();
     initHeroKenBurns();

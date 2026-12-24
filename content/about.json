@@ -65,6 +65,11 @@
           "title": "Photographers",
           "desc": "Thanks to contributors who let us showcase their field images.",
           "href": "about/photographers/index.html"
+        },
+        {
+          "title": "Travel insurance",
+          "desc": "Cancellation, medical evacuation and why we ask you to insure before you travel.",
+          "href": "about/travel-insurance/index.html"
         }
       ]
     },
@@ -131,7 +136,24 @@
         "photoAlt": "Albert Victor, Tourism & Digital Experience Consultant"
       }
     ],
-    "associates": []
+    "associates": [
+      {
+        "id": "morris-nyambo",
+        "category": "associate",
+        "name": "Morris Nyambo",
+        "role": "Birding & wildlife guide",
+        "specialty": "Northern parks · Serengeti, Ngorongoro, Tarangire & Manyara",
+        "bio": "Morris Nyambo is a passionate birding and wildlife guide based in Tanzania, with more than ten years in the field sharing the country's avian diversity and wildlife heritage with visitors from around the world.",
+        "bioParagraphs": [
+          "Born and raised in Tanzania, Morris developed a love for nature at an early age. His fascination with birds began in childhood when he spent hours watching local species in their habitats. He sharpened that interest through field guiding, natural-history study and time in parks and reserves nationwide.",
+          "Morris has led tours across iconic northern parks – Serengeti, Ngorongoro Crater, Tarangire and Lake Manyara – and is confident with more than 1,000 bird species recorded in the region, a strength for both new birdwatchers and experienced listers.",
+          "He believes every safari should connect travellers with nature through sustainable, low-impact practice. His warm manner and enthusiasm make it easy to learn about Tanzania's biodiversity on the road and at camp.",
+          "Away from tours, Morris supports local conservation work, photographs birds and wildlife, and joins community outreach on environmental education. Whether your focus is endemic forest birds or classic migration spectacle, Morris brings steady field skill and genuine passion to the journey."
+        ],
+        "photoIcon": "fa-solid fa-user",
+        "photoAlt": "Morris Nyambo – portrait coming soon"
+      }
+    ]
   },
   "pages": {
     "why-choose-us": {
@@ -221,7 +243,7 @@
       },
       "eyebrow": "Our team",
       "title": "People behind your route",
-      "lead": "The guides and specialists who shape how your journey is planned, led in the field and presented to the world.",
+      "lead": "The guides and specialists who shape how your journey is planned, led in the field and presented to the world – including associate guides who join routes when your dates and habitat need extra depth.",
       "related": [
         { "label": "Why choose us", "href": "about/why-choose-us/index.html" },
         { "label": "Leons J. Mlawila", "href": "about/leons-mlawila/index.html" },
@@ -345,6 +367,44 @@
         { "label": "Why choose us", "href": "about/why-choose-us/index.html" },
         { "label": "Plan your trip", "href": "plan-your-trip/index.html" }
       ]
+    },
+    "travel-insurance": {
+      "seo": {
+        "title": "Travel Insurance | Endemic Birds Tanzania",
+        "description": "Cancellation, medical evacuation and optional operator insolvency cover – why we recommend arranging travel insurance before your Tanzania safari."
+      },
+      "eyebrow": "Travel insurance",
+      "title": "Travel insurance",
+      "lead": "We strongly recommend that you arrange travel insurance in advance of your tour. The notes below are a practical overview; Tanzania entry rules and our full policy references sit on our booking terms and website terms pages.",
+      "sections": [
+        {
+          "heading": "Plan ahead",
+          "body": "Annual policies are offered by some companies and are usually more economical than a single-trip policy if you travel frequently."
+        },
+        {
+          "heading": "Trip cancellation insurance",
+          "body": "Trip cancellation insurance covers losses you may incur if an emergency prevents you from taking part in the tour after your payments have become non-refundable. It typically covers cancellation for reasons beyond your control, such as political unrest. In such cases we normally try to postpone the tour to a later date, but you may prefer to file a claim within the time limit set by your policy – often around 60 days."
+        },
+        {
+          "heading": "Medical and emergency evacuation",
+          "body": "Travel medical and emergency evacuation insurance is sold separately. It is necessary to cover medical treatment or evacuation if something happens while you are abroad. This coverage is especially important in remote areas and if you have health concerns. Trip cancellation insurance does not cover medical emergencies. Handling medical emergencies abroad can be very expensive, so we recommend that everyone on our tours consider insurance that covers these situations. Check with your insurer about emergency medical evacuation limits. Some tours may require this type of coverage."
+        },
+        {
+          "heading": "Tour operator financial insolvency",
+          "body": "Some insurers offer separate cover if you are concerned that a tour provider becomes financially insolvent or otherwise fails to deliver promised services. Endemic Birds is financially solvent, reputable and delivers the safari services we confirm in writing, but guests with that concern can purchase cover that reimburses losses linked to operator insolvency.",
+          "note": "Foreign visitors may also need Tanzania's mandatory inbound travel insurance at entry. We summarise legal requirements on our website terms page."
+        }
+      ],
+      "related": [
+        { "label": "Website terms (inbound insurance detail)", "href": "about/policies/terms-of-service/index.html#travel-insurance-heading" },
+        { "label": "Booking terms", "href": "about/policies/booking-terms/index.html" },
+        { "label": "Trip considerations", "href": "about/trip-considerations/index.html" },
+        { "label": "Plan your trip", "href": "plan-your-trip/index.html" }
+      ],
+      "cta": {
+        "label": "Ask about your safari",
+        "href": "plan-your-trip/index.html"
+      }
     },
     "trip-considerations": {
       "seo": {

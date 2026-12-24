@@ -90,7 +90,7 @@
     const ctaSecondary = split?.ctaSecondary;
     const actions =
       ctaPrimary || ctaSecondary
-        ? `<div class="why-split-actions reveal-fade-up" data-reveal data-reveal-delay="160">
+        ? `<div class="why-split-actions" data-field-rise style="transition-delay: 100ms">
         ${ctaPrimary ? `<a class="btn btn-solid why-cta-primary" href="${asset(ctaPrimary.href)}">${escapeHtml(ctaPrimary.label)}</a>` : ""}
         ${ctaSecondary ? `<a class="why-split-link" href="${asset(ctaSecondary.href)}"><span class="why-split-link-icon" aria-hidden="true">▶</span><span>${escapeHtml(ctaSecondary.label)}</span></a>` : ""}
       </div>`
@@ -98,11 +98,11 @@
 
     return `<div class="why-split">
       <div class="why-split-copy">
-        <h2 class="why-split-title reveal-fade-up" data-reveal id="why-us-heading">
+        <h2 class="why-split-title" data-split-section id="why-us-heading">
           <span class="why-split-title-script">${escapeHtml(split?.titleScript || "Specialist routes")}</span>
           <span class="why-split-title-bold">${escapeHtml(split?.titleBold || "in Tanzania")}</span>
         </h2>
-        <p class="why-split-lead reveal-fade-up" data-reveal data-reveal-delay="80">${escapeHtml(split?.lead || "")}</p>
+        <p class="why-split-lead" data-field-rise style="transition-delay: 50ms">${escapeHtml(split?.lead || "")}</p>
         ${actions}
       </div>
       <div class="why-diamond-stage reveal-fade-up" data-reveal data-reveal-delay="120" aria-hidden="false">
@@ -207,13 +207,13 @@
       .join("");
     return `<div class="dest-row" data-dest-carousel>
       <div class="dest-row-head">
-        <p class="dest-row-label">${escapeHtml(label)}</p>
+        <p class="dest-row-label" data-split-line>${escapeHtml(label)}</p>
         <div class="carousel-nav carousel-nav--pill" aria-label="${escapeHtml(label)} carousel">
           <button type="button" data-dest-carousel-prev aria-label="Previous"><span aria-hidden="true">‹</span></button>
           <button type="button" data-dest-carousel-next aria-label="Next"><span aria-hidden="true">›</span></button>
         </div>
       </div>
-      <div class="dest-row-track dest-row-track--scroll reveal-stagger" data-dest-carousel-track data-reveal-stagger>${tiles}</div>
+      <div class="dest-row-track dest-row-track--scroll" data-dest-carousel-track data-field-rise-stagger>${tiles}</div>
     </div>`;
   }
 
@@ -255,7 +255,7 @@
         const flagSrc = reviewFlagUrl(code);
         const profileIcon = reviewProfileIcon(i);
         const src = reviewSourceMeta(r.source);
-        return `<article class="review-card reveal-fade-up" data-reveal data-review-slide data-review-index="${i}">
+        return `<article class="review-card" data-review-slide data-review-index="${i}">
           <div class="review-card-top">
             <span class="review-card-profile">
               <span class="review-card-avatar" aria-hidden="true"><i class="${profileIcon}"></i></span>
@@ -305,7 +305,7 @@
   return `<section class="home-moments-scroll" aria-label="Safari moments in the field">
       ${panels
         .map(
-          (p, i) => `<article class="home-moments-scroll__block reveal-fade-up" data-reveal style="--moment-i:${i}">
+          (p, i) => `<article class="home-moments-scroll__block" data-field-rise style="--moment-i:${i}">
         <div class="home-moments-scroll__sticky" style="--moment-img: url('${asset(p.image)}');${
             p.objectPosition ? ` --moment-pos: ${p.objectPosition};` : ""
           }">
@@ -314,7 +314,7 @@
         <div class="container home-moments-scroll__panel-wrap">
           <div class="home-moments-scroll__panel">
             <p class="eyebrow">${escapeHtml(p.eyebrow || "")}</p>
-            <h2 class="home-moments-scroll__title">${escapeHtml(p.title || "")}</h2>
+            <h2 class="home-moments-scroll__title" data-split-line>${escapeHtml(p.title || "")}</h2>
             <p class="home-moments-scroll__body">${escapeHtml(p.body || "")}</p>
           </div>
         </div>
@@ -328,18 +328,18 @@
     if (!block?.images?.length) return "";
     const tiles = block.images
       .map(
-        (img, i) => `<figure class="home-field-gallery__card">
+        (img, i) => `<figure class="home-field-gallery__card" style="--rise-i:${i}">
         <img src="${asset(img.src)}" alt="${escapeHtml(img.alt || "")}" loading="lazy" decoding="async" width="480" height="360" />
       </figure>`
       )
       .join("");
     return `<div class="container home-field-gallery">
       <header class="home-section-head home-section-head--center">
-        <p class="eyebrow reveal-fade-up" data-reveal>${escapeHtml(block.eyebrow || "Gallery")}</p>
-        <h2 class="section-title reveal-fade-up" id="field-gallery-heading" data-reveal>${escapeHtml(block.title || "")}</h2>
-        <p class="section-lead reveal-fade-up" data-reveal>${escapeHtml(block.lead || "")}</p>
+        <p class="eyebrow" data-field-rise>${escapeHtml(block.eyebrow || "Gallery")}</p>
+        <h2 class="section-title" id="field-gallery-heading" data-split-section>${escapeHtml(block.title || "")}</h2>
+        <p class="section-lead" data-field-rise>${escapeHtml(block.lead || "")}</p>
       </header>
-      <div class="home-field-gallery__grid reveal-stagger" data-reveal-stagger data-reveal-stagger-cap="6">${tiles}</div>
+      <div class="home-field-gallery__grid" data-field-rise-stagger data-field-rise-cap="6">${tiles}</div>
     </div>`;
   }
 
@@ -410,7 +410,13 @@
         const featured = slugs.map((s) => bySlug.get(s)).filter(Boolean);
         const fallback = (accData.accommodations || []).filter((a) => a.verified).slice(0, 4);
         const list = featured.length ? featured : fallback;
-        accHost.innerHTML = window.EndemicUI.renderAccommodationGrid(list, asset, ACC_LABELS, accGalleries.galleries || {});
+        accHost.innerHTML = window.EndemicUI.renderAccommodationGrid(
+          list,
+          asset,
+          ACC_LABELS,
+          accGalleries.galleries || {},
+          { fieldRise: true }
+        );
       }
 
       const momentHost = mount.querySelector("[data-home-moment-scroll]");

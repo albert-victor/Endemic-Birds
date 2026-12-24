@@ -26,6 +26,8 @@
   --radius-xl: 2rem;
 
   --header-height: 4.5rem;
+  /* One readable step up for all rem-based type (16px → ~17px at default browser size) */
+  --type-step: 1.0625;
   --bp-nav: 900px;
   --gutter: clamp(1rem, 4vw, 1.25rem);
   --container: min(1120px, calc(100% - 2 * var(--gutter)));
@@ -52,6 +54,7 @@
 html {
   scroll-behavior: smooth;
   background-color: var(--color-paper);
+  font-size: calc(100% * var(--type-step));
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -222,6 +222,14 @@
   text-wrap: balance;
 }
 
+.pkg-grad-hero--package-detail .hero-trust-badges {
+  margin: 0.15rem auto 0.05rem;
+}
+
+.dest-hero-band.pkg-grad-hero .hero-trust-badges {
+  margin-top: 0.2rem;
+}
+
 .pkg-grad-hero--package-detail .hero-actions {
   justify-content: center;
   margin-top: 0.45rem;
